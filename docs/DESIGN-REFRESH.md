@@ -1,10 +1,10 @@
 # Kopy product presentation
 
-November 21, 2026. This document describes the current website. Keep the prelaunch noindex setting, Dodo test-only checkout, legal pages and actual Mac screenshots intact.
+Updated 6 December 2026. This document describes the current website. Keep the prelaunch noindex setting, Dodo test-only checkout, legal pages and actual Mac screenshots intact.
 
 ## Direction and references
 
-The product is the demonstration. Use a centred headline followed by a wide MacBook desktop, with a faithful Kopy shelf at its actual interface proportions. Give the interface enough room to explain itself. Keep supporting text, features, the Spotlight comparison and purchasing information outside it.
+The product is the demonstration. Use a compact split introduction followed by a wide MacBook desktop, with a faithful Kopy shelf at its actual interface proportions. Stack the introduction on tablets and phones. Give the interface enough room to explain itself. Keep supporting text, features, the Spotlight comparison and purchasing information outside it.
 
 Primary references reviewed:
 
@@ -27,7 +27,7 @@ Kopy’s source and fixture screenshots are the visual authority:
 
 The native dark surface is #191A1D, toolbar #222327, inset #2D2E33, line #3C3D43, ink #F7F3ED, muted #ACA9A5, accent #FFAB8C and highlight #48302C. Light appearance uses the corresponding native tokens. Keep the native system font, 18px title, 13px row text, 36px search field, 16px panel radius and 362px shelf width. The history scrolls when the available screen height is shorter. Preserve the full UI when adapting the presentation to smaller screens.
 
-The website’s porcelain, graphite and coral identity remains. A large, quiet desktop scene is the central visual; avoid decorative animations or another miniature simulation beside it.
+The website’s porcelain, graphite and coral identity remains. Four product-detail illustrations now accompany the existing feature copy: a file stack, search results, a pinned snippet and a recovery toast. These are static decorative examples; the full interactive Mac remains the hero. A large, quiet desktop scene is the central visual; avoid decorative animations or another miniature simulation beside it.
 
 ## Interactive scope
 
@@ -54,3 +54,13 @@ The November 21 browser check covered the 1470px desktop, 390px phone and 320px 
 ## Additional references reviewed 6 December 2026
 
 See [the consolidated design-tweet reference set](DESIGN-REFERENCES-2026-12.md) for ten distinct resources, corrected source links, revision pins, review depth and how to apply them to Kopy. The current page design has not changed in this reference intake.
+
+## 6 December refinement
+
+Applied the [reviewed tweet references](DESIGN-REFERENCES-2026-12.md) to the existing page. The split introduction brings the full desktop demo into view earlier, while the mobile version keeps a single readable column. The feature section now shows four Kopy-specific illustrations, using the existing symbol set and shared sample text/file names. Feature variants are checked through the shared literal symbol type. The comparison has a matching split introduction, screenshot spacing is balanced, buttons have restrained press feedback, and the closing panel uses the app’s graphite surface. No new runtime or animation dependency was added.
+
+The full hero controller and native shelf code are unchanged. Physical browser pointer drags verified a Finder PDF onto the closed edge, shelf close, a Mail window switch, shelf reopen, and a drop into the draft. The guided tour reached its completed handoff. At phone width, the expanded demo retained the full shelf, search found sample items, a selected snippet pasted into Mail, and Escape returned to the website. Mobile navigation, both original screenshots and the prelaunch FAQ were checked. Narrow 320px buttons wrap without horizontal overflow. Browser QA uses the production build: development-only React diagnostics blocked by the production CSP are not a reason to weaken that policy.
+
+All product copy and claims remain in the shared content model, so the HTML/Markdown facts, pricing and legal disclosures remain consistent. The domain, noindex decision, Dodo test mode and absence of a public signed installer are unchanged. Apple release work remains deferred.
+
+Final local production verification passed `pnpm check` (lint, typecheck, 19 tests and build). Layouts were inspected at 1470px desktop, 768px tablet, 390px phone and 320px phone widths. The narrow layouts had no horizontal overflow. Keyboard Tab exposed the skip link and Enter focused the main content. The purchase link reached the explicitly labelled test checkout page. The production browser reported no console errors or warnings. Desktop and phone JPEG captures are retained in the task’s artifact directory.

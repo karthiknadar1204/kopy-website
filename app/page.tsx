@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/icon";
 import { HeroDemo } from "@/components/hero-demo";
 import { ComparisonSection } from "@/components/comparison-section";
+import { FeatureVisual } from "@/components/feature-visual";
 import { documentAt, features } from "@/lib/content";
 import { home } from "@/lib/home";
 import { absolute, site } from "@/lib/site";
@@ -37,32 +38,36 @@ export default function Home() {
       />
       <section className="hero wrap">
         <div className="hero-copy">
-          <p className="availability">{home.availability}</p>
-          <h1>
-            {home.title[0]}
-            <br />
-            {home.title[1]}
-          </h1>
-          <p className="hero-description">{home.description}</p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/buy">
-              Explore Kopy <span>{site.price}</span>
-            </Link>
-            <a className="button button-secondary" href="#see-kopy">
-              See the real app
-            </a>
+          <div className="hero-heading">
+            <p className="availability">{home.availability}</p>
+            <h1>
+              {home.title[0]}
+              <br />
+              {home.title[1]}
+            </h1>
           </div>
-          <p className="hero-note">{home.note}</p>
-          <div className="hero-shortcut">
-            <div
-              className="shortcut"
-              aria-label="Default shortcut Control Option V"
-            >
-              <kbd>⌃</kbd>
-              <kbd>⌥</kbd>
-              <kbd>V</kbd>
+          <div className="hero-summary">
+            <p className="hero-description">{home.description}</p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/buy">
+                Explore Kopy <span>{site.price}</span>
+              </Link>
+              <a className="button button-secondary" href="#see-kopy">
+                See the real app
+              </a>
             </div>
-            <span>{home.shortcutCaption}</span>
+            <p className="hero-note">{home.note}</p>
+            <div className="hero-shortcut">
+              <div
+                className="shortcut"
+                aria-label="Default shortcut Control Option V"
+              >
+                <kbd>⌃</kbd>
+                <kbd>⌥</kbd>
+                <kbd>V</kbd>
+              </div>
+              <span>{home.shortcutCaption}</span>
+            </div>
           </div>
         </div>
         <HeroDemo />
@@ -83,11 +88,14 @@ export default function Home() {
         <div className="feature-list">
           {features.map((feature) => (
             <article className="feature" key={feature.title}>
-              <div className="feature-icon">
-                <Icon name={feature.symbol} />
+              <FeatureVisual kind={feature.symbol} />
+              <div className="feature-copy">
+                <div className="feature-icon">
+                  <Icon name={feature.symbol} />
+                </div>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
               </div>
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
             </article>
           ))}
         </div>

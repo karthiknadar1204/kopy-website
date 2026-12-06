@@ -83,7 +83,11 @@ export const features = [
     text: "Recover the last 20 manual delete or clear actions, even after quitting Kopy and restarting your Mac.",
     symbol: "undo",
   },
-];
+] satisfies {
+  title: string;
+  text: string;
+  symbol: "shelf" | "search" | "text" | "undo";
+}[];
 
 export const comparison = {
   label: "Kopy vs. Spotlight Clipboard",
