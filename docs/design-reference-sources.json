@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Uizze / Anti UI Slop",
+    "url": "https://uizze.com/",
+    "review": "public website"
+  },
+  {
+    "name": "Impeccable",
+    "url": "https://impeccable.style/",
+    "repository": "pbakaus/impeccable",
+    "revision": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+    "skill_path": ".agents/skills/impeccable/SKILL.md",
+    "sha256": "7c06f7835f0aecb31f5a76e80d33db2703679c44e4a93fdf3af6d180f2b7465a"
+  },
+  {
+    "name": "Taste Skill",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "repository": "Leonxlnx/taste-skill",
+    "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "skill_path": "skills/taste-skill/SKILL.md",
+    "sha256": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206"
+  },
+  {
+    "name": "Emil Design Engineering",
+    "url": "https://github.com/emilkowalski/skills",
+    "repository": "emilkowalski/skills",
+    "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "skill_path": "skills/emil-design-eng/SKILL.md",
+    "sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6"
+  },
+  {
+    "name": "Vercel Web Design Guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+    "repository": "vercel-labs/agent-skills",
+    "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "skill_path": "skills/web-design-guidelines/SKILL.md",
+    "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+  },
+  {
+    "name": "Anthropic Frontend Design",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+    "repository": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "skill_path": "skills/frontend-design/SKILL.md",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  {
+    "name": "Hallmark",
+    "url": "https://github.com/Nutlope/hallmark",
+    "repository": "Nutlope/hallmark",
+    "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "skill_path": "skills/hallmark/SKILL.md",
+    "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3"
+  },
+  {
+    "name": "Make Interfaces Feel Better",
+    "url": "https://github.com/jakubkrehel/make-interfaces-feel-better",
+    "repository": "jakubkrehel/make-interfaces-feel-better",
+    "revision": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+    "skill_path": "skills/make-interfaces-feel-better/SKILL.md",
+    "sha256": "c1d508fa7bef8e47ee682b4f214c7a4ed1416b91d05a97285e555bad1c41a23e"
+  },
+  {
+    "name": "UI UX Pro Max",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "revision": "9b553f6f9ae69c4fa6d9cbeccc97f96d4c229d87",
+    "skill_path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+    "sha256": "1bf284529a15d6ba4c4f36ae64a205b1330d2f01089148bef00351887f2b9f5c"
+  },
+  {
+    "name": "Stageshow",
+    "url": "https://github.com/benjitaylor/skills/tree/main/stageshow",
+    "repository": "benjitaylor/skills",
+    "revision": "299140fafd08df55a9c234e610c3f64af3f45531",
+    "skill_path": "stageshow/SKILL.md",
+    "sha256": "e4df76406d63644d5051d79855c3f7931d48fdbe9aec15b3d5c12a2601aa2de6"
+  }
+]
