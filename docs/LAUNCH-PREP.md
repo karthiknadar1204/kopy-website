@@ -12,7 +12,7 @@
 - [x] Deploy and inspect the preview.
 - [x] Prepare monitoring, reporting and distribution drafts.
 
-The user chose a preview URL. Keep preview pages noindex. Choose a production domain before enabling indexing, claiming canonical production URLs or verifying Search Console. GumCLI reports Google website search data, not Dodo revenue or App Store sales. Use Dodo reporting for payments and licences. Prepare distribution drafts; do not post them.
+The user initially chose a preview URL and selected `kopy.live` on 6 December 2026. Keep the custom-domain site noindex until the separate launch decision. The domain migration is recorded in `docs/DOMAIN-SETUP-2026-12.md`. GumCLI reports Google website search data, not Dodo revenue or App Store sales. Use Dodo reporting for payments and licences. Prepare distribution drafts; do not post them.
 
 ## Design direction
 
@@ -29,3 +29,7 @@ Vercel is linked to the user's GitHub repository. SITE_URL points to this tempor
 The daily site workflow was configured and its manual hosted smoke run passed. Failure email delivery depends on GitHub notification preferences and was not verified. Search Console/domain verification is deferred by the user's preview choice, and existing GumCLI authorization reported SCOPE_MISSING. Follow docs/SEO-OPERATIONS.md for the exact next steps. Google customer OAuth approval is inapplicable because the product has no login.
 
 Distribution copy remains drafts. Apple signing/submission, live sales, the final domain/indexing decision and successful refund testing remain release gates.
+
+## 6 December custom domain
+
+Canonical origin is now `https://kopy.live`; `www.kopy.live` redirects to it. Website configuration, monitoring defaults, native links and prepared Store metadata use the new origin. Historical preview verification above remains dated evidence. Google ownership/reporting, indexing, live payments, signed downloads and Apple submission remain separate release gates. See `docs/DOMAIN-SETUP-2026-12.md` for current verification.

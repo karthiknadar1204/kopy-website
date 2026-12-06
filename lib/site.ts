@@ -21,7 +21,7 @@ export function testCheckout(value: string | undefined): Checkout {
 }
 
 export function siteOrigin(value: string | undefined): URL {
-  if (!value) return new URL("https://kopy-website.vercel.app");
+  if (!value) return new URL("https://kopy.live");
   const url = new URL(value);
   const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
   if (

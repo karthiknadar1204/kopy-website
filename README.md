@@ -10,13 +10,13 @@ pnpm dev
 pnpm check
 ```
 
-Node 22 and pnpm 10.26.2 are used in CI. `pnpm check` runs ESLint, TypeScript, meaningful configuration/content tests and a production build. The separate `Check public site` workflow runs daily at 03:17 UTC and can also be started manually. It checks deployed HTML, Markdown, sitemap, robots, canonical paths, internal links and preview noindex directives. Set the repository variable `SITE_URL` if the production host changes. GitHub Actions notifications depend on the owner’s notification settings; this workflow does not prove email delivery. It does not create a Codex automation.
+Node 22 and pnpm 10.26.2 are used in CI. `pnpm check` runs ESLint, TypeScript, meaningful configuration/content tests and a production build. The separate `Check public site` workflow runs daily at 03:17 UTC and can also be started manually. It checks deployed HTML, Markdown, sitemap, robots, canonical paths, internal links and preview noindex directives. The default monitored origin is `https://kopy.live`; use the manual workflow input to check another origin. GitHub Actions notifications depend on the owner’s notification settings; this workflow does not prove email delivery. It does not create a Codex automation.
 
 ## Configuration
 
 Copy `.env.example` to `.env.local` only when needed. Do not add private payment keys to this app: hosted checkout requires only a public checkout URL.
 
-- `SITE_URL`: canonical HTTPS origin. Defaults to `https://kopy-website.vercel.app`; localhost HTTP is accepted for development.
+- `SITE_URL`: canonical HTTPS origin. Defaults to `https://kopy.live`; localhost HTTP is accepted for development.
 - `SITE_INDEXABLE`: defaults to false. Only set `true` after reviewing the production domain and publication decision. Preview pages return `noindex` in both metadata and headers.
 - `DODO_TEST_CHECKOUT_URL`: an HTTPS URL on exactly `test.checkout.dodopayments.com`, with `/buy/<id>` or `/session/<id>`. Live hosts, credentials and other protocols are rejected. `/buy` labels test mode and gives no production entitlement.
 

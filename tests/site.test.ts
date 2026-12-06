@@ -34,7 +34,7 @@ test("only explicit Dodo test checkout URLs can become buy actions", () => {
 });
 
 test("canonicals use a validated origin rather than an arbitrary path or credential-bearing URL", () => {
-  assert.equal(siteOrigin(undefined).href, "https://kopy-website.vercel.app/");
+  assert.equal(siteOrigin(undefined).href, "https://kopy.live/");
   assert.equal(
     siteOrigin("https://kopy.example").href,
     "https://kopy.example/",

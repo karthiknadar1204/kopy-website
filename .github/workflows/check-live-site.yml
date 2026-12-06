@@ -7,7 +7,7 @@ on:
       site_url:
         description: HTTPS website origin to check
         required: true
-        default: https://kopy-website.vercel.app
+        default: https://kopy.live
 permissions:
   contents: read
 jobs:
@@ -25,4 +25,4 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsx scripts/check-live-site.ts
         env:
-          CHECK_SITE_URL: ${{ inputs.site_url || vars.SITE_URL || 'https://kopy-website.vercel.app' }}
+          CHECK_SITE_URL: ${{ inputs.site_url || 'https://kopy.live' }}

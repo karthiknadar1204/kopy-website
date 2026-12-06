@@ -1,6 +1,6 @@
 # Kopy search and release operations
 
-Updated 2026-11-21. Current origin: https://kopy-website.vercel.app . This is an intentionally noindex preview. There are no claimed rankings, indexed pages, search clicks or live sales.
+Updated 2026-12-06. Canonical origin: https://kopy.live . The custom domain remains an intentionally noindex prelaunch site. There are no claimed rankings, indexed pages, search clicks or live sales.
 
 ## What exists now
 
@@ -19,12 +19,12 @@ From the website repository:
 
 ```sh
 pnpm check
-CHECK_SITE_URL=https://kopy-website.vercel.app pnpm exec tsx scripts/check-live-site.ts
+CHECK_SITE_URL=https://kopy.live pnpm exec tsx scripts/check-live-site.ts
 ```
 
 The second command checks 24 routes, noindex on preview HTML, content types, canonical origins, sitemap membership and internal destinations. Open changed pages on desktop and at phone width too. Check the real checkout destination and release availability text. Never put a private Dodo API key into this repository, hosting environment or browser bundle: the website only needs a public hosted test-checkout URL.
 
-CI checks every main push and pull request. The public-site check runs daily at 03:17 UTC / 08:47 Asia/Kolkata, with manual dispatch as well. A hosted smoke run passed on November 21: https://github.com/karthiknadar1204/kopy-website/actions/runs/44870589904 . The schedule itself has not yet reached its first daily run. In GitHub notification settings, enable Actions failure notifications for this repository if email alerts are wanted; delivery is not proven just because a workflow exists. No Codex recurring automation was created.
+CI checks every main push and pull request. The public-site check runs daily at 03:17 UTC / 08:47 Asia/Kolkata, with manual dispatch as well. A hosted smoke run passed on November 21: https://github.com/karthiknadar1204/kopy-website/actions/runs/44870589904 . That run is historical evidence; the custom-domain check is recorded in `docs/DOMAIN-SETUP-2026-12.md`. In GitHub notification settings, enable Actions failure notifications for this repository if email alerts are wanted; delivery is not proven just because a workflow exists. No Codex recurring automation was created.
 
 ## What can happen before the domain is chosen?
 
@@ -45,7 +45,7 @@ This website design pass does not change Google authorization, notifications or 
 
 ## Turn the preview into an indexed launch later
 
-1. Choose the final domain and connect it in Vercel. Confirm HTTPS and the preferred host. Set `SITE_URL` to that exact origin in the site's environments. Replace the preview links in native `KopyLinks`, Store listing URLs, Dodo checkout return URLs and these operational notes.
+1. The chosen domain is `https://kopy.live`, with `www.kopy.live` redirecting to it. Website configuration, native links and Store listing URL files now use this host. See `docs/DOMAIN-SETUP-2026-12.md` for DNS, HTTPS and checkout-return verification. Search ownership is a separate pending step.
 2. Keep `SITE_INDEXABLE=false` until public release is authorised. Finish consumer terms/refund policy, signed distribution and final testing first. At the launch decision, explicitly set `SITE_INDEXABLE=true` and deploy. Check the final HTML robots metadata and response header again. Keep `.md` alternates and checkout/result pages noindex. Update the daily checker’s public-HTML indexing expectation as part of that launch change; it currently deliberately asserts preview noindex.
 3. In Google Search Console, add the final Domain property, copy its TXT verification record into that domain's DNS, then Verify. A URL-prefix property can use its supplied alternate verification method when DNS is unavailable. Do not claim ownership of a domain you have not selected.
 4. Submit the final `/sitemap.xml`. Inspect the homepage and both guide URLs. Use Test live URL and, when appropriate, one Request indexing for a new or substantially revised page. These actions do not guarantee indexing.
