@@ -63,7 +63,14 @@ export function DocumentPage({ document }: { document: PublicDocument }) {
         <h1>{document.title}</h1>
         <p className="article-description">{document.description}</p>
         <div className="article-meta">
-          <span>Updated November 21, 2026</span>
+          <time dateTime={document.updated}>
+            Updated {new Intl.DateTimeFormat("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+              timeZone: "UTC",
+            }).format(new Date(`${document.updated}T00:00:00Z`))}
+          </time>
           <a href={markdownPath(document.path)}>Read as Markdown</a>
         </div>
       </div>

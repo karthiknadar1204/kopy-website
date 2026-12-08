@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import { documents, markdownPath } from "../lib/content";
 import { siteOrigin } from "../lib/site";
+assert.notEqual(
+  process.env.CHECK_ALERT_TEST,
+  "true",
+  "Intentional Kopy alert-delivery test. The live website is unchanged; rerun with alert_test=false to verify recovery.",
+);
 const origin = siteOrigin(process.env.CHECK_SITE_URL);
+const canonicalOrigin = siteOrigin(process.env.CHECK_CANONICAL_ORIGIN ?? origin.href);
+assert.ok(
+  process.env.CHECK_INDEXABLE === undefined ||
+    process.env.CHECK_INDEXABLE === "true" ||
+    process.env.CHECK_INDEXABLE === "false",
+  "CHECK_INDEXABLE must be true or false",
+);
+const indexable = process.env.CHECK_INDEXABLE === "true";
+const transactionPaths = new Set(["/buy", "/purchase-complete"]);
 const htmlPaths = [
   ...documents.map((document) => document.path),
   "/buy",
@@ -50,14 +64,34 @@ for (const path of paths) {
       }
       if (htmlPaths.includes(path)) {
         assert.ok(
-          response.headers.get("x-robots-tag")?.includes("noindex"),
-          `${path}: preview header must remain noindex`,
+          response.headers.get("content-type")?.includes("text/html"),
+          `${path}: must remain HTML`,
         );
-        assert.match(
-          content,
-          /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/,
-          `${path}: preview HTML must remain noindex`,
+        const shouldIndex = indexable && !transactionPaths.has(path);
+        const robots = content.match(/<meta[^>]+name="robots"[^>]+content="([^"]*)"/)?.[1];
+        assert.ok(robots, `${path}: robots metadata is missing`);
+        assert.equal(
+          /\bnoindex\b/.test(robots),
+          !shouldIndex,
+          `${path}: unexpected HTML index policy`,
         );
+        assert.equal(
+          /\bnoindex\b/.test(response.headers.get("x-robots-tag") ?? ""),
+          !shouldIndex,
+          `${path}: unexpected HTTP index policy`,
+        );
+        if (transactionPaths.has(path)) {
+          assert.match(robots, /\bnofollow\b/, `${path}: transaction links must remain nofollow`);
+          assert.match(response.headers.get("x-robots-tag") ?? "", /\bnofollow\b/);
+        }
+        const document = documents.find((entry) => entry.path === path);
+        if (document) {
+          assert.ok(
+            content.includes(`href="${markdownPath(path)}"`) ||
+              content.includes(`href="${new URL(markdownPath(path), canonicalOrigin).href}"`),
+            `${path}: missing Markdown discovery link`,
+          );
+        }
         if (path === "/purchase-complete")
           assert.equal(
             response.headers.get("referrer-policy"),
@@ -73,7 +107,7 @@ for (const path of paths) {
           assert.equal(checkout.searchParams.get("quantity"), "1");
           assert.equal(
             checkout.searchParams.get("redirect_url"),
-            new URL("/purchase-complete", origin).href,
+            new URL("/purchase-complete", canonicalOrigin).href,
             "Dodo must return to the deployed canonical website",
           );
         }
@@ -85,7 +119,7 @@ for (const path of paths) {
           assert.ok(canonicalHref, `${path}: canonical URL is missing`);
           assert.equal(
             new URL(canonicalHref).href,
-            new URL(path, origin).href,
+            new URL(path, canonicalOrigin).href,
             `${path}: canonical must match the public HTML URL`,
           );
         }
@@ -107,12 +141,16 @@ for (const path of paths) {
           (match) => new URL(match[1]),
         );
         for (const url of sitemapUrls)
-          assert.equal(url.origin, origin.origin, "Sitemap origin must match the public site");
+          assert.equal(url.origin, canonicalOrigin.origin, "Sitemap origin must match the canonical site");
         assert.deepEqual(
           sitemapUrls.map((url) => url.pathname).sort(),
           documents.map((document) => document.path).sort(),
           "Sitemap must contain canonical public HTML documents only",
         );
+      }
+      if (path === "/llms.txt") {
+        for (const document of documents)
+          assert.ok(content.includes(new URL(markdownPath(document.path), canonicalOrigin).href), `${document.path}: missing from llms.txt`);
       }
     }
     process.stdout.write(`PASS ${path}\n`);
@@ -120,6 +158,37 @@ for (const path of paths) {
     failures.push(
       `${path}: ${error instanceof Error ? error.message : "request failed"}`,
     );
+  }
+}
+for (const path of ["/admin.md", "/buy.md", "/purchase-complete.md", "/api/markdown?path=/licences"]) {
+  try {
+    const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000), redirect: "error" });
+    assert.equal(response.status, 404, `${path}: private/unknown Markdown must not be published`);
+    process.stdout.write(`PASS excluded ${path}\n`);
+  } catch (error) {
+    failures.push(`${path}: ${error instanceof Error ? error.message : "request failed"}`);
+  }
+}
+for (const document of documents) {
+  try {
+    // A warmed alternate representation must never turn the ordinary page into Markdown.
+    const response = await fetch(new URL(document.path, origin), {
+      headers: { Accept: "text/markdown" },
+      signal: AbortSignal.timeout(15000), redirect: "error",
+    });
+    assert.equal(response.status, 200);
+    assert.ok(response.headers.get("content-type")?.includes("text/html"));
+    const markdown = await fetch(new URL(markdownPath(document.path), origin), { signal: AbortSignal.timeout(15000) });
+    assert.equal(markdown.status, 200);
+    const body = await markdown.text();
+    for (const block of document.blocks) {
+      if (block.kind === "paragraph" || block.kind === "heading") assert.ok(body.includes(block.text), `${document.path}: stale Markdown block`);
+      if (block.kind === "list" || block.kind === "steps")
+        for (const item of block.items) assert.ok(body.includes(item), `${document.path}: stale Markdown item`);
+    }
+    process.stdout.write(`PASS representation parity ${document.path}\n`);
+  } catch (error) {
+    failures.push(`${document.path}: ${error instanceof Error ? error.message : "representation check failed"}`);
   }
 }
 try {

@@ -8,6 +8,14 @@ on:
         description: HTTPS website origin to check
         required: true
         default: https://kopy.live
+      indexable:
+        description: Public HTML should be indexable (false for a preview)
+        type: boolean
+        default: true
+      alert_test:
+        description: Intentional alert-delivery test (does not change the live site)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -26,3 +34,5 @@ jobs:
       - run: pnpm exec tsx scripts/check-live-site.ts
         env:
           CHECK_SITE_URL: ${{ inputs.site_url || 'https://kopy.live' }}
+          CHECK_INDEXABLE: ${{ github.event_name == 'schedule' && 'true' || format('{0}', inputs.indexable) }}
+          CHECK_ALERT_TEST: ${{ inputs.alert_test || 'false' }}

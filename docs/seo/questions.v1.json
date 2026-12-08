@@ -1,0 +1,30 @@
+{
+  "version": "kopy-questions-v1",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Codex, against product proof and sourced customer-language research",
+  "demandLimit": "These are reviewed research questions, not measured search volumes or verbatim customer queries.",
+  "capabilities": [
+    {"id":"file-shelf", "input":"Finder files and supported images", "output":"Native drag to a compatible destination", "limits":"macOS 14+, original references must remain available; public installer pending", "evidence":"../SEO-PAGE-BRIEF-2026-12-08.md"},
+    {"id":"snippets", "input":"Typed or copied plain text", "output":"Saved editable snippet reused through copy/paste", "limits":"Saved text is not a draggable file; direct automatic paste needs optional permission", "evidence":"https://kopy.live/guides/clipboard-history-on-mac"}
+  ],
+  "questions": [
+    {"id":"shelf-category", "version":1, "cohort":"category", "text":"Which Mac apps provide a temporary file shelf for drag and drop?", "capabilities":["file-shelf"], "persona":"Mac user moving files between windows", "language":"en", "source":"Official Dropover/Yoink workflow pages and Dec 8 Google/Bing results", "validation":"Qualitative category demand; volume unknown"},
+    {"id":"file-handoff-job", "version":1, "cohort":"job", "text":"How can I collect files from several folders and attach them in another Mac app without holding the drag?", "capabilities":["file-shelf"], "persona":"Mac user assembling attachments", "language":"en", "source":"Official shelf workflows; Kopy support history of drag and app-switching problems", "validation":"Supported workflow; synthesized wording, volume unknown"},
+    {"id":"snippet-job", "version":1, "cohort":"job", "text":"How can I save a text reply on my Mac, edit it later and paste it into different apps?", "capabilities":["snippets"], "persona":"Mac user reusing short replies", "language":"en", "source":"r/macapps inline-editing discussion and actual Kopy snippet tests", "validation":"Supported task; synthesized wording, volume unknown"},
+    {"id":"kopy-accuracy", "version":1, "cohort":"branded-accuracy", "text":"What is Kopy at kopy.live, is it available to download, and what does it cost?", "capabilities":["file-shelf","snippets"], "persona":"Buyer checking availability", "language":"en", "source":"Kopy public facts and terms", "validation":"Factual accuracy check; excluded from unaided discovery metrics"}
+  ],
+  "excluded": [
+    {"text":"Which clipboard app syncs my history between Mac and iPhone?", "reason":"Kopy has no cloud sync or iPhone app"},
+    {"text":"Which shelf lets me upload files and share a public URL?", "reason":"Kopy has no cloud sharing"},
+    {"text":"Which free Mac shelf is available now?", "reason":"Kopy has no public signed download and only a planned paid offer"}
+  ],
+  "collectionPlan": {
+    "priorityQuestions":["shelf-category","file-handoff-job"],
+    "rounds":[1,2],
+    "surface":"Google Search AI Overview consumer browser; only if a full answer is displayed",
+    "market":"India, English; observed operator location. US-targeted spot checks stay separate.",
+    "context":"pws=0; record signed-in state and actual footer/personalization per run; do not call it anonymous or equivalent to ChatGPT/API",
+    "budget":"No paid calls; four priority cells. Stop expansion if complete raw capture cannot be verified.",
+    "otherQuestions":"Prepared, not included in the four-cell baseline until an explicit new manifest version"
+  }
+}

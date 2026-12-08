@@ -447,13 +447,22 @@ export const documents: PublicDocument[] = [
     path: "/guides/move-files-between-mac-apps",
     title: "Move files between Mac apps with a temporary shelf",
     description:
-      "Use Kopy to set down Finder files, group a stack and drag files or images into another Mac app without confusing them with text snippets.",
-    updated,
+      "Move files between Mac windows with a temporary shelf. Follow a Finder-to-chat example, group files into stacks and fix common drag-and-drop problems.",
+    updated: "2026-12-08",
     category: "guide",
     blocks: [
       {
         kind: "paragraph",
         text: "A temporary shelf gives you somewhere to put files while you move to the destination window. In Kopy, you can drop a file onto the shelf, change apps, and drag it out when you are ready. A file card usually references its original file; it is not a backup copy.",
+      },
+      {
+        kind: "paragraph",
+        text: "Kopy requires macOS 14 or later. This guide describes the tested app workflow; a public signed installer is still being prepared. You can explore the interactive desktop demo on the homepage now. Checkout is test-only.",
+      },
+      { kind: "heading", text: "When Finder copy and paste is enough" },
+      {
+        kind: "paragraph",
+        text: "For a single transfer between Finder folders, select a file, press Command-C, switch to the destination folder and press Command-V. You can also drag straight between two visible windows. A shelf is useful when the destination is hidden or you want to collect files from several places before attaching them. You do not need a shelf for every transfer.",
       },
       { kind: "heading", text: "Carry a file to another app" },
       {
@@ -464,6 +473,20 @@ export const documents: PublicDocument[] = [
           "Move to the destination app and open Kopy from its edge or shortcut.",
           "Drag the file card into a destination that accepts that file type, such as a Finder folder or a compatible attachment area.",
         ],
+      },
+      { kind: "heading", text: "Example: attach a screenshot in chat" },
+      {
+        kind: "steps",
+        items: [
+          "Choose a harmless PNG screenshot in Finder. Drag it toward Kopy’s configured edge, wait for the shelf to open and release it inside the shelf.",
+          "Release the drag before switching to your chat window. Open the shelf again using the edge handle, menu bar or configured shortcut.",
+          "Drag the screenshot’s card into the chat’s file-attachment area. Wait for the chat to show its attachment preview before sending anything.",
+          "If the chat rejects the drop, use its Attach file button and select the original file instead. To send words rather than an attachment, select a saved text card, return to the chat composer and press Command-V.",
+        ],
+      },
+      {
+        kind: "paragraph",
+        text: "The expected result is an attachment preview in the destination, not an automatically sent message. The chat controls uploads, accepted formats and size limits. Kopy does not bypass them or send the message for you.",
       },
       { kind: "heading", text: "Group files into a stack" },
       {
@@ -479,6 +502,17 @@ export const documents: PublicDocument[] = [
       {
         kind: "paragraph",
         text: "If the file moved, was deleted or is no longer authorised, Kopy may be unable to transfer its reference. Find the current file in Finder and drop it onto the shelf again. Supported files supplied as promises by another app can have encrypted retained contents; this differs from an ordinary original-file reference.",
+      },
+      { kind: "heading", text: "If the drop does not work" },
+      {
+        kind: "list",
+        items: [
+          "Shelf does not open: check the edge and display selected in Settings, or open it from the menu bar. When dragging to a closed shelf, wait for it to open and release inside the panel, not on the thin handle.",
+          "Shelf disappears in a fullscreen app: check the fullscreen-hiding setting. An ordinary window and a fullscreen Space can follow different visibility settings.",
+          "Text does not attach: saved text and links use copy/paste. Drag a file or image card when the destination needs an attachment.",
+          "File will not transfer: verify that the original still exists and is authorised, then try a disposable file of the same type in Finder. If Finder accepts it but the chat does not, inspect the chat’s format and upload limits.",
+          "Want to cancel: press Escape while still holding the incoming drag, then release. Cancelling should add no item. For a reproducible failure, report the source app, destination app, macOS and Kopy versions without sharing private file contents.",
+        ],
       },
       { kind: "heading", text: "After the transfer" },
       {
