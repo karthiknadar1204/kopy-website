@@ -18,4 +18,4 @@ No customer auth, database, merchant secret, licence key, webhook receiver or cl
 
 ## Deployment verification
 
-The production deployment and the full public-site monitor must pass after this change is pushed. Retain their results in the local payment-run evidence and update this paragraph with the observed outcome.
+Code commit `a5d27f2` deployed to production as `dpl_Q7rrbMomKYiADss114eCCVsRGoDt` and reached READY. [GitHub verification](https://github.com/karthiknadar1204/kopy-website/actions/runs/48106343377) passed. The canonical https://kopy.live public-site monitor passed all 25 checks: 24 HTML/Markdown/discovery/purchase/share routes plus the forged-return check, including the new referrer policy and checkout destination. Logs are retained in the local `kopy-payments-20261208` evidence directory. This report-only follow-up does not change the deployed application code.
