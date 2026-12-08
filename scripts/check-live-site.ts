@@ -58,6 +58,25 @@ for (const path of paths) {
           /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/,
           `${path}: preview HTML must remain noindex`,
         );
+        if (path === "/purchase-complete")
+          assert.equal(
+            response.headers.get("referrer-policy"),
+            "no-referrer",
+            "Checkout return parameters must not be forwarded in navigation referrers",
+          );
+        if (path === "/buy") {
+          const href = content.match(
+            /href="(https:\/\/test\.checkout\.dodopayments\.com\/[^\"]+)"/,
+          )?.[1];
+          assert.ok(href, "The configured Dodo test checkout must be available");
+          const checkout = new URL(href.replaceAll("&amp;", "&"));
+          assert.equal(checkout.searchParams.get("quantity"), "1");
+          assert.equal(
+            checkout.searchParams.get("redirect_url"),
+            new URL("/purchase-complete", origin).href,
+            "Dodo must return to the deployed canonical website",
+          );
+        }
         if (path !== "/purchase-complete") {
           const canonical = content.match(
             /<link\b(?=[^>]*\brel="canonical")[^>]*>/,
@@ -102,6 +121,24 @@ for (const path of paths) {
       `${path}: ${error instanceof Error ? error.message : "request failed"}`,
     );
   }
+}
+try {
+  const forged = new URL("/purchase-complete", origin);
+  forged.search = new URLSearchParams({
+    status: "succeeded",
+    payment_id: "pay_unverified_fixture",
+    license_key: "unverified-return-fixture",
+  }).toString();
+  const response = await fetch(forged, { signal: AbortSignal.timeout(15000) });
+  assert.equal(response.status, 200);
+  const content = await response.text();
+  assert.match(content, /This page does not confirm a payment/);
+  assert.ok(!content.includes("unverified-return-fixture"), "Return parameters must not be reflected");
+  assert.ok(!content.includes("pay_unverified_fixture"), "Unverified payment IDs must not be reflected");
+  assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+  process.stdout.write("PASS untrusted checkout-return parameters\n");
+} catch (error) {
+  failures.push(`checkout return: ${error instanceof Error ? error.message : "request failed"}`);
 }
 if (failures.length) {
   process.stderr.write(`${failures.join("\n")}\n`);

@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/purchase-complete",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
     ];
   },
 };

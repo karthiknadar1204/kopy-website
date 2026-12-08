@@ -194,7 +194,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy support",
     description:
       "Get help with Kopy’s clipboard history, licence activation, file shelf, permissions, filters and persistent Undo.",
-    updated,
+    updated: "2026-12-08",
     category: "help",
     blocks: [
       {
@@ -219,11 +219,11 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "Activate the direct download" },
       {
         kind: "paragraph",
-        text: "Use the licence from your Dodo purchase email. Paste it into Kopy’s activation screen. The planned personal licence allows one active Mac; deactivate the old installation before moving to another Mac. Initial activation needs a connection. The proposed offline allowance is 30 days after a successful validation. Test-mode keys are only for the test build, and do not represent a live purchase.",
+        text: "Use the licence from your Dodo purchase email. Paste it into Kopy’s activation screen and choose Activate Kopy. The test licence allows one active Mac. To move it, open Settings → System → Manage licence → Deactivate this Mac on the old installation, then activate the new one. Initial activation needs a connection. Following successful validation, a connection failure allows up to 30 days of offline use. Test-mode keys are only for the test build and do not represent a live purchase.",
       },
       {
         kind: "paragraph",
-        text: "If an activation fails, check that the full key was pasted, reconnect and try again. If you reached the installation allowance or lost the purchase email, contact support using the purchase email address. Do not post your key in a public issue. A licensing error does not delete clipboard history.",
+        text: "If an activation fails, check that the full key was pasted, reconnect and try again. If you reached the installation allowance, no longer have the old Mac or lost the purchase email, contact support using the purchase email address. Do not post your key in a public issue. An invalid or refunded licence locks the direct app after its next online verification; offline grace does not override that rejection. Licensing errors and deactivation do not delete saved clipboard history.",
       },
       { kind: "heading", text: "Undo a delete or clear" },
       {

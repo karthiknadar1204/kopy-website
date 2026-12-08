@@ -2,6 +2,8 @@
 
 Configured and verified 6 December 2026. Canonical website: https://kopy.live . The site remains a noindex prelaunch preview; this is not an app release or an indexing launch.
 
+Update 8 December 2026: the [full test payment and refund flow](PAYMENT-VERIFICATION-2026-12-08.md) now passes on this domain, closing the historical successful-refund gate listed below.
+
 ## Hosting and DNS
 
 Hostinger registration is active and registrant email verification is complete. Nameservers remain `cosmos.dns-parking.com` and `nova.dns-parking.com`; no hosting purchase, transfer or nameserver migration was needed.

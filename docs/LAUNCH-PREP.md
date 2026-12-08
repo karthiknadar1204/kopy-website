@@ -2,6 +2,8 @@
 
 2026-11-21. Account-free Next.js website for the native macOS clipboard and file shelf. One-time proposed price: USD 2.99. Dodo hosted checkout and licence issuance. No customer accounts or database. No live payments, Apple membership/signing/submission or unsigned public downloads.
 
+Update 8 December 2026: the full Dodo test purchase → email → native activation → restart → installation-limit/deactivation → refund/revocation flow passed. The successful refund closes the historical wallet-balance blocker below. See [current payment verification](PAYMENT-VERIFICATION-2026-12-08.md). The canonical site is now https://kopy.live; indexing, live sales and Apple release work remain separate.
+
 ## Work list
 
 - [x] Research buyer intent and write page briefs.
