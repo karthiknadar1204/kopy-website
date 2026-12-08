@@ -26,13 +26,14 @@ const updated = "2026-11-21";
 export const documents: PublicDocument[] = [
   {
     path: "/",
-    title: "Kopy — Clipboard history and a file shelf for Mac",
+    title: "Kopy — Clipboard Manager & File Shelf for Mac",
     description:
-      `Keep copied text, links, screenshots and files close. Kopy is a native Mac clipboard shelf with search, snippets and persistent Undo. ${liveSales ? "One-time purchase: $2.99." : "One-time purchase planned at $2.99."}`,
-    updated: "2026-12-08",
+      `A clipboard manager for Mac with local history, editable text snippets and a file shelf for switching apps. ${liveSales ? "$2.99 one-time purchase." : "Prelaunch; planned $2.99 one-time purchase."}`,
+    updated: "2026-12-09",
     category: "product",
     blocks: [
       { kind: "paragraph", text: home.availability },
+      { kind: "paragraph", text: home.title.join(" ") },
       { kind: "paragraph", text: home.description },
       { kind: "paragraph", text: home.note },
       { kind: "heading", text: "Try the interactive demo" },
@@ -47,6 +48,10 @@ export const documents: PublicDocument[] = [
       ...features.flatMap((feature): ContentBlock[] => [
         { kind: "heading", text: feature.title },
         { kind: "paragraph", text: feature.text },
+        ...(feature.guide ? [{
+          kind: "links" as const,
+          links: [{ ...feature.guide, description: "Use Spotlight or find saved copies in Kopy." }],
+        }] : []),
       ]),
       { kind: "heading", text: home.workflowTitle.join(" ") },
       {
@@ -88,12 +93,12 @@ export const documents: PublicDocument[] = [
         kind: "links",
         links: [
           {
-            label: "How to use clipboard history on Mac",
+            label: "How to see clipboard history on Mac",
             href: "/guides/clipboard-history-on-mac",
-            description: "Save, find and reuse copied items.",
+            description: "Use the Spotlight shortcut or find saved copies in Kopy.",
           },
           {
-            label: "Move files between Mac apps",
+            label: "Use a file shelf between Mac apps",
             href: "/guides/move-files-between-mac-apps",
             description:
               "Use a temporary file shelf and understand file references.",
@@ -349,29 +354,29 @@ export const documents: PublicDocument[] = [
   },
   {
     path: "/guides",
-    title: "Practical Mac guides",
+    title: "Mac clipboard history and file shelf guides",
     description:
-      "Understand clipboard history and move files between apps with Kopy’s practical Mac workflow guides.",
-    updated,
+      "Find clipboard history with the Spotlight shortcut, save reusable text snippets, or use a temporary file shelf to carry files between Mac apps.",
+    updated: "2026-12-09",
     category: "guide",
     blocks: [
       {
         kind: "paragraph",
-        text: "Small workflows for the things between tasks. These guides explain what Kopy does, where macOS permissions matter and what stays on your Mac.",
+        text: "Looking for something you copied? Start with the clipboard guide and your Mac’s built-in option. Moving files between apps? Use the file shelf guide for a Finder-to-chat example. Both explain where Kopy helps and which tasks macOS already handles.",
       },
       {
         kind: "links",
         links: [
           {
-            label: "How to use clipboard history on Mac",
+            label: "How to see clipboard history on Mac",
             href: "/guides/clipboard-history-on-mac",
-            description: "Save, find and reuse copied text, links and images.",
+            description: "Find the Spotlight shortcut, understand older-copy limits, and save or edit text snippets in Kopy.",
           },
           {
-            label: "Move files between Mac apps with a shelf",
+            label: "File shelf for Mac: move files between apps",
             href: "/guides/move-files-between-mac-apps",
             description:
-              "Collect a file or a stack, then drag it into the next app.",
+              "Release a drag, switch windows, then attach a file or stack. Includes copy-versus-move and drop troubleshooting.",
           },
         ],
       },
@@ -379,22 +384,36 @@ export const documents: PublicDocument[] = [
   },
   {
     path: "/guides/clipboard-history-on-mac",
-    title: "How to use clipboard history on Mac with Kopy",
+    title: "How to see clipboard history on Mac",
     description:
-      "A practical guide to saving copied items, searching them, reusing text and recovering deleted history in Kopy for Mac.",
-    updated,
+      "Press Command-Space, then Command-4 for Spotlight clipboard history on macOS Tahoe 26+. Learn older-Mac options, recovery limits and Kopy’s saved snippets.",
+    updated: "2026-12-09",
     category: "guide",
     blocks: [
       {
         kind: "paragraph",
-        text: "Kopy keeps a searchable local history of supported copied items after you enable capture. You can return to an earlier piece of text, link or image without copying it from the original app again. It cannot recover clipboard content from before it was running and authorised to capture it.",
+        text: "On macOS Tahoe 26 and later, press Command-Space to open Spotlight, then Command-4 to open Clipboard. Enable clipboard history if prompted. You can then find an item that Spotlight has saved, copy it and paste it into your app.",
       },
-      { kind: "heading", text: "Check the built-in option first" },
+      { kind: "heading", text: "Mac clipboard history shortcut: Command-Space → Command-4" },
+      {
+        kind: "steps",
+        items: [
+          "Press Command-Space to open Spotlight, then Command-4 to select Clipboard.",
+          "If this is your first use, choose Enable. Copy a harmless piece of text in another app, then return to Spotlight’s Clipboard view.",
+          "Search or browse for the saved item and select it. Use its Copy button or press Command-C.",
+          "Return to the destination app and press Command-V to paste. To clear Spotlight’s saved clipboard history, use More → Clear History in that view.",
+        ],
+      },
+      { kind: "heading", text: "What about macOS Sequoia 15 or Sonoma 14?" },
       {
         kind: "paragraph",
-        text: "On macOS Tahoe 26 and later, Spotlight offers clipboard history. Apple explains how to enable and search it in the guides linked below. Kopy offers a different workflow: an edge shelf alongside file stacks, editable snippets, notes and persistent manual-delete Undo. If Spotlight already covers your needs, you may not need another utility.",
+        text: "Those releases do not include Tahoe’s Spotlight clipboard-history view. Command-V pastes the current clipboard item; viewing earlier copies needs a clipboard manager that was already recording them. Kopy supports macOS 14 and later and keeps a searchable local history after you enable capture. It cannot recover content copied before it was running and authorised to save it.",
       },
-      { kind: "heading", text: "Save and reuse a copied item" },
+      {
+        kind: "paragraph",
+        text: liveSales ? "Kopy is available from the purchase page. Its edge shelf adds file stacks, editable snippets, notes and persistent manual-delete Undo. If Spotlight already covers your needs, you may not need another utility." : "Kopy is in prelaunch: a public signed installer is still being prepared and checkout is test-only. The instructions below describe the tested app workflow. You can try the interactive desktop demo on the homepage. If Spotlight already covers your needs, you may not need another utility.",
+      },
+      { kind: "heading", text: "Find and paste an earlier copy in Kopy" },
       {
         kind: "steps",
         items: [
@@ -405,20 +424,56 @@ export const documents: PublicDocument[] = [
           "Select the card. Return to your destination and press Command-V. Optional automatic paste is available in the direct build after you grant the relevant macOS permission.",
         ],
       },
-      { kind: "heading", text: "Keep useful items close" },
+      { kind: "heading", text: "Save and edit reusable text snippets on Mac" },
+      {
+        kind: "steps",
+        items: [
+          "Open Kopy, choose Text, then New snippet.",
+          "Write something you reuse, such as ‘I’ve received your files and will review them today.’ Choose Save snippet.",
+          "To change it later, open the card’s menu, choose Edit snippet, update the words and choose Save changes. This updates the existing snippet instead of creating a duplicate.",
+          "Pin the snippet if you want to keep it close. Select its card to copy it, return to your message or document and press Command-V.",
+        ],
+      },
       {
         kind: "paragraph",
-        text: "Pin a frequently used item or add a note to make it easier to recognise. Pins and notes protect items from automatic cleanup and bulk clearing. In Text, you can also write a snippet directly and edit that saved snippet without creating a duplicate.",
+        text: "These are saved text snippets for manual copy and paste. Kopy does not automatically expand typed abbreviations. Files and images use a different drag-and-drop workflow; the file shelf guide below walks through it.",
+      },
+      {
+        kind: "links",
+        links: [{
+          label: "Use Kopy’s file shelf between apps",
+          href: "/guides/move-files-between-mac-apps",
+          description: "Collect a screenshot or file, change windows, then drag it into an attachment area.",
+        }],
+      },
+      { kind: "heading", text: "Keep useful copies close" },
+      {
+        kind: "paragraph",
+        text: "Pin a frequently used item or add a note to make it easier to recognise. Pins and notes protect items from automatic cleanup and bulk clearing. Kopy keeps history encrypted locally; it does not sync clipboard content between Macs.",
       },
       { kind: "heading", text: "Filter without losing history" },
       {
         kind: "paragraph",
         text: "The history controls can show the last hour, six hours or 24 hours. A filter changes what is visible; it does not delete other items. Choose Show all time to remove it. Clear shown history is a separate action with a confirmation.",
       },
-      { kind: "heading", text: "Recover an accidental delete" },
+      { kind: "heading", text: "Can I recover something I copied earlier?" },
+      {
+        kind: "paragraph",
+        text: "Only if it is still on the current clipboard or was saved somewhere, such as an enabled clipboard history or the original document. Enabling a history tool now does not reconstruct previous copies. If Kopy saved the item, search its history; if you manually deleted it in Kopy, check Undo.",
+      },
       {
         kind: "paragraph",
         text: "Use Undo in the recovery bar or history controls. The last 20 manual delete or clear actions survive quitting and reopening Kopy. This is a bounded recovery history, not a backup of everything you ever copied. An item removed by automatic cleanup is not the same as a manual delete action.",
+      },
+      { kind: "heading", text: "Why is my clipboard history empty?" },
+      {
+        kind: "list",
+        items: [
+          "In Spotlight, check that Clipboard is enabled, then copy a harmless test item. Content from before history was enabled may not be available.",
+          "In Kopy, check whether capture is paused. Enable clipboard history before copying a new test item; the Store build starts paused.",
+          "Clear the search field, select All and remove a time filter with Show all time. A hidden result is different from a deleted item.",
+          "Some source apps mark sensitive content so it is not saved. Do not disable a privacy protection just to capture passwords; try ordinary test text instead.",
+        ],
       },
       { kind: "heading", text: "Keep sensitive copying out" },
       {
@@ -455,24 +510,32 @@ export const documents: PublicDocument[] = [
   },
   {
     path: "/guides/move-files-between-mac-apps",
-    title: "Move files between Mac apps with a temporary shelf",
+    title: "File shelf for Mac: move files between apps",
     description:
-      "Move files between Mac windows with a temporary shelf. Follow a Finder-to-chat example, group files into stacks and fix common drag-and-drop problems.",
-    updated: "2026-12-08",
+      "Use a temporary file shelf on your Mac: drop files, release the drag, switch apps and attach them. Includes stacks, Finder copy vs move and drop fixes.",
+    updated: "2026-12-09",
     category: "guide",
     blocks: [
       {
         kind: "paragraph",
-        text: "A temporary shelf gives you somewhere to put files while you move to the destination window. In Kopy, you can drop a file onto the shelf, change apps, and drag it out when you are ready. A file card usually references its original file; it is not a backup copy.",
+        text: "A file shelf is a temporary place to collect files on your Mac before dropping them into another app. Drop a file onto Kopy’s shelf and release the mouse; you can then switch windows, collect more files or find the destination before dragging them out. This is a handoff on one Mac, not a transfer between computers.",
+      },
+      {
+        kind: "paragraph",
+        text: "An ordinary file card references its original file. Adding it to Kopy does not move or delete the original, and the shelf is not a backup. The receiving app decides what a drop does and which files it accepts.",
       },
       {
         kind: "paragraph",
         text: liveSales ? "Kopy requires macOS 14 or later. Download it from the purchase page and activate it with the licence delivered by Dodo Payments. You can explore the interactive desktop demo on the homepage before buying." : "Kopy requires macOS 14 or later. This guide describes the tested app workflow; a public signed installer is still being prepared. You can explore the interactive desktop demo on the homepage now. Checkout is test-only.",
       },
-      { kind: "heading", text: "When Finder copy and paste is enough" },
+      { kind: "heading", text: "Copy or move files between Finder folders" },
       {
         kind: "paragraph",
-        text: "For a single transfer between Finder folders, select a file, press Command-C, switch to the destination folder and press Command-V. You can also drag straight between two visible windows. A shelf is useful when the destination is hidden or you want to collect files from several places before attaching them. You do not need a shelf for every transfer.",
+        text: "For a single transfer between Finder folders, select a file and press Command-C. In the destination folder, press Command-V to copy it, or Option-Command-V to move it from its original location. You can also drag straight between two visible windows. Apple’s keyboard guide below documents these shortcuts.",
+      },
+      {
+        kind: "paragraph",
+        text: "A shelf helps when the destination is hidden or you want to gather files from several folders before attaching them. You can let go of a drag while navigating. For a straightforward folder-to-folder copy or move, Finder may be all you need.",
       },
       { kind: "heading", text: "Carry a file to another app" },
       {

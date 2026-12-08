@@ -4,7 +4,7 @@ export const home = {
   availability: liveSales ? "Made for Mac. Ready when you are." : "Made for Mac. Coming soon.",
   title: ["Keep it close.", "Keep going."],
   description:
-    "The file for your next window. The words you use every day. Kopy keeps your useful things on a little shelf at the edge of your Mac.",
+    "A clipboard manager and file shelf for Mac. Find earlier copies, save the words you reuse, and set files down while you switch apps. Your useful things, kept close.",
   note: `${liveSales ? "One-time" : "Planned one-time"} purchase. No account. No subscription.`,
   shortcutCaption: "Your shelf, one shortcut away.",
   featuresLabel: "The little things, handled",
@@ -74,6 +74,10 @@ export const features = [
     title: "Find the thing you copied.",
     text: "Search saved text, links, images and file references. Filter by kind or time, and keep useful items pinned.",
     symbol: "search",
+    guide: {
+      label: "See how clipboard history works",
+      href: "/guides/clipboard-history-on-mac",
+    },
   },
   {
     title: "Keep the words you reuse.",
@@ -89,6 +93,7 @@ export const features = [
   title: string;
   text: string;
   symbol: "shelf" | "search" | "text" | "undo";
+  guide?: { label: string; href: string };
 }[];
 
 export const comparison = {

@@ -1,6 +1,6 @@
 # Search research and page briefs
 
-Original research 2026-11-21; rechecked 2026-12-08. Audience: English-speaking Mac users moving text and files between apps. Initial market assumption: English/global, with US queries used as a research starting point. Search volume is unknown; no paid keyword subscription or advertising was used. The current decision, sourced keyword map and fifteen-question review are in [the Dec 8 page brief](SEO-PAGE-BRIEF-2026-12-08.md); current access and commands are in [SEO operations](SEO-OPERATIONS.md).
+Original research 2026-11-21; qualitative recheck 2026-12-08. Audience: English-speaking Mac users moving text and files between apps. The original pass had no volume estimates. The [December 9 keyword research and page decisions](SEO-KEYWORDS-2026-12-09.md) now supplies dated US English provider estimates, result checks and the current map for the existing homepage and guides. These estimates are separate from Kopy’s still-empty owned query reports. No advertising or new paid-service purchase was made. The [Dec 8 page brief](SEO-PAGE-BRIEF-2026-12-08.md) preserves the earlier shelf decision; current access and commands are in [SEO operations](SEO-OPERATIONS.md).
 
 ## Observed results
 

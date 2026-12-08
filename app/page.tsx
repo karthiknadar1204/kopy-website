@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: document?.title ?? "Kopy for Mac" },
   description: document?.description,
   alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
-  openGraph: { title: "Kopy — A little shelf for your Mac", url: "/" },
+  openGraph: { title: document?.title, description: document?.description, url: "/" },
 };
 
 export default function Home() {
@@ -95,6 +95,11 @@ export default function Home() {
                 </div>
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
+                {feature.guide && (
+                  <Link className="text-link" href={feature.guide.href}>
+                    {feature.guide.label}
+                  </Link>
+                )}
               </div>
             </article>
           ))}
