@@ -21,6 +21,9 @@ test("native-style history combines kind filters with text and metadata search",
   );
   state = shelfDemoReducer(state, { kind: "search", value: "no such item" });
   assert.equal(shelfClips(state, false).length, 0);
+  state = shelfDemoReducer(state, { kind: "search", value: "#D68B71" });
+  state = shelfDemoReducer(state, { kind: "filter", value: "text" });
+  assert.deepEqual(shelfClips(state, false).map((clip) => clip.id), ["studio-color"]);
 });
 
 test("clearing retains pinned items and Undo restores the original history", () => {

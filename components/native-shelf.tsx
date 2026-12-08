@@ -35,7 +35,6 @@ const filters: { value: ShelfFilter; label: string; symbol: DemoSymbolName }[] =
     { value: "link", label: "Links", symbol: "link" },
     { value: "image", label: "Images", symbol: "image" },
     { value: "file", label: "Files", symbol: "folder" },
-    { value: "color", label: "Colors", symbol: "color" },
   ];
 
 export function ClipArtwork({

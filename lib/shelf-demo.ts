@@ -1,7 +1,7 @@
 import { sampleFile, sampleText } from "./demo";
 
 export type ClipKind = "text" | "link" | "image" | "file" | "color";
-export type ShelfFilter = "all" | ClipKind;
+export type ShelfFilter = "all" | Exclude<ClipKind, "color">;
 export type ShelfClip = {
   id: string;
   title: string;
@@ -135,7 +135,8 @@ export function shelfClips(state: ShelfDemoState, fileSaved: boolean) {
   const query = state.query.trim().toLocaleLowerCase();
   return clips.filter(
     (clip) =>
-      (state.filter === "all" || clip.kind === state.filter) &&
+      (state.filter === "all" || clip.kind === state.filter ||
+        (state.filter === "text" && clip.kind === "color")) &&
       `${clip.title} ${clip.detail} ${clip.note} ${clip.kind === "file" ? clip.members.join(" ") : clip.value}`
         .toLocaleLowerCase()
         .includes(query),

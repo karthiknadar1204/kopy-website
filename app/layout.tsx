@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/chrome";
+import { PublicAnalytics } from "@/components/public-analytics";
+import { documents } from "@/lib/content";
 import { absolute, site } from "@/lib/site";
 import "./globals.css";
 
@@ -42,6 +44,9 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        {site.indexable && (
+          <PublicAnalytics paths={[...documents.map((document) => document.path), "/buy"]} />
+        )}
       </body>
     </html>
   );

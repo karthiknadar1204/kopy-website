@@ -1,0 +1,103 @@
+{
+  "source": "Installed launch-app-seo/references/query-filters.md",
+  "sourceSHA256": "d7f16e99a2cf9004a58f1ccc0f8b19aed63b35a22282d2c237e8a7e79715211a",
+  "checkedAt": "2026-12-08",
+  "scope": "20 preserved English RE2-subset families plus explicit five-word variant. Offline Python syntax/JSON checks are not actual Search Console matches; actual query data is currently empty. Cohorts overlap.",
+  "filters": [
+    {
+      "family": "1. Four or more words",
+      "expression": "^(?:\\S+\\s+){3,}\\S+$"
+    },
+    {
+      "family": "Five-word variant from the later review",
+      "expression": "^(?:\\S+\\s+){4,}\\S+$"
+    },
+    {
+      "family": "2. Eight or more words",
+      "expression": "^(?:\\S+\\s+){7,}\\S+$"
+    },
+    {
+      "family": "3. Ten or more words",
+      "expression": "^(?:\\S+\\s+){9,}\\S+$"
+    },
+    {
+      "family": "4. Question openings",
+      "expression": "(?i)^(?:who|what|when|where|why|how|which|can|could|should|would|will|do|does|did|is|are|was|were|has|have|had)\\b"
+    },
+    {
+      "family": "5. Request-style openings",
+      "expression": "(?i)^(?:give me|show me|help me|explain|recommend|suggest|generate|summari[sz]e|create|list|compare|find me|tell me)\\b"
+    },
+    {
+      "family": "6. How-to and instructions",
+      "expression": "(?i)\\b(?:how to|how do i|guides?|tutorials?|step by step|walkthroughs?|instructions?|getting started)\\b"
+    },
+    {
+      "family": "7. Learning and explanation",
+      "expression": "(?i)\\b(?:learn|learning|explain|explainer|understand|understanding|beginner|basics|methods?)\\b"
+    },
+    {
+      "family": "8. Definitions and glossary",
+      "expression": "(?i)\\b(?:what is|what are|define|definitions?|meanings?|stands for|acronyms?)\\b"
+    },
+    {
+      "family": "9. Yes-or-no question openings",
+      "expression": "(?i)^(?:can|could|should|would|will|do|does|did|is|are|was|were|has|have|had)\\b"
+    },
+    {
+      "family": "10. Problems and troubleshooting",
+      "expression": "(?i)\\b(?:fix|fixing|errors?|issues?|problems?|not working|broken|troubleshoot(?:ing)?|repair|failed|failure|unable to)\\b"
+    },
+    {
+      "family": "11. Comparisons and switching",
+      "expression": "(?i)\\b(?:vs|versus|compare|compared|comparing|comparisons?|alternatives?|competitors?|instead of|replacements?|better than|difference between|switch from|switching from)\\b"
+    },
+    {
+      "family": "12. Prices and billing",
+      "expression": "(?i)\\b(?:prices?|pricing|costs?|fees?|subscriptions?|how much|per month|per year)\\b"
+    },
+    {
+      "family": "13. Reviews and independent opinion",
+      "expression": "(?i)\\b(?:reviews?|ratings?|reddit|trustpilot|g2|capterra|worth it|testimonials?)\\b"
+    },
+    {
+      "family": "14. Recommendations and rankings",
+      "expression": "(?i)\\b(?:best|top|better|cheapest|top[- ]rated|recommended|recommendations?|highest rated)\\b"
+    },
+    {
+      "family": "15. Purchase or acquisition language",
+      "expression": "(?i)\\b(?:buy|purchase|order|shop|checkout|hire|book|booking|reserve|reservation|appointment|demo|quote|sign up|free trial|sale|deals?|discount|coupons?|promo(?:tional)? codes?|affordable|budget|cheap|clearance)\\b|\\bunder\\s+[$\u20ac\u00a3]?\\d+"
+    },
+    {
+      "family": "16. Freshness and dates",
+      "expression": "(?i)\\b(?:latest|new|newest|recent|recently|updated|up to date|current|this year|this month|new release|new version)\\b|\\b20\\d{2}\\b"
+    },
+    {
+      "family": "17. Support and reputation",
+      "expression": "(?i)\\b(?:customer service|support|warrant(?:y|ies)|refunds?|return policy|returns?|complaints?|legit|scam|trustworthy)\\b"
+    },
+    {
+      "family": "18. Product specifications and capabilities",
+      "expression": "(?i)\\b(?:features?|specs?|specifications?|options?|versions?|models?|quality|compatible|compatibility|dimensions?|colors?|colours?|sizes?|sizing)\\b"
+    },
+    {
+      "family": "19. Software and integrations",
+      "expression": "(?i)\\b(?:tools?|software|apps?|systems?|platforms?|applications?|programs?|solutions?|portals?|suites?|services?|integrations?|apis?|webhooks?)\\b"
+    },
+    {
+      "family": "20. Availability and location language",
+      "expression": "(?i)\\b(?:near me|nearby|nearest|open now|opening hours?|opening times?|available|availability|in stock|out of stock|online|delivery|pickup|same day)\\b"
+    }
+  ],
+  "kopy": {
+    "brand": "(?i)\\b(?:kopy|kopy\\.live)\\b",
+    "brandLimit": "Bare Kopy may be a namesake; manually label brand/nonbrand/uncertain. Omitted query rows prevent complete brand/nonbrand partitioning.",
+    "guidePages": "^https://kopy\\.live/guides/",
+    "selectedFamilies": [
+      "How-to and instructions",
+      "Problems and troubleshooting",
+      "Comparisons and switching",
+      "Five-word variant from the later review"
+    ]
+  }
+}

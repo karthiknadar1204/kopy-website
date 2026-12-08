@@ -116,7 +116,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy privacy policy",
     description:
       "How Kopy handles clipboard history, local storage, licences, website visits, permissions and deletion.",
-    updated,
+    updated: "2026-12-08",
     category: "legal",
     blocks: [
       {
@@ -166,7 +166,11 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "This website" },
       {
         kind: "paragraph",
-        text: "This site does not run client analytics, advertising, signup forms or a mailing list. The hosting provider processes normal request information, including IP addresses, for delivery and security. Following a Dodo checkout link opens Dodo’s site and its policies apply. Contacting support sends the information you choose to include to the support email provider. This site does not set account or analytics cookies.",
+        text: "The production website uses Vercel Web Analytics for aggregate visits to its public pages and purchase-information page. This can include page paths, referring websites, approximate location, device and browser information. Our page-view filter removes query strings and fragments, excludes checkout-return and unknown/private routes, and sends no custom events, clipboard contents, licence keys or customer profiles. Vercel describes its analytics as cookie-free, using a temporary request-derived identifier rather than a permanent visitor profile. Preview deployments do not send these analytics. The native Kopy app still has no analytics SDK.",
+      },
+      {
+        kind: "paragraph",
+        text: "There is no advertising, signup form or mailing list on this site. The hosting provider also processes normal request information, including IP addresses, for delivery and security. Following a Dodo checkout link opens Dodo’s site and its policies apply. Contacting support sends the information you choose to include to the support email provider. This site does not set account or analytics cookies.",
       },
       {
         kind: "paragraph",
@@ -184,6 +188,11 @@ export const documents: PublicDocument[] = [
             label: "Vercel privacy policy",
             href: "https://vercel.com/legal/privacy-policy",
             description: "Website hosting and request processing.",
+          },
+          {
+            label: "Vercel Web Analytics privacy",
+            href: "https://vercel.com/docs/analytics/privacy-policy",
+            description: "Aggregate website measurement and its data practices.",
           },
         ],
       },
@@ -536,6 +545,11 @@ export const documents: PublicDocument[] = [
             label: "Explore Kopy",
             href: "/",
             description: "See the native shelf.",
+          },
+          {
+            label: "Apple: Mac keyboard shortcuts",
+            href: "https://support.apple.com/en-us/102650",
+            description: "Finder copy and paste and other built-in shortcuts.",
           },
         ],
       },
