@@ -1,6 +1,6 @@
 # Search research and page briefs
 
-Reviewed 2026-11-21. Audience: English-speaking Mac users moving text and files between apps. Initial market assumption: English/global, with US queries used as a research starting point. Search volume is unknown; no paid keyword subscription or advertising was used.
+Original research 2026-11-21; rechecked 2026-12-08. Audience: English-speaking Mac users moving text and files between apps. Initial market assumption: English/global, with US queries used as a research starting point. Search volume is unknown; no paid keyword subscription or advertising was used. The current decision, sourced keyword map and fifteen-question review are in [the Dec 8 page brief](SEO-PAGE-BRIEF-2026-12-08.md); current access and commands are in [SEO operations](SEO-OPERATIONS.md).
 
 ## Observed results
 
@@ -30,6 +30,10 @@ Both live prompt documents were fetched and read before implementation.
 1. AI-readable site: implement a typed public-content allowlist shared by HTML and Markdown. Cover home, legal/support/changelog and guides; exclude checkout-result state, private APIs, drafts and secrets. Keep Markdown noindex and out of the HTML sitemap. Keep ordinary requests HTML. If content negotiation is omitted, record it as a scoped omission rather than claiming full prompt parity. AI discovery files are compatibility aids, not guaranteed ranking improvements. No training-crawler permission changes are authorized or required.
 2. AI citation data pages: no public dataset of independently measured user outcomes, competitor benchmarks or sufficient aggregate product usage exists. Skip statistics/research pages and dataset markup. Never use test payment records, private licence data or fixture counts as market statistics. Publish useful factual product/support content instead. Reassess only when a real, publishable study exists.
 
-## Preview and measurement
+## Current discovery and measurement
 
-The user selected a preview URL. Keep it noindex and leave custom-domain/DNS/Search Console verification pending. GumCLI 2.3.3 was present, but `seo` profile sites.list returned SCOPE_MISSING for webmasters.readonly. This is an authorization failure, not an empty search result. No Kopy impressions/clicks or indexed status have been asserted. Reauthorize the operator profile and verify the chosen production property when a real production domain exists.
+The owner selected kopy.live and on Dec 8 authorized public indexing while checkout remains test-only. Google domain ownership is now verified. The sitemap processed eight public pages; stored inspections later confirmed the homepage and file guide indexed. The other six URLs were not individually inspected. GumCLI 2.3.3 reads sc-domain:kopy.live through the renewed existing `magnify-seo` read-only profile; do not use the unconfigured `seo` profile. Comparable finalized baseline reports succeeded with no rows. Those windows end Dec 5, before the domain setup, so they are not evidence of an established site's traffic loss.
+
+Bing was verified manually through CNAME, without granting access to Google Search Console. Its sitemap submission is processing. Its free Keyword Research view for `mac file shelf` (All markets/languages/devices, 3M) returned insufficient trend data and no related-keyword rows, alongside a result-URL list. That does not establish zero market demand or Google search volume. Bing AI Performance is available but its current sample has no query rows.
+
+Two Google AI Overview prose spot checks used the frozen question registry, English/India, signed in with pws=0. Neither captured answer named Kopy. Some inline Related results sources were not fully captured, account memory settings/cache age are unknown, and expansion stopped at the smoke test. These are limited observations, not a complete repeated panel, a ChatGPT audit, a US sample or a visibility percentage. Raw excerpts and evidence-bound annotations remain private. See [the registry](seo/questions.v1.json) and [annotation rules](seo/annotation-spec.v1.md).

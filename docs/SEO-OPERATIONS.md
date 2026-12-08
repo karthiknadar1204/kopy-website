@@ -1,102 +1,100 @@
-# Kopy search and release operations
+# Kopy search operations
 
-Updated 2026-12-06. Canonical origin: https://kopy.live . The custom domain remains an intentionally noindex prelaunch site. There are no claimed rankings, indexed pages, search clicks or live sales.
+Updated December 8, 2026. Canonical origin: https://kopy.live. Public indexing is authorized; the app, installer and payments remain prelaunch/test-only. Use [the 22-stage run record](SEO-WORKFLOW-2026-12-08.md) as the current state, [research](SEO-RESEARCH.md) for sources, and [the selected-page brief](SEO-PAGE-BRIEF-2026-12-08.md) for the decision.
 
-## What exists now
+## Verified connections and boundaries
 
-The homepage explains the clipboard/file shelf, actual fixture screenshots, supported macOS, planned USD 2.99 licence and release status. Support, privacy, terms, changelog, guides hub and two distinct task guides have server-rendered HTML, titles, descriptions, canonical links and incoming links. SoftwareApplication metadata contains factual product fields without fabricated reviews or a live purchase offer. The share image, robots and sitemap resolve. The sitemap contains canonical HTML content, not Markdown alternates, checkout state or drafts.
+- Google property: `sc-domain:kopy.live`, verified through additive Hostinger DNS TXT. Keep the verification record. Google processed the canonical sitemap with eight submitted pages and no errors/warnings. Stored inspections confirmed the homepage and file guide indexed with matching Google/user canonicals. This is two inspected URLs, not an eight-page index census.
+- GumCLI: `/opt/homebrew/bin/gum`, version 2.3.3, existing `magnify-seo` profile, operator account with domain ownership and `webmasters.readonly`. Its consent screen retains the existing operator client's Magnify name. This is unrelated to customer authentication; Kopy has no Google login or customer accounts. The unused `seo` profile is not configured. A revoked reporting token was renewed; a real read now succeeds.
+- Bing: manually verified `https://kopy.live/` through an additive CNAME. No Search Console import grant was used. Sitemap submitted successfully and processing; discovery/index inclusion remain separate. Its AI Performance report is available but currently has no query rows.
+- Vercel: production `SITE_INDEXABLE=true`; Preview/Development `false`. `/buy`, `/purchase-complete`, alternate Markdown and discovery text retain noindex. No live payment URL or public unsigned installer was enabled.
+- No Google Ads/Keyword Planner grant, Ahrefs subscription, paid AI collector or OpenSEO Kopy project was created. General keyword volumes/difficulty remain unknown. Bing's free phrase view supplied no sufficient trend data for `mac file shelf`, not zero demand.
+- Root `llms.txt`, `llms-full.txt`, `ai.txt`, eight public Markdown representations and the canonical HTML sitemap use the existing public-content registry. Explicit Markdown routes are intentional; an Accept header does not turn HTML into Markdown. No training-crawler policy was changed.
 
-Both ScrollLaunch documents were assessed:
+## Read actual Google data
 
-- https://scrolllaunch.com/prompts/ai-readable-site.md : HTML and `.md` use an explicit public-only registry. `llms.txt`, `llms-full.txt` and `ai.txt` expose public content only. Alternate Markdown responses carry noindex and canonical HTML references. Content negotiation on the same HTML URL was intentionally omitted: explicit alternates avoid a second representation in the HTML CDN cache. Ordinary HTML requests remain HTML. These files are not ranking boosts or a promise that AI services will cite Kopy.
-- https://scrolllaunch.com/prompts/ai-citation-data-pages.md : no eligible original dataset exists yet. Do not manufacture research pages or convert test sales/fixture counts into public statistics. Revisit only after a real publishable study with method, date and denominators exists.
-
-The first pages to review after indexing are the homepage and `/guides/clipboard-history-on-mac`. The file shelf guide answers a separate intent at `/guides/move-files-between-mac-apps`. Keyword themes come from qualitative searches, not paid volume estimates. The guide acknowledges Apple's built-in history on macOS Tahoe 26 and later, rather than pretending that feature never exists.
-
-## Verify each website change
-
-From the website repository:
-
-```sh
-pnpm check
-CHECK_SITE_URL=https://kopy.live pnpm exec tsx scripts/check-live-site.ts
-```
-
-The second command checks 24 routes, noindex on preview HTML, content types, canonical origins, sitemap membership and internal destinations. Open changed pages on desktop and at phone width too. Check the real checkout destination and release availability text. Never put a private Dodo API key into this repository, hosting environment or browser bundle: the website only needs a public hosted test-checkout URL.
-
-CI checks every main push and pull request. The public-site check runs daily at 03:17 UTC / 08:47 Asia/Kolkata, with manual dispatch as well. A hosted smoke run passed on November 21: https://github.com/karthiknadar1204/kopy-website/actions/runs/44870589904 . That run is historical evidence; the custom-domain check is recorded in `docs/DOMAIN-SETUP-2026-12.md`. In GitHub notification settings, enable Actions failure notifications for this repository if email alerts are wanted; delivery is not proven just because a workflow exists. No Codex recurring automation was created.
-
-## What can happen before the domain is chosen?
-
-| Work | Before the domain | After the final domain is connected |
-| --- | --- | --- |
-| Buyer questions, competitor research and page briefs | Research now. Keyword discovery does not require ownership of a domain. | Use actual search data to refine the topics. |
-| Useful pages, both ScrollLaunch assessments and technical preparation | Already prepared; the homepage now also has a sourced Spotlight comparison shared with Markdown. | Verify final URLs, indexing directives, sitemap and internal links again. |
-| Uptime and build checks | Already configured against the preview; failure-email delivery still depends on GitHub notification settings. | Change the monitored origin and confirm a hosted run against it. |
-| GumCLI installation and reporting authorization | Already installed. The existing Search Console profile needs its missing scope repaired; that can happen before buying a domain. | Read the exact verified property. GumCLI authorization does not itself verify the website. |
-| Search Console ownership and notices | A preview URL-prefix property could be verified if desired, but the intentionally noindex preview is not expected to collect useful organic traffic. | Prefer the final Domain property with DNS verification; review Search Console email settings. |
-| Sitemap and indexing review | Validate the generated files and noindex behaviour now. | Submit the final sitemap, inspect priority URLs and request indexing when appropriate. |
-| Queries, positions, clicks and page improvements | Use qualitative research while there is no relevant Google performance data. | Save a real baseline and compare finalised periods as data becomes available. |
-| Keyword Planner | Separate, optional Google Ads API/developer-token setup; no advertising spend is authorised. Search Console read-only access does not include it. | The same separate access is needed; buying a domain does not unlock it. |
-| Google customer sign-in approval | Not applicable to Kopy's account-free licence flow. | Still not applicable unless a future product feature actually introduces Google sign-in. |
-| App Store search preparation | Draft listing copy, keywords and screenshots now. | Upload and validate after Apple account setup; GumCLI website reports do not measure App Store search. |
-
-This website design pass does not change Google authorization, notifications or property ownership. Keep preview indexing disabled until the launch decision. A purchased domain is not required for all SEO work, and domain verification alone does not create rankings or traffic.
-
-## Turn the preview into an indexed launch later
-
-1. The chosen domain is `https://kopy.live`, with `www.kopy.live` redirecting to it. Website configuration, native links and Store listing URL files now use this host. See `docs/DOMAIN-SETUP-2026-12.md` for DNS, HTTPS and checkout-return verification. Search ownership is a separate pending step.
-2. Keep `SITE_INDEXABLE=false` until public release is authorised. Finish consumer terms/refund policy, signed distribution and final testing first. At the launch decision, explicitly set `SITE_INDEXABLE=true` and deploy. Check the final HTML robots metadata and response header again. Keep `.md` alternates and checkout/result pages noindex. Update the daily checker’s public-HTML indexing expectation as part of that launch change; it currently deliberately asserts preview noindex.
-3. In Google Search Console, add the final Domain property, copy its TXT verification record into that domain's DNS, then Verify. A URL-prefix property can use its supplied alternate verification method when DNS is unavailable. Do not claim ownership of a domain you have not selected.
-4. Submit the final `/sitemap.xml`. Inspect the homepage and both guide URLs. Use Test live URL and, when appropriate, one Request indexing for a new or substantially revised page. These actions do not guarantee indexing.
-5. Repair the operator's GumCLI profile and read the exact property. Google sign-in approval for Kopy's customers is not needed: Kopy has no customer login. A Desktop OAuth client for the operator's Search Console reporting is a separate tool permission.
-
-## GumCLI: exact read-only reporting sequence
-
-GumCLI 2.3.3 is already installed on this Mac. During preparation, `sites.list` failed with `SCOPE_MISSING` for `webmasters.readonly`. That means access failed; it does not mean Google returned zero queries. Reauthorize only the reporting service, then verify the intended property appears:
+Start with the installed contract and verified property. These commands do not publish, request indexing, buy keywords or modify Google:
 
 ```sh
 gum --version
-gum --profile seo auth login --service searchconsole
-gum --profile seo read searchconsole.sites.list --output json
+gum describe searchconsole.searchanalytics.query
+gum --profile magnify-seo read searchconsole.sites.list --output json
+gum --profile magnify-seo read searchconsole.sitemaps.list \
+  --args '{"siteUrl":"sc-domain:kopy.live"}' --output json
 ```
 
-After the final property is verified, replace the example property and URL below. Choose a final data window; do not run these example-domain queries literally:
+If a previously working grant expires, renew only the reporting scope, using the existing client and correct owner account:
 
 ```sh
-gum --profile seo read searchconsole.searchanalytics.query \
-  --args '{"siteUrl":"sc-domain:YOUR_DOMAIN","body":{"startDate":"2026-10-18","endDate":"2026-11-14","type":"web","dataState":"final","dimensions":["page","query"],"rowLimit":1000}}' \
-  --output json
-
-gum --profile seo read searchconsole.urlInspection.index.inspect \
-  --args '{"body":{"siteUrl":"sc-domain:YOUR_DOMAIN","inspectionUrl":"https://YOUR_DOMAIN/"}}' \
-  --output json
+gum --profile magnify-seo auth login \
+  --scope https://www.googleapis.com/auth/webmasters.readonly
 ```
 
-Use the latest 28 finalised days and the previous 28, keeping search type, geography and device filters comparable. Repeat the performance query with dimensions omitted for property totals, `["page"]` for pages and `["query"]` for terms. Page through more than 1,000 grouped rows with `startRow`; Google can omit rare queries. The reusable skill's report script can collect both windows:
+Do not put client secrets, access/refresh tokens, raw account exports or licence keys in Git. Keep outputs under the private Kopy SEO directory with directory mode 700/file mode 600. Use the skill's collector for both comparable finalized windows, property totals, pages, queries and page/query pairs:
 
 ```sh
+umask 077
 python3 /Users/karthiknadar/.codex/skills/launch-app-seo/scripts/search_console_report.py \
-  --profile seo --site-url sc-domain:YOUR_DOMAIN \
-  --inspect https://YOUR_DOMAIN/
+  --profile magnify-seo --site-url sc-domain:kopy.live \
+  > /Users/karthiknadar/Documents/Codex/Kopy-SEO/search-report.json
 ```
 
-Keep reports private. The URL Inspection API returns Google's stored crawl result; use Search Console's UI for a live test or a normal indexing request. Read-only Search Console does not provide general market keyword volumes, ad research, backlinks, revenue, App Store rankings or automatic content changes. Keyword Planner needs separate Google Ads API/developer-token setup; no ad buying or Ads access was configured here.
+That stable output is overwritten deliberately; dated run folders preserve baselines. The collector defaults to a conservative finalized end date and eight Search Analytics reads. Add bounded stored inspections only when new evidence warrants them:
 
-## Decide what to improve
+```sh
+gum --profile magnify-seo read searchconsole.urlInspection.index.inspect \
+  --args '{"body":{"inspectionUrl":"https://kopy.live/guides/move-files-between-mac-apps","siteUrl":"sc-domain:kopy.live","languageCode":"en-US"}}' \
+  --output json
+```
 
-- No indexing: inspect fetch, canonical, noindex/robots, sitemap and incoming links first. Do not publish more pages to compensate for a fetch problem.
-- Impressions but few clicks: inspect the actual query and search results, intent, position, title and description. A low click rate at a low position is not automatically a bad title.
-- Relevant terms around positions 8–30: improve the matching page with a clearer answer, current screenshots and useful internal links. Avoid a second near-duplicate page for the same answer.
-- Clicks but weak purchase interest: check offer clarity, platform requirements, demo, release availability and checkout. Search Console alone cannot identify visitor-to-purchase conversion.
-- No query rows in a successful response: inspect property totals and page data, then stored indexing results. New sites can take time; an authorization error is a different condition.
+The Inspection API returns Google's **stored** state. The Search Console UI supplies live fetch/render tests and normal Request indexing. Neither a request nor a sitemap receipt guarantees inclusion. Do not repeatedly resubmit the same URL or use Google's specialist Indexing API for ordinary guides.
 
-Review indexing during week one, early signals around day 14 and finalised 28-day comparisons when available. These are review intervals, not ranking deadlines. Improve one evidence-backed page per review; don't require a low-value article every day.
+The saved baseline compares Nov 8–Dec 5 with Oct 11–Nov 7, Web/final, all countries/devices. All eight grouped/total responses were successfully empty. Those periods predate domain setup; no historical traffic decline or CTR problem is inferred. Search Console's current UI is still processing performance data. Query rows can be anonymous/omitted/truncated; their sums need not equal property totals.
 
-## Purchases, backlinks and distribution
+## Keywords and one useful change
 
-Dodo's dashboard/API is the source for payment status, refunds, delivered grants and activation seats. The native app validates access. A checkout return URL never proves payment. The site intentionally has no customer database, client analytics or visitor-to-purchase attribution. GumCLI measures website search visibility after a verified production property exists; it cannot reconcile revenue.
+Use the [sourced keyword map](SEO-PAGE-BRIEF-2026-12-08.md#keyword-map). Improve the existing file-shelf guide first; it now contains a built-in Finder alternative, concrete screenshot-to-chat example and troubleshooting based on actual Kopy support issues. Do not create another URL for equivalent wording.
 
-A backlink is another website linking to a useful Kopy page. Earn relevant links through an original guide, a real product listing, a reviewer or helpful community participation. Do not buy link packages, fabricate reviews or mass-post clones of articles. Track a small sheet of publication URL, linked Kopy page, date and purpose; keep internal links between relevant guides and product pages useful to readers.
+[query-filters.v1.json](seo/query-filters.v1.json) preserves all twenty reviewed families plus the explicit five-word variant and Kopy's brand/page expressions. Offline JSON/syntax checks passed. Apply the relevant expressions only when actual query rows exist, inspect their matches and save the page/query cohort. Kopy is an ambiguous name: manually review namesakes. Long queries are not evidence of AI origin, and overlapping cohorts are not additive unique demand.
 
-Unpublished X/Medium/directory drafts are in `docs/LAUNCH-DRAFTS.md`. Publish only after authorisation and release readiness. Link to the relevant final page, use campaign tags on external campaign links if useful, and keep sitemap/canonical URLs clean. No posts, emails to prospects or directory submissions were sent in this pass.
+At the next manual review, save comparable finalized periods, inspect a real page/query bottleneck, read current results and the existing answer, then choose one brief, patch, correction, distribution draft or justified observation. Keep the fifteen-question decision record with that task. Review December 15, 2026, or when useful new query/indexing data arrives; this date is not a ranking deadline or a newly enabled weekly job.
+
+## Public checks and operational alerts
+
+```sh
+pnpm check
+CHECK_SITE_URL=https://kopy.live CHECK_INDEXABLE=true \
+  pnpm exec tsx scripts/check-live-site.ts
+```
+
+For a preview, pass `CHECK_INDEXABLE=false`. When fetching a local/preview build whose canonical remains the production domain, also pass `CHECK_CANONICAL_ORIGIN=https://kopy.live`. The checker covers the 24 public responses, four excluded Markdown paths, eight warmed representation/parity checks and forged checkout-return handling: 37 named checks. It verifies expected HTML/header index policy, canonical sitemap inventory, Markdown discovery/parity, known internal destinations, test checkout and private exclusions. It is not an App Store approval, full accessibility audit or Google indexing guarantee.
+
+The existing **Check public site** GitHub workflow is active daily at 03:17 UTC / 08:47 Asia/Kolkata. GitHub may delay scheduled runs. It has read-only repository permissions, runs the bounded public checker and makes no content/account/payment changes. GitHub's runner owns retries and incident grouping; no separate retry storm or duplicate schedule was added.
+
+- [Normal hosted run](https://github.com/karthiknadar1204/kopy-website/actions/runs/48114764729): success.
+- [Intentional alert test](https://github.com/karthiknadar1204/kopy-website/actions/runs/48115056595): expected failure, clearly labelled, no live-site change. The owner confirmed receipt of its failure email.
+- [Recovery run](https://github.com/karthiknadar1204/kopy-website/actions/runs/48115260086): success with `alert_test=false`.
+
+The GitHub owner already has Actions email notifications enabled for failed workflows. Search Console's email notifications are enabled and Search generative AI is set to Include; no topic unsubscribe was found. Quiet new-property query data does not trigger an outage alert.
+
+To test delivery later: open Actions → Check public site → Run workflow, keep the production URL and indexable=true, select the explicit intentional test once, verify the failure email, then run again with the test unchecked. Never revoke a real token or break production to test an alert. The test input defaults off and scheduled runs keep it off. To stop the existing schedule, disable this workflow in GitHub; no local LaunchAgent or Codex automation was added.
+
+## Measurement and limits
+
+The existing Vercel project has Web Analytics enabled. Its actual team plan is Hobby: current published terms include 50,000 events/month shared across the team, no additional-event billing; collection pauses at the free limit. No plan, trial, paid add-on or custom-event feature was enabled. Recheck the plan before changing it: Pro's metered events have a different cost contract. [Provider pricing](https://vercel.com/docs/analytics/limits-and-pricing).
+
+`@vercel/analytics` 2.0.1 measures only allowlisted production public pages and `/buy`, with all page-URL query strings/fragments removed. It is not mounted on a direct checkout return; beforeSend also rejects return/private/unknown paths, previews and custom events. The public privacy policy documents website measurement separately from the native app, which has no analytics SDK. Respect the provider's aggregate definitions and retention; cookie-free does not mean no data processing. [Provider privacy](https://vercel.com/docs/analytics/privacy-policy).
+
+Actual receipt: after enabling the official reporting toggle and confirming `enabledAt`, a read grouped by requestPath returned one QA page view each for `/`, `/guides` and `/guides/move-files-between-mac-apps`, in the provider-rounded 17:00–18:00 UTC window on Dec 8. These are testing events, not customers. The earlier ID-only state returned `web_analytics_not_enabled`; do not use an ID or script tag alone as connection proof.
+
+| Evidence | Actual unit / current limit |
+| --- | --- |
+| Google Web | Search impressions, clicks, CTR and average position; currently no usable query rows. |
+| Google generative AI | Its report can overlap Web; do not add the two as separate audiences. This property's Web UI is processing, so no separate metric is asserted. |
+| Bing AI Performance | Sampled Microsoft Copilots/Partners citations and grounding queries, not all private user prompts or visits. Current query table is empty. |
+| Vercel Analytics | Aggregate page views/visitors/referrers under its definitions. A `/buy` view is purchase interest, not checkout success or revenue. Hobby has no custom events/UTM reporting. |
+| AI spot checks | Two English/India Google AI Overview prose observations, limited capture; no representative share or complete citation baseline. |
+| Dodo test proof | Hosted checkout, email, licence activation/move/refund/revocation verified in the payment record. Test payments are not revenue. |
+| Native/install/store | Signed installer and Apple outcomes await release setup. No visitor-to-install-to-purchase join is currently measured. |
+
+No automatic publication or outreach is enabled. Native customer history, private licences and raw provider results stay outside the public SEO representations. Preserve unknown attribution; a page view, citation, confirmed payment, refund and retained user remain separate outcomes.

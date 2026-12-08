@@ -1,6 +1,6 @@
 # Launch drafts — not published
 
-Use only after a signed download and live purchase flow are verified. Replace the production URL before publishing. No social posts, emails or directory submissions were sent during preparation.
+Use only after a signed download and live purchase flow are verified. Canonical destination: https://kopy.live/. No social posts, outreach emails or directory submissions were sent during this SEO pass. See [the qualified prospect and contribution pack](SEO-DISTRIBUTION-2026-12-08.md) for current routes, conditions and actual delivery states.
 
 ## X product demonstration
 
@@ -26,4 +26,4 @@ Candidate destinations: ScrollLaunch, LaunchLlama and Product Hunt. Check their 
 
 ## Weekly review procedure
 
-Check website availability and real download/purchase links. Review finalized Search Console page/query data through the authorized read-only operator profile and Dodo's sales/refund/licence reports separately. Compare consistent windows; do not mistake one-time sales for MRR. Choose one page improvement from actual evidence. Record its baseline, change and next review window. There is no recurring automation yet.
+Check website availability and real download/purchase links. Review finalized Search Console page/query data through the authorized read-only operator profile and Dodo's sales/refund/licence reports separately. Compare consistent windows; do not mistake one-time sales for MRR. Choose one page improvement from actual evidence. Record its baseline, change and next review window. The weekly research procedure remains manual. The separate existing daily public-site monitor is active, and its failure email and recovery run were verified Dec 8. It does not read Search Console or publish content.

@@ -28,7 +28,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy — Clipboard history and a file shelf for Mac",
     description:
       "Keep copied text, links, screenshots and files close. Kopy is a native Mac clipboard shelf with search, snippets and persistent Undo. One-time purchase planned at $2.99.",
-    updated,
+    updated: "2026-12-08",
     category: "product",
     blocks: [
       { kind: "paragraph", text: home.availability },
