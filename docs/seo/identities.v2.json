@@ -1,0 +1,167 @@
+{
+  "version": "kopy-identities-v2",
+  "checkedAt": "2026-12-09",
+  "entities": [
+    {
+      "id": "kopy-mac",
+      "name": "Kopy",
+      "role": "owned",
+      "domains": [
+        "kopy.live"
+      ],
+      "aliases": [],
+      "include": "The native Mac clipboard/file shelf; domain or product context must resolve the name",
+      "exclude": "Other products named Kopy, generic copying, domain-only citation labels",
+      "source": "https://kopy.live/"
+    },
+    {
+      "id": "dropover",
+      "name": "Dropover",
+      "role": "competitor",
+      "domains": [
+        "dropoverapp.com"
+      ],
+      "source": "https://dropoverapp.com/"
+    },
+    {
+      "id": "yoink",
+      "name": "Yoink",
+      "role": "competitor",
+      "domains": [
+        "eternalstorms.at"
+      ],
+      "source": "https://eternalstorms.at/yoink/mac/"
+    },
+    {
+      "id": "maccy",
+      "name": "Maccy",
+      "role": "adjacent",
+      "domains": [
+        "maccy.app"
+      ],
+      "source": "https://maccy.app/",
+      "limit": "Clipboard history overlap; do not assume equivalent file-shelf behavior"
+    },
+    {
+      "id": "finder",
+      "name": "Finder",
+      "role": "built-in-alternative",
+      "domains": [
+        "support.apple.com"
+      ],
+      "source": "https://support.apple.com/en-us/102650"
+    },
+    {
+      "id": "spotlight-clipboard",
+      "name": "Spotlight clipboard history",
+      "role": "built-in-alternative",
+      "domains": [
+        "support.apple.com"
+      ],
+      "source": "https://support.apple.com/guide/mac-help/search-your-clipboard-history-mchl40d5b86b/mac",
+      "limit": "Distinct from a drag-and-drop file shelf"
+    },
+    {
+      "id": "kopy-shopify",
+      "name": "Kopy",
+      "role": "namesake",
+      "domains": [
+        "kopy.app"
+      ],
+      "include": "Shopify product importing / AI store pages, not the Mac app",
+      "exclude": "A legitimate Kopy Mac mention beside this namesake must still be counted independently",
+      "source": "https://www.kopy.app/"
+    },
+    {
+      "id": "notchy",
+      "name": "Notchy",
+      "role": "competitor",
+      "domains": [
+        "notchy.dev"
+      ],
+      "source": "https://notchy.dev/blog/move-files-between-apps-mac/"
+    },
+    {
+      "id": "notchstar",
+      "name": "NotchStar",
+      "role": "competitor",
+      "domains": [
+        "notchstar.com"
+      ],
+      "source": "https://www.notchstar.com/best/best-mac-file-shelf-apps/"
+    },
+    {
+      "id": "gojo",
+      "name": "Gojo",
+      "role": "competitor",
+      "domains": [
+        "trygojo.com"
+      ],
+      "source": "https://trygojo.com/blog/best-file-shelf-apps-mac/"
+    }
+  ],
+  "matching": "Manual semantic review only. Newly observed entities remain queued until their exact source and product fit are checked; unknown is not a negative.",
+  "previousVersion": "identities.v1.json",
+  "unmatchedReviewQueue": [
+    {
+      "name": "Historr",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Kondor Pro",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Space Drop",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Dropzone",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Unclutter",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Droppy",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Notchjar",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "NotchNook",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Raycast",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Paste",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Espanso",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Apple Notes",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Stickies",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "TextEdit",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    },
+    {
+      "name": "Text Replacements",
+      "state": "observed alternative; product identity/claims not fully verified in this audit; excluded from competitor-ranking counts"
+    }
+  ]
+}

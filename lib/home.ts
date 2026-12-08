@@ -1,11 +1,11 @@
-import { liveSales } from "./site";
+import { liveSales, productIdentity, site } from "./site";
 
 export const home = {
   availability: liveSales ? "Made for Mac. Ready when you are." : "Made for Mac. Coming soon.",
   title: ["Keep it close.", "Keep going."],
   description:
     "A clipboard manager and file shelf for Mac. Find earlier copies, save the words you reuse, and set files down while you switch apps. Your useful things, kept close.",
-  note: `${liveSales ? "One-time" : "Planned one-time"} purchase. No account. No subscription.`,
+  note: `${liveSales ? "" : "Planned "}${site.price} USD, paid once. No account. No subscription.`,
   shortcutCaption: "Your shelf, one shortcut away.",
   featuresLabel: "The little things, handled",
   featuresTitle: ["A place for everything", "between apps."],
@@ -34,6 +34,10 @@ export const home = {
   faqLabel: "Before you get Kopy",
   faqTitle: "A few useful details.",
   faqs: [
+    {
+      question: "What is Kopy for Mac?",
+      answer: productIdentity,
+    },
     {
       question: "Can I download Kopy today?",
       answer:

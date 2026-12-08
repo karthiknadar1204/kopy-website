@@ -1,5 +1,7 @@
 # Search research and page briefs
 
+The [December 9 AEO audit](AEO-RESEARCH-2026-12-09.md) adds actual Google AI Mode and ChatGPT consumer answers, exact source checks and existing-page improvements. It uses [question registry v2](seo/questions.v2.json) and keeps the earlier AI Overview observations below as a separate historical surface.
+
 Original research 2026-11-21; qualitative recheck 2026-12-08. Audience: English-speaking Mac users moving text and files between apps. The original pass had no volume estimates. The [December 9 keyword research and page decisions](SEO-KEYWORDS-2026-12-09.md) now supplies dated US English provider estimates, result checks and the current map for the existing homepage and guides. These estimates are separate from Kopy’s still-empty owned query reports. No advertising or new paid-service purchase was made. The [Dec 8 page brief](SEO-PAGE-BRIEF-2026-12-08.md) preserves the earlier shelf decision; current access and commands are in [SEO operations](SEO-OPERATIONS.md).
 
 ## Observed results

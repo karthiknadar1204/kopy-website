@@ -21,9 +21,12 @@ export default function Home() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": absolute("/#kopy-for-mac"),
     name: "Kopy",
+    alternateName: "Kopy for Mac",
+    creator: { "@type": "Person", name: site.maker },
     applicationCategory: "UtilitiesApplication",
-    operatingSystem: "macOS 14 or later",
+    operatingSystem: site.minimumMacOS,
     description: document?.description,
     url: absolute("/"),
     image: absolute("/images/kopy-history-light.png"),

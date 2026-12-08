@@ -1,5 +1,5 @@
 import { home, features, comparison } from "./home";
-import { liveSales } from "./site";
+import { liveSales, productAvailability, productIdentity } from "./site";
 import { demoDisclosure } from "./demo";
 export { features } from "./home";
 
@@ -380,6 +380,17 @@ export const documents: PublicDocument[] = [
           },
         ],
       },
+      { kind: "heading", text: "About Kopy for Mac" },
+      { kind: "paragraph", text: productIdentity },
+      { kind: "paragraph", text: productAvailability },
+      {
+        kind: "links",
+        links: [{
+          label: "Explore Kopy and its desktop demo",
+          href: "/",
+          description: "See the actual interface, planned offer and release status.",
+        }],
+      },
     ],
   },
   {
@@ -411,7 +422,7 @@ export const documents: PublicDocument[] = [
       },
       {
         kind: "paragraph",
-        text: liveSales ? "Kopy is available from the purchase page. Its edge shelf adds file stacks, editable snippets, notes and persistent manual-delete Undo. If Spotlight already covers your needs, you may not need another utility." : "Kopy is in prelaunch: a public signed installer is still being prepared and checkout is test-only. The instructions below describe the tested app workflow. You can try the interactive desktop demo on the homepage. If Spotlight already covers your needs, you may not need another utility.",
+        text: `${productAvailability} The instructions below describe the tested app workflow. You can try the interactive desktop demo on the homepage. If Spotlight already covers your needs, you may not need another utility.`,
       },
       { kind: "heading", text: "Find and paste an earlier copy in Kopy" },
       {
@@ -422,6 +433,15 @@ export const documents: PublicDocument[] = [
           "Open the shelf using the configured edge, the menu bar or Control-Option-V.",
           "Search a few words from the copied text. Use Text, Links or another kind filter to narrow the result.",
           "Select the card. Return to your destination and press Command-V. Optional automatic paste is available in the direct build after you grant the relevant macOS permission.",
+        ],
+      },
+      { kind: "heading", text: "Notes, text replacements or saved snippets?" },
+      {
+        kind: "list",
+        items: [
+          "For a few replies that need substantial editing, a note or TextEdit document may be enough: edit the text, copy it and paste into your destination.",
+          "For short phrases inserted by typing an abbreviation, macOS Text Replacements can help. Configure them in System Settings → Keyboard → Text Replacements. This substitution feature is not supported in every app.",
+          "For replies you want to search, pin and edit beside your copied items, use Kopy’s saved snippets. You choose a snippet and copy/paste it; Kopy does not expand typed abbreviations.",
         ],
       },
       { kind: "heading", text: "Save and edit reusable text snippets on Mac" },
@@ -437,6 +457,26 @@ export const documents: PublicDocument[] = [
       {
         kind: "paragraph",
         text: "These are saved text snippets for manual copy and paste. Kopy does not automatically expand typed abbreviations. Files and images use a different drag-and-drop workflow; the file shelf guide below walks through it.",
+      },
+      { kind: "heading", text: "Keep saved replies on this Mac" },
+      {
+        kind: "paragraph",
+        text: "For a built-in local option, open Notes → Settings, enable the On My Mac account, and create your reply note under that account. Apple documents that these notes are stored locally rather than in iCloud. A document saved in an iCloud Drive folder follows that folder’s sync settings. Kopy’s snippets stay in its encrypted local history; copies you paste or export are managed by their destination.",
+      },
+      {
+        kind: "links",
+        links: [
+          {
+            label: "Apple: Store notes in the On My Mac account",
+            href: "https://support.apple.com/en-ae/guide/notes/not85d6f7b58/mac",
+            description: "Enable and use the local Notes account.",
+          },
+          {
+            label: "Apple: Create and use text replacements",
+            href: "https://support.apple.com/guide/mac-help/replace-text-punctuation-documents-mac-mh35735/mac",
+            description: "Automatic substitutions in supported Mac apps.",
+          },
+        ],
       },
       {
         kind: "links",
@@ -526,7 +566,7 @@ export const documents: PublicDocument[] = [
       },
       {
         kind: "paragraph",
-        text: liveSales ? "Kopy requires macOS 14 or later. Download it from the purchase page and activate it with the licence delivered by Dodo Payments. You can explore the interactive desktop demo on the homepage before buying." : "Kopy requires macOS 14 or later. This guide describes the tested app workflow; a public signed installer is still being prepared. You can explore the interactive desktop demo on the homepage now. Checkout is test-only.",
+        text: `Kopy requires macOS 14 or later. ${productAvailability} This guide describes the tested app workflow; you can explore the interactive desktop demo on the homepage.`,
       },
       { kind: "heading", text: "Copy or move files between Finder folders" },
       {
@@ -545,6 +585,16 @@ export const documents: PublicDocument[] = [
           "Wait for the shelf to open, then release inside it. If you want to cancel the drag, press Escape while still holding it and then release.",
           "Move to the destination app and open Kopy from its edge or shortcut.",
           "Drag the file card into a destination that accepts that file type, such as a Finder folder or a compatible attachment area.",
+        ],
+      },
+      { kind: "heading", text: "Collect files from several folders before attaching them" },
+      {
+        kind: "steps",
+        items: [
+          "Drag a harmless PDF from one Finder folder onto Kopy’s open shelf, then release the mouse. You no longer need to hold that drag while navigating.",
+          "Open a different Finder folder and add an image the same way. Review the two shelf cards; the original files stay in their folders.",
+          "If you want one group, combine the file cards into a stack. You can also leave them separate for individual attachments.",
+          "Switch to Mail or another app that accepts the files, reopen the shelf and drag the cards out individually, or use the stack grip for the group. Confirm the filenames or attachment previews before sending.",
         ],
       },
       { kind: "heading", text: "Example: attach a screenshot in chat" },
@@ -591,6 +641,11 @@ export const documents: PublicDocument[] = [
       {
         kind: "paragraph",
         text: "Kopy can stage a readable temporary file when a destination needs one. Expired staging sessions are cleaned when Kopy runs. Files you export to Downloads or copy into another app remain there until managed in that destination. Undo in Kopy does not reverse a transfer performed by another app.",
+      },
+      { kind: "heading", text: "Do I need a MacBook notch or a cloud account?" },
+      {
+        kind: "paragraph",
+        text: "No. Kopy’s shelf uses the screen edge selected in Settings and does not require a camera notch or a Kopy account. It does not create public file-sharing links. If you drag a file into a chat or email, that destination handles any upload or sharing under its own settings.",
       },
       {
         kind: "links",
