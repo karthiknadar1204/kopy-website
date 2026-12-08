@@ -1,9 +1,11 @@
+import { liveSales } from "./site";
+
 export const home = {
-  availability: "Made for Mac. Coming soon.",
+  availability: liveSales ? "Made for Mac. Ready when you are." : "Made for Mac. Coming soon.",
   title: ["Keep it close.", "Keep going."],
   description:
     "The file for your next window. The words you use every day. Kopy keeps your useful things on a little shelf at the edge of your Mac.",
-  note: "Planned one-time purchase. No account. No subscription.",
+  note: `${liveSales ? "One-time" : "Planned one-time"} purchase. No account. No subscription.`,
   shortcutCaption: "Your shelf, one shortcut away.",
   featuresLabel: "The little things, handled",
   featuresTitle: ["A place for everything", "between apps."],
@@ -35,12 +37,12 @@ export const home = {
     {
       question: "Can I download Kopy today?",
       answer:
-        "Not yet. This is a prelaunch preview. Signing and final release checks are still pending. The test checkout is for integration testing, not a live purchase.",
+        liveSales ? "Yes. Download Kopy from the purchase page and activate it with the licence key delivered by Dodo Payments after purchase. Requires macOS 14 or later." : "Not yet. This is a prelaunch preview. Signing and final release checks are still pending. The test checkout is for integration testing, not a live purchase.",
     },
     {
       question: "Is it a subscription?",
       answer:
-        "No. The planned direct-download price is $2.99 USD, paid once, with applicable taxes shown at checkout. One active Mac, transferable by deactivating the old installation.",
+        `No. The ${liveSales ? "" : "planned "}direct-download price is $2.99 USD, paid once, with applicable taxes shown at checkout. One active Mac, transferable by deactivating the old installation.`,
     },
     {
       question: "Do I need an account?",
@@ -125,7 +127,7 @@ export const comparison = {
     {
       task: "Price and macOS",
       spotlight: "Included with macOS 26 and later",
-      kopy: "macOS 14 and later. Planned $2.99, once.",
+      kopy: `macOS 14 and later. ${liveSales ? "$2.99" : "Planned $2.99"}, once.`,
     },
   ],
   note: "Comparing Spotlight’s Clipboard view with Kopy’s current build, checked November 21, 2026. Apple’s column follows its published Clipboard guide; undocumented controls are not claims about every macOS app. Kopy’s recovery is bounded, and file references still depend on their originals.",

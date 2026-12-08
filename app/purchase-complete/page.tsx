@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { liveSales } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Check your Dodo receipt | Kopy",
   description:
-    "Return from Kopy’s Dodo test checkout. Check the payment receipt and licence email for the actual result.",
+    "Return from Kopy’s Dodo checkout. Check the payment receipt and licence email for the actual result.",
   robots: { index: false, follow: false },
 };
 export default function PurchaseComplete() {
@@ -12,7 +13,7 @@ export default function PurchaseComplete() {
       <div className="article-heading">
         <p className="availability">
           <span />
-          Test checkout return
+          {liveSales ? "Checkout return" : "Test checkout return"}
         </p>
         <h1>
           Check your receipt.
@@ -25,10 +26,10 @@ export default function PurchaseComplete() {
         </p>
       </div>
       <div className="prose">
-        <h2>If your test payment completed</h2>
+        <h2>If your {liveSales ? "" : "test "}payment completed</h2>
         <p>
           Look for the receipt and licence email from Dodo Payments, including
-          your spam folder. Use the key only with the matching Kopy test build.
+          your spam folder. Use the key only with the matching Kopy {liveSales ? "release" : "test build"}.
         </p>
         <h2>If you cancelled, or the payment failed</h2>
         <p>

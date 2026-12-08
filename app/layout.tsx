@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header, Footer } from "@/components/chrome";
 import { PublicAnalytics } from "@/components/public-analytics";
 import { documents } from "@/lib/content";
-import { absolute, site } from "@/lib/site";
+import { absolute, site, liveSales } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Kopy",
   },
   description:
-    "A native Mac shelf for copied text, links, screenshots and files. Search, save snippets and recover accidental deletes. One-time purchase planned at $2.99.",
+    `A native Mac shelf for copied text, links, screenshots and files. Search, save snippets and recover accidental deletes. ${liveSales ? "One-time purchase: $2.99." : "One-time purchase planned at $2.99."}`,
   applicationName: "Kopy",
   robots: { index: site.indexable, follow: true },
   icons: { icon: "/images/kopy-icon.png", apple: "/images/kopy-icon.png" },

@@ -18,7 +18,8 @@ Copy `.env.example` to `.env.local` only when needed. Do not add private payment
 
 - `SITE_URL`: canonical HTTPS origin. Defaults to `https://kopy.live`; localhost HTTP is accepted for development.
 - `SITE_INDEXABLE`: defaults to false. Only set `true` after reviewing the production domain and publication decision. Preview pages return `noindex` in both metadata and headers.
-- `DODO_TEST_CHECKOUT_URL`: an HTTPS URL on exactly `test.checkout.dodopayments.com`, with `/buy/<id>` or `/session/<id>`. Live hosts, credentials and other protocols are rejected. `/buy` labels test mode and gives no production entitlement.
+- `DODO_CHECKOUT_MODE`: defaults to `test`; unknown values disable checkout. `DODO_TEST_CHECKOUT_URL` accepts only an HTTPS static `/buy/pdt_...` link on `test.checkout.dodopayments.com`.
+- Live mode additionally requires `DODO_LIVE_APPROVED=true`, `KOPY_RELEASE_READY=true`, a distinct `DODO_LIVE_PRODUCT_ID` and an allowed `KOPY_DOWNLOAD_URL`. Keep all live gates off pending approval and release. See [the cutover and test record](docs/LIVE-PAYMENTS-PREP-2026-12-08.md).
 
 Never place a private API key in `NEXT_PUBLIC_*`, browser code, the repository, or an app download. Apple setup, signing, notarisation and live payments are outside this preparation phase.
 
@@ -27,14 +28,14 @@ Never place a private API key in `NEXT_PUBLIC_*`, browser code, the repository, 
 - `app/`: public Next.js pages and machine-readable routes.
 - `components/`: shared navigation, article rendering and native-style icons.
 - `lib/content.ts`: the typed public content registry. Article HTML and Markdown use this same source. `lib/home.ts` supplies homepage copy to both renderings.
-- `lib/site.ts`: origin validation, prelaunch settings and test-checkout allowlist.
+- `lib/site.ts` / `lib/checkout.ts`: canonical origin and explicitly gated test/live release configuration.
 - `public/images/`: the existing Kopy app icon and screenshots rendered from fixture content. No real clipboard history is included.
 - `lib/demo.ts`: the file-handoff story, guided tour and drop geometry.
 - `lib/shelf-demo.ts`: typed sample history, search/filtering, edits, pinning and recoverable deletion.
 - `components/native-shelf.tsx`: the browser rendering of Kopy’s shelf, matched to the native app.
 - `tests/`: demo handoff/reset tests, checkout/origin boundaries and content/link consistency.
 
-Public documents: home, privacy, support, terms, changelog, guides hub and two practical guides. `.md` routes are explicit rewrites to a public-only Markdown handler. HTML stays the default. Markdown has canonical HTML links and `noindex`; it is excluded from the sitemap. The registry produces `llms.txt` and `llms-full.txt`. There is no private-page export, client analytics, Google login or customer database. `/purchase-complete` is a noindex, generic checkout-return page: URL parameters never establish payment or licensing state.
+Public documents: home, privacy, support, terms, changelog, guides hub and two practical guides. `.md` routes are explicit rewrites to a public-only Markdown handler. HTML stays the default. Markdown has canonical HTML links and `noindex`; it is excluded from the sitemap. The registry produces `llms.txt` and `llms-full.txt`. There is no private-page export, Google login or customer database. Website-only aggregate Vercel Analytics excludes private routes and checkout returns; the Mac app has no analytics SDK. `/purchase-complete` is a noindex, generic checkout-return page: URL parameters never establish payment or licensing state.
 
 ## Design
 

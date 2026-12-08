@@ -62,3 +62,8 @@ Apple membership, final signing/notarization, signed-installer testing, App Stor
 Distribution is drafted, not sent. MacPip additionally needs a third current real landscape screenshot; real release captures should replace stale Store fixtures before listing. Review current publisher terms and authorize the specific delivery when ready.
 
 Current stage: **22, setup-cycle handoff**, with stages 5/18 waiting for useful search evidence, stage 15's full repeated citation panel pending complete capture, and release-dependent portions of 10/12/17 deferred. Next review: **December 15, 2026**, or the arrival of meaningful first-party query/indexing evidence or a signed release—whichever changes the next decision. This creates no new schedule and promises no ranking result.
+
+
+## Payment preparation and ASO update — 8 December
+
+Dodo product/bank verification was submitted and is under review; identity is approved. Public checkout remains test-only. [Live preparation](LIVE-PAYMENTS-PREP-2026-12-08.md) records the implemented gates, tests and exact cutover. Native ASO stage 10 now follows the updated nine-step skill branch: a preserved local baseline, three verified US Mac competitor listings, coverage/displacement review, validated en-US drafts and refreshed fixture screenshot exports. Full evidence and remaining account/assets/measurement gates are in the app repository’s `Store/ASO-PREP-2026-12-08.md`. No store publication, paid ASO service or new recurring job occurred. Next trigger: Dodo approval and/or Apple app record plus signed build.

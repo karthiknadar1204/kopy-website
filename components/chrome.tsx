@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, liveSales } from "@/lib/site";
 import { MobileNavigation } from "./mobile-navigation";
 
 const navigation = [
@@ -58,8 +58,8 @@ export function Footer() {
         <a href={`mailto:${site.supportEmail}`}>Contact</a>
       </div>
       <p className="footer-bottom">
-        © 2026 Karthik Nadar. Kopy is not affiliated with Apple. Prelaunch
-        preview; live sales are not open.
+        © 2026 Karthik Nadar. Kopy is not affiliated with Apple.
+        {!liveSales && " Prelaunch preview; live sales are not open."}
       </p>
     </footer>
   );

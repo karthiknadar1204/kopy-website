@@ -1,4 +1,5 @@
 import { home, features, comparison } from "./home";
+import { liveSales } from "./site";
 import { demoDisclosure } from "./demo";
 export { features } from "./home";
 
@@ -27,7 +28,7 @@ export const documents: PublicDocument[] = [
     path: "/",
     title: "Kopy — Clipboard history and a file shelf for Mac",
     description:
-      "Keep copied text, links, screenshots and files close. Kopy is a native Mac clipboard shelf with search, snippets and persistent Undo. One-time purchase planned at $2.99.",
+      `Keep copied text, links, screenshots and files close. Kopy is a native Mac clipboard shelf with search, snippets and persistent Undo. ${liveSales ? "One-time purchase: $2.99." : "One-time purchase planned at $2.99."}`,
     updated: "2026-12-08",
     category: "product",
     blocks: [
@@ -121,7 +122,7 @@ export const documents: PublicDocument[] = [
     blocks: [
       {
         kind: "paragraph",
-        text: "Kopy is a clipboard history and file shelf for macOS, developed by Karthik Nadar. This policy covers the app and this prelaunch website. For privacy questions, email karthiknadar1204@gmail.com. Do not include clipboard contents or private files in a public issue.",
+        text: "Kopy is a clipboard history and file shelf for macOS, developed by Karthik Nadar. This policy covers the app and this website. For privacy questions, email karthiknadar1204@gmail.com. Do not include clipboard contents or private files in a public issue.",
       },
       { kind: "heading", text: "Clipboard history and local storage" },
       {
@@ -143,7 +144,7 @@ export const documents: PublicDocument[] = [
       },
       {
         kind: "paragraph",
-        text: "Direct-download activation sends the entered licence key and the generic installation name ‘Kopy on Mac’ to Dodo Payments. Validation and deactivation send the key and activation-instance identifier. Dodo also receives normal connection information such as your IP address. Credentials and the validation date are kept in a separate Keychain item. No clipboard contents, notes, searches or file contents accompany licence requests. A validated licence can work for up to 30 days during a connection failure; an explicit invalid or revoked result locks access. Successful deactivation removes licence credentials without deleting history or its encryption key. Current checkout testing uses Dodo’s test environment; live purchasing is not enabled. The Mac App Store build contains no Dodo activation or validation.",
+        text: `Direct-download activation sends the entered licence key and the generic installation name ‘Kopy on Mac’ to Dodo Payments. Validation and deactivation send the key and activation-instance identifier. Dodo also receives normal connection information such as your IP address. Credentials and the validation date are kept in a separate Keychain item. No clipboard contents, notes, searches or file contents accompany licence requests. A validated licence can work for up to 30 days during a connection failure; an explicit invalid or revoked result locks access. Successful deactivation removes licence credentials without deleting history or its encryption key. ${liveSales ? "Live purchases and production activation use Dodo’s live environment. Test builds use its separate test environment." : "Current checkout testing uses Dodo’s test environment; live purchasing is not enabled."} The Mac App Store build contains no Dodo activation or validation.`,
       },
       {
         kind: "paragraph",
@@ -228,7 +229,7 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "Activate the direct download" },
       {
         kind: "paragraph",
-        text: "Use the licence from your Dodo purchase email. Paste it into Kopy’s activation screen and choose Activate Kopy. The test licence allows one active Mac. To move it, open Settings → System → Manage licence → Deactivate this Mac on the old installation, then activate the new one. Initial activation needs a connection. Following successful validation, a connection failure allows up to 30 days of offline use. Test-mode keys are only for the test build and do not represent a live purchase.",
+        text: "Use the licence from your Dodo purchase email. Paste it into Kopy’s activation screen and choose Activate Kopy. The personal licence allows one active Mac. To move it, open Settings → System → Manage licence → Deactivate this Mac on the old installation, then activate the new one. Initial activation needs a connection. Following successful validation, a connection failure allows up to 30 days of offline use. Test-mode keys are only for the test build and do not represent a live purchase.",
       },
       {
         kind: "paragraph",
@@ -270,18 +271,18 @@ export const documents: PublicDocument[] = [
     path: "/terms",
     title: "Kopy purchase and licence terms",
     description:
-      "Prelaunch purchase information and proposed personal licence terms for Kopy’s direct Mac download.",
+      liveSales ? "Purchase information and personal licence terms for Kopy’s direct Mac download." : "Prelaunch purchase information and proposed personal licence terms for Kopy’s direct Mac download.",
     updated,
     category: "legal",
     blocks: [
       {
         kind: "paragraph",
-        text: "Kopy is currently in prelaunch testing. There is no public signed download or live payment offer on this website. Test checkout is explicitly labelled and does not grant a production licence. These terms describe the planned direct-download offer and will be reviewed before sales open.",
+        text: liveSales ? "Kopy is available as a direct Mac download. Buy a personal licence through Dodo Payments and use the key from your purchase email to activate the app. Downloading alone does not grant a licence." : "Kopy is currently in prelaunch testing. There is no public signed download or live payment offer on this website. Test checkout is explicitly labelled and does not grant a production licence. These terms describe the planned direct-download offer and will be reviewed before sales open.",
       },
       { kind: "heading", text: "One-time personal purchase" },
       {
         kind: "paragraph",
-        text: "The planned base price is $2.99 USD for a non-expiring personal licence. Applicable taxes and currency adjustments will be shown at checkout. The proposed licence permits one active Mac at a time and can be moved by deactivating the old installation. It is not a subscription. We do not promise a fixed support lifetime, every future major upgrade or perpetual service availability.",
+        text: `The ${liveSales ? "" : "planned "}base price is $2.99 USD for a non-expiring personal licence. Applicable taxes and currency adjustments will be shown at checkout. The ${liveSales ? "personal" : "proposed"} licence permits one active Mac at a time and can be moved by deactivating the old installation. It is not a subscription. We do not promise a fixed support lifetime, every future major upgrade or perpetual service availability.`,
       },
       { kind: "heading", text: "Delivery and activation" },
       {
@@ -291,7 +292,7 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "Refunds and support" },
       {
         kind: "paragraph",
-        text: "For purchase, licence or refund questions, contact karthiknadar1204@gmail.com using the purchase email address. Any refund policy will be displayed with the live offer before purchasing begins. Nothing in these terms removes mandatory consumer rights. A completed refund can revoke the associated direct-download licence.",
+        text: liveSales ? "To request a refund or report a purchase issue, email karthiknadar1204@gmail.com from your purchase email address and include your receipt or payment ID. Do not send your full licence key. Refund requests are reviewed individually; mandatory consumer rights apply. A completed refund can revoke the associated licence. This is a one-time purchase with no subscription to cancel; deactivation moves the licence and is not a refund request." : "For purchase, licence or refund questions, contact karthiknadar1204@gmail.com using the purchase email address. Any refund policy will be displayed with the live offer before purchasing begins. Nothing in these terms removes mandatory consumer rights. A completed refund can revoke the associated direct-download licence.",
       },
       { kind: "heading", text: "Your content and original files" },
       {
@@ -466,7 +467,7 @@ export const documents: PublicDocument[] = [
       },
       {
         kind: "paragraph",
-        text: "Kopy requires macOS 14 or later. This guide describes the tested app workflow; a public signed installer is still being prepared. You can explore the interactive desktop demo on the homepage now. Checkout is test-only.",
+        text: liveSales ? "Kopy requires macOS 14 or later. Download it from the purchase page and activate it with the licence delivered by Dodo Payments. You can explore the interactive desktop demo on the homepage before buying." : "Kopy requires macOS 14 or later. This guide describes the tested app workflow; a public signed installer is still being prepared. You can explore the interactive desktop demo on the homepage now. Checkout is test-only.",
       },
       { kind: "heading", text: "When Finder copy and paste is enough" },
       {

@@ -16,6 +16,11 @@ on:
         description: Intentional alert-delivery test (does not change the live site)
         type: boolean
         default: false
+      checkout_mode:
+        description: Expected public payment mode
+        type: choice
+        options: [test, live]
+        default: test
 permissions:
   contents: read
 concurrency:
@@ -40,3 +45,9 @@ jobs:
           CHECK_SITE_URL: ${{ inputs.site_url || 'https://kopy.live' }}
           CHECK_INDEXABLE: ${{ github.event_name == 'schedule' && 'true' || format('{0}', inputs.indexable) }}
           CHECK_ALERT_TEST: ${{ inputs.alert_test || 'false' }}
+          CHECK_CHECKOUT_MODE: ${{ inputs.checkout_mode || vars.KOPY_CHECKOUT_MODE || 'test' }}
+          DODO_CHECKOUT_MODE: ${{ inputs.checkout_mode || vars.KOPY_CHECKOUT_MODE || 'test' }}
+          DODO_LIVE_APPROVED: ${{ vars.KOPY_DODO_LIVE_APPROVED || 'false' }}
+          KOPY_RELEASE_READY: ${{ vars.KOPY_RELEASE_READY || 'false' }}
+          DODO_LIVE_PRODUCT_ID: ${{ vars.KOPY_DODO_LIVE_PRODUCT_ID }}
+          KOPY_DOWNLOAD_URL: ${{ vars.KOPY_DOWNLOAD_URL }}

@@ -15,6 +15,8 @@ assert.ok(
   "CHECK_INDEXABLE must be true or false",
 );
 const indexable = process.env.CHECK_INDEXABLE === "true";
+const checkoutMode = process.env.CHECK_CHECKOUT_MODE ?? "test";
+assert.ok(checkoutMode === "test" || checkoutMode === "live", "CHECK_CHECKOUT_MODE must be test or live");
 const transactionPaths = new Set(["/buy", "/purchase-complete"]);
 const htmlPaths = [
   ...documents.map((document) => document.path),
@@ -99,11 +101,13 @@ for (const path of paths) {
             "Checkout return parameters must not be forwarded in navigation referrers",
           );
         if (path === "/buy") {
+          assert.ok(content.includes(`data-checkout-mode="${checkoutMode}"`), "Public checkout mode does not match the expected release state");
           const href = content.match(
-            /href="(https:\/\/test\.checkout\.dodopayments\.com\/[^\"]+)"/,
+            /href="(https:\/\/(?:test\.)?checkout\.dodopayments\.com\/[^\"]+)"/,
           )?.[1];
-          assert.ok(href, "The configured Dodo test checkout must be available");
+          assert.ok(href, "The configured Dodo checkout must be available");
           const checkout = new URL(href.replaceAll("&amp;", "&"));
+          assert.equal(checkout.hostname, checkoutMode === "test" ? "test.checkout.dodopayments.com" : "checkout.dodopayments.com");
           assert.equal(checkout.searchParams.get("quantity"), "1");
           assert.equal(
             checkout.searchParams.get("redirect_url"),

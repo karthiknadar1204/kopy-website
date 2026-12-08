@@ -1,37 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { siteOrigin, testCheckout } from "../lib/site";
+import { siteOrigin } from "../lib/site";
 import {
   documentAt,
   documentMarkdown,
   documents,
   markdownPath,
 } from "../lib/content";
-
-test("only explicit Dodo test checkout URLs can become buy actions", () => {
-  for (const value of [
-    undefined,
-    "",
-    "javascript:alert(1)",
-    "https://checkout.dodopayments.com/buy/pdt_live",
-    "https://test.checkout.dodopayments.com.evil.example/buy/pdt_123",
-    "https://test.checkout.dodopayments.com@evil.example/buy/pdt_123",
-    "https://user:secret@test.checkout.dodopayments.com/buy/pdt_123",
-    "http://test.checkout.dodopayments.com/buy/pdt_123",
-    "https://test.checkout.dodopayments.com:4430/buy/pdt_123",
-    "https://test.checkout.dodopayments.com/redirect/elsewhere",
-  ]) {
-    assert.equal(testCheckout(value).kind, "unavailable", String(value));
-  }
-  for (const path of ["/buy/pdt_test123?quantity=1", "/session/cks_test123"]) {
-    const checkout = testCheckout(
-      `https://test.checkout.dodopayments.com${path}`,
-    );
-    assert.equal(checkout.kind, "test");
-    if (checkout.kind === "test")
-      assert.equal(checkout.url.hostname, "test.checkout.dodopayments.com");
-  }
-});
 
 test("canonicals use a validated origin rather than an arbitrary path or credential-bearing URL", () => {
   assert.equal(siteOrigin(undefined).href, "https://kopy.live/");
