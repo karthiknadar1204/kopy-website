@@ -4,11 +4,11 @@ Updated December 8, 2026. Canonical origin: https://kopy.live. Public indexing i
 
 ## Verified connections and boundaries
 
-- Google property: `sc-domain:kopy.live`, verified through additive Hostinger DNS TXT. Keep the verification record. Google processed the canonical sitemap with eight submitted pages and no errors/warnings. Stored inspections confirmed the homepage and file guide indexed with matching Google/user canonicals. This is two inspected URLs, not an eight-page index census.
+- Google property: `sc-domain:kopy.live`, verified through additive Hostinger DNS TXT. Keep the verification record. Google processed the canonical sitemap with eight submitted pages and no errors/warnings. Dec8 stored inspections confirmed the homepage/file guide indexed; Dec9 also confirmed the guides hub, with matching Google/user canonicals. These are three selected URLs across the reads, not an eight-page index census. The Dec9 AEO record preserves crawl timestamps and their limits.
 - GumCLI: `/opt/homebrew/bin/gum`, version 2.3.3, existing `magnify-seo` profile, operator account with domain ownership and `webmasters.readonly`. Its consent screen retains the existing operator client's Magnify name. This is unrelated to customer authentication; Kopy has no Google login or customer accounts. The unused `seo` profile is not configured. A revoked reporting token was renewed; a real read now succeeds.
 - Bing: manually verified `https://kopy.live/` through an additive CNAME. No Search Console import grant was used. Sitemap submitted successfully and processing; discovery/index inclusion remain separate. Its AI Performance report is available but currently has no query rows.
 - Vercel: production `SITE_INDEXABLE=true`; Preview/Development `false`. `/buy`, `/purchase-complete`, alternate Markdown and discovery text retain noindex. No live payment URL or public unsigned installer was enabled.
-- No Google Ads/Keyword Planner grant, Ahrefs subscription, paid AI collector or OpenSEO Kopy project was created. General keyword volumes/difficulty remain unknown. Bing's free phrase view supplied no sufficient trend data for `mac file shelf`, not zero demand.
+- No Google Ads/Keyword Planner grant, Ahrefs subscription or paid AI collector was added. On Dec9 an OpenSEO Kopy project was created for context/research; [keyword research](SEO-KEYWORDS-2026-12-09.md) now contains dated US estimates, distinct from owned traffic. Hosted prompt research was unavailable on the existing plan, so the [AEO audit](AEO-RESEARCH-2026-12-09.md) used manual consumer-browser observations, with no paid tracker or API calls. Bing's earlier free phrase view supplied insufficient trend data for `mac file shelf`, not zero demand.
 - Root `llms.txt`, `llms-full.txt`, `ai.txt`, eight public Markdown representations and the canonical HTML sitemap use the existing public-content registry. Explicit Markdown routes are intentional; an Accept header does not turn HTML into Markdown. No training-crawler policy was changed.
 
 ## Read actual Google data
@@ -53,7 +53,7 @@ The saved baseline compares Nov 8–Dec 5 with Oct 11–Nov 7, Web/final, all co
 
 ## Keywords and one useful change
 
-Use the [sourced keyword map](SEO-PAGE-BRIEF-2026-12-08.md#keyword-map). Improve the existing file-shelf guide first; it now contains a built-in Finder alternative, concrete screenshot-to-chat example and troubleshooting based on actual Kopy support issues. Do not create another URL for equivalent wording.
+Use the current [sourced keyword map](SEO-KEYWORDS-2026-12-09.md#keyword-to-page-map), the [AEO findings](AEO-RESEARCH-2026-12-09.md) and [question registry v2](seo/questions.v2.json). The existing homepage, hub and two guides have already received the selected keyword/AEO improvements; the Dec8 shelf brief remains historical evidence. Do not create another URL for equivalent wording or replay old improvements without checking the current answer.
 
 [query-filters.v1.json](seo/query-filters.v1.json) preserves all twenty reviewed families plus the explicit five-word variant and Kopy's brand/page expressions. Offline JSON/syntax checks passed. Apply the relevant expressions only when actual query rows exist, inspect their matches and save the page/query cohort. Kopy is an ambiguous name: manually review namesakes. Long queries are not evidence of AI origin, and overlapping cohorts are not additive unique demand.
 
