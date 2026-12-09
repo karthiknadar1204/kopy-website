@@ -29,6 +29,7 @@ export default function Home() {
     operatingSystem: site.minimumMacOS,
     description: document?.description,
     url: absolute("/"),
+    sameAs: ["https://github.com/karthiknadar1204/kopy"],
     image: absolute("/images/kopy-history-light.png"),
   };
   return (

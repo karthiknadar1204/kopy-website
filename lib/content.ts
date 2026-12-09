@@ -313,6 +313,7 @@ export const documents: PublicDocument[] = [
             description: "Move files with fewer window switches.",
           },
           { label: "Saved replies guide", href: "/guides/save-reusable-replies-on-mac", description: "Create and edit a reply without making a duplicate." },
+          { label: "Kopy source and build instructions", href: "https://github.com/karthiknadar1204/kopy", description: "The source repository for Kopy by Karthik Nadar, linked to this official site. Development builds are separate from a public signed release." },
           {
             label: "Report an issue",
             href: "https://github.com/karthiknadar1204/kopy/issues",

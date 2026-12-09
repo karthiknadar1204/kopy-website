@@ -71,6 +71,10 @@ export const home = {
       answer: productIdentity,
     },
     {
+      question: "Which Kopy is this?",
+      answer: `This is Kopy by Karthik Nadar, the clipboard manager and file shelf at kopy.live. Other apps with a similar name are separate products. ${liveSales ? "Use this site’s purchase page for our download and activation instructions." : "Our Kopy is in prelaunch. We have not published a public signed installer or an App Store listing; a listing for another developer’s Kopy does not mean this app has launched."}`,
+    },
+    {
       question: "Can I download Kopy today?",
       answer:
         liveSales ? "Yes. Download Kopy from the purchase page and activate it with the licence key delivered by Dodo Payments after purchase. Requires macOS 14 or later." : "Not yet. This is a prelaunch preview. Signing and final release checks are still pending. The test checkout is for integration testing, not a live purchase.",
