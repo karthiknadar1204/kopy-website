@@ -30,4 +30,23 @@ Execution receipts and remaining external dependencies follow after testing.
 - Browser: desktop 1470×835 and mobile 390×844; no horizontal page overflow. All three native images loaded, phone images fit at 354px, desktop at 440px, full-size image opens at 724×822. Old snippet fragment and new paste fragment settle below the sticky header. Mobile navigation/hub link and demo shelf close/reopen passed. No browser console errors observed; viewport restored.
 - Private evidence: `/Users/karthiknadar/Documents/Codex/Kopy-SEO/2026-12-09/saved-replies-delivery/` contains native AX states, screenshot hashes, persisted fixture history, TextEdit receipt, local HTTP log and desktop/mobile screens. The runtime fixture is `/private/tmp/kopy-guide-proof-20261209-a`; no customer history was used or published.
 
-Production deployment and Search Console acknowledgement are pending at this commit. A request acknowledgement will not be reported as an indexed URL or AI citation.
+## Production and indexing receipts
+
+- Implementation commit: [`ac06f75`](https://github.com/karthiknadar1204/kopy-website/commit/ac06f758c75dd42e4d928e4362b5c3543c3c7875), pushed to `main`.
+- GitHub [verification run 48246674267](https://github.com/karthiknadar1204/kopy-website/actions/runs/48246674267) succeeded, including the full `pnpm check`.
+- Normal Vercel production deployment `dpl_CucFVXZTUyfWa3xabAq9dWBdGZa4` is READY for that exact commit. The new canonical [saved-replies guide](https://kopy.live/guides/save-reusable-replies-on-mac) and three screenshots are public.
+- All **44 production HTTP checks passed**, including public `index, follow`, self canonicals, the new sitemap/Markdown/discovery entries, actual JPEG responses and test-only checkout. Desktop and real 390px viewport browser reviews passed on production; all three mobile images loaded at 354px and no horizontal overflow appeared. Live desktop/mobile screenshots and browser measurements are in the private evidence folder.
+- Search Console, existing authorized owner, `sc-domain:kopy.live`: one normal **Request indexing** operation per URL, after production verification. Google showed **Indexing requested** and **URL was added to a priority crawl queue** for both:
+
+| URL | Stored status before request | Acknowledgement, India time on 9 December |
+| --- | --- | --- |
+| `/guides/clipboard-history-on-mac` | Discovered — currently not indexed; no last crawl | 12:19:59 PM IST |
+| `/guides/save-reusable-replies-on-mac` | URL is unknown to Google; no last crawl | 12:20:32 PM IST |
+
+Each request performed Google's live eligibility check before acknowledgement. No repeated submission, Indexing API, additional OAuth scope or CAPTCHA interaction was used. The already configured sitemap now contains the new URL; the stored report's earlier lack of a referring sitemap is not evidence that the delivered sitemap omitted it.
+
+## Handoff
+
+Requested implementation, publication and indexing requests are complete. Actual crawling/index inclusion and changes to unaided AI answers remain external outcomes, not established by the acknowledgement. The previous four-question Google and ChatGPT results remain the baseline. Reinspect these two URLs at the existing **15 December 2026** review, or earlier if actual index/source/release evidence changes. Once indexed, repeat the same frozen questions on the same separate consumer surfaces with fresh raw answers and citations; do not claim an improvement from a branded prompt or immediate cached response.
+
+Current stage: **22, handoff**, with stage 13 crawl processing and stage 15 comparable post-change measurement pending. No new action is required from the owner for this change. Checkout remains test-only; Apple signing/release and live payment approval are separate existing dependencies. The native QA/fixture processes and local website server are stopped after verification; the public Vercel site remains running.
