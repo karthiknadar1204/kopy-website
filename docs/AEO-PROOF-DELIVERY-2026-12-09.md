@@ -45,4 +45,16 @@ The reference pack, reproduction script and unsent evaluation note are prepared.
 - Mobile navigation opened and closed. The preserved desktop simulation closed its shelf and switched between Watch demo and Try it yourself. Browser error logs were empty on the changed guide checks.
 - All original fixture hashes remained unchanged. Native source was clean after testing.
 
-Screens and full receipts are retained in the private evidence directory above. Production deployment and CI receipts are pending the publication commit.
+Screens and full receipts are retained in the private evidence directory above. ## Production verification
+
+Implementation commit: [`3cb4cf06d2f227baff0cc93b26994fe700ee8fa7`](https://github.com/karthiknadar1204/kopy-website/commit/3cb4cf06d2f227baff0cc93b26994fe700ee8fa7), pushed to main. [GitHub check 48257368992](https://github.com/karthiknadar1204/kopy-website/actions/runs/48257368992) passed. Vercel production deployment `dpl_CKNGedzW8TDvsmwXdk4LaeCoH7gH` reached READY for that full SHA.
+
+All 49 live HTTP checks passed against https://kopy.live, including indexable public HTML, synchronized Markdown, eight real guide JPEGs, all answer fragments, semantic table facts, private exclusions and test-only checkout. The live desktop recovery page displayed its new native proof; the 390px Support table had ten rows and no horizontal overflow. The live file guide contained the checked attachment example. The temporary browser viewport was reset. QA and the local website server are stopped.
+
+## Current stage and next action
+
+This approved content/proof delivery is complete within workflow stages 7, 8, 11, 16 and 18. Return to stage 22 handoff and the existing December 15 review, or earlier material crawl, source or release change. Do not repeatedly request indexing for the same unchanged URL.
+
+Next: inspect the clipboard guide's fresh crawl/index decision and retest the same four everyday questions with the existing identities, answer capture and separate engine labels. This run did not remeasure indexing, mentions or citations. The last real observations remain clipboard crawled/not indexed, saved replies indexed, and no Kopy presence in either four-answer everyday sample. Publishing proof does not establish a citation increase.
+
+Release work still needs Apple membership/signing and a public usable installer, Dodo approval and the separately tested live cutover. Final evaluation assets and any specific outside submission need those dependencies and the owner's sending authorization. No new paid service, outreach, native video or recurring job was created.

@@ -99,3 +99,7 @@ Collection used the consumer Search AI Mode page (`https://www.google.com/search
 | ASO · store-release | Reuse native `Store/ASO-PREP-2026-12-08.md`: US Mac competitor/review research, term coverage, metadata drafts and fixture assets already prepared | No native app change is justified by these website questions. Own store analytics, listing verification and submission depend on Apple membership, app ID and eligible signed build. | Owner: finish Apple setup when ready; Codex: validate actual listing/build/assets and then measure the real storefront. Do not claim ASO publication or wait for GSC to research it. |
 
 No user credential or new spend is required for the completed website work. Public download, live Dodo checkout, App Store publication and external references remain separate release/authorization gates.
+
+## Native proof and setup continuation — 9 December
+
+The approved [proof delivery](AEO-PROOF-DELIVERY-2026-12-09.md) adds real retained-copy recovery and two-folder attachment evidence to the existing guides, plus Support compatibility facts and first-use setup. Native destination text and attachment bytes passed; physical stack drags were inconclusive and are not represented as verified. The same registry keeps HTML and Markdown aligned. Local checks, 27 tests, desktop/mobile review, 49 production HTTP checks, GitHub CI and Vercel deployment passed. Reference materials remain unsent drafts. Indexing and AI answers were not remeasured in this content intervention; retain the existing December 15 or earlier material-change trigger.
