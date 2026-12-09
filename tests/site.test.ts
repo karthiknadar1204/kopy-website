@@ -87,12 +87,25 @@ test("markdown is generated from every public document and keeps canonical HTML 
       if (block.kind === "links")
         for (const link of block.links)
           assert.ok(markdown.includes(new URL(link.href, origin).href));
+      if (block.kind === "table") {
+        assert.ok(markdown.includes(block.caption));
+        for (const row of [block.headings, ...block.rows])
+          for (const cell of row) assert.ok(markdown.includes(cell));
+      }
       if (block.kind === "image") {
         assert.ok(markdown.includes(`![${block.alt}](${new URL(block.src, origin).href})`));
         assert.ok(markdown.includes(block.caption));
       }
     }
   }
+});
+
+test("fact tables preserve cell boundaries in public Markdown", () => {
+  const markdown = documentMarkdown({
+    path: "/support", title: "Facts", description: "Compatibility", updated: "2026-12-09", category: "help",
+    blocks: [{ kind: "table", caption: "Test facts", headings: ["Question", "Answer"], rows: [["Paste", "Copy | paste\nManual Command-V"]] }],
+  }, new URL("https://kopy.example"));
+  assert.ok(markdown.includes("| Question | Answer |\n| --- | --- |\n| Paste | Copy \\| paste<br>Manual Command-V |"));
 });
 
 test("guide screenshots have readable descriptions and are real public JPEG assets", async () => {

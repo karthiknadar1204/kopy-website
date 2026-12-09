@@ -55,6 +55,10 @@ Karthik
 
 No contact has been made. No follow-up schedule, paid link or positive-review condition is authorized. If an editor accepts an addition, verify the actual public sentence, destination/rel attributes and status separately, then observe qualified referrals without claiming causal ranking effects.
 
+## Native evidence prepared December 9
+
+The [reference pack](KOPY-REFERENCE-PACK.md) now links actual recovery and file-handoff captures, verified destination results and [reproduction instructions](KOPY-EVALUATION-WALKTHROUGH.md). The file example proves copy/paste into an unsent draft; physical drags were inconclusive. These assets are guide proof, not the three landscape release screenshots requested by MacPip. No signed evaluation installer, independent review, native video or external submission exists from this preparation.
+
 ## Next publication gate
 
 After signed installation and live purchase verification, update availability/price once across the public facts and drafts. Recheck selected publisher terms and obtain explicit authorization for the specific submission or outreach. Keep draft → submitted → pending review → live → link verified → observed referrals as separate states. Do not install a directory's remote setup prompt or grant its MCP access merely because its form advertises one.

@@ -10,6 +10,16 @@ export function Content({ blocks }: { blocks: ContentBlock[] }) {
         return <p key={index}>{block.text}</p>;
       case "heading":
         return <h2 key={index} id={block.id}>{block.text}</h2>;
+      case "table":
+        return (
+          <table key={index} className="guide-table">
+            <caption>{block.caption}</caption>
+            <thead><tr>{block.headings.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
+            <tbody>{block.rows.map(([label, value]) => (
+              <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>
+            ))}</tbody>
+          </table>
+        );
       case "image":
         return (
           <figure key={block.src} className={`guide-figure${block.height > block.width ? " guide-figure-portrait" : ""}`}>

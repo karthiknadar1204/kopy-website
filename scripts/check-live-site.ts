@@ -220,6 +220,17 @@ for (const document of documents) {
       if (block.kind === "paragraph" || block.kind === "heading") assert.ok(body.includes(block.text), `${document.path}: stale Markdown block`);
       if (block.kind === "list" || block.kind === "steps")
         for (const item of block.items) assert.ok(body.includes(item), `${document.path}: stale Markdown item`);
+      if (block.kind === "table") {
+        const html = deliveredHtml.get(document.path) ?? "";
+        const escapeHTML = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+        assert.ok(html.includes(`<caption>${escapeHTML(block.caption)}</caption>`), `${document.path}: missing table caption`);
+        for (const heading of block.headings)
+          assert.ok(html.includes(`<th scope="col">${escapeHTML(heading)}</th>`), `${document.path}: missing column heading`);
+        for (const [label, value] of block.rows) {
+          assert.ok(html.includes(`<th scope="row">${escapeHTML(label)}</th><td>${escapeHTML(value)}</td>`), `${document.path}: stale facts`);
+          assert.ok(body.includes(`| ${label} | ${value} |`), `${document.path}: stale Markdown facts`);
+        }
+      }
       if (block.kind === "image") {
         assert.ok(body.includes(`![${block.alt}](${new URL(block.src, canonicalOrigin).href})`), `${document.path}: missing Markdown screenshot`);
         assert.ok(body.includes(block.caption), `${document.path}: missing Markdown caption`);

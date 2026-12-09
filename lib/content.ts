@@ -1,5 +1,5 @@
 import { home, features, comparison, helpTasks } from "./home";
-import { liveSales, productAvailability, productIdentity } from "./site";
+import { liveSales, productAvailability, productIdentity, site } from "./site";
 import { demoDisclosure } from "./demo";
 export { features } from "./home";
 
@@ -8,6 +8,7 @@ export type ContentBlock =
   | { kind: "heading"; text: string; id?: string }
   | { kind: "list"; items: string[] }
   | { kind: "steps"; items: string[] }
+  | { kind: "table"; caption: string; headings: [string, string]; rows: [string, string][] }
   | {
       kind: "image";
       src: `/images/${string}`;
@@ -219,13 +220,49 @@ export const documents: PublicDocument[] = [
     path: "/support",
     title: "Kopy support",
     description:
-      "Get help with Kopy’s clipboard history, licence activation, file shelf, permissions, filters and persistent Undo.",
-    updated: "2026-12-08",
+      "Kopy for Mac compatibility, first-use setup, licence activation, permissions, clipboard capture, file handoffs and persistent Undo.",
+    updated: "2026-12-09",
     category: "help",
     blocks: [
       {
         kind: "paragraph",
         text: "Need a hand? Email karthiknadar1204@gmail.com. Include your Kopy version, macOS version, whether you use the direct or Store build, and the steps that went wrong. Keep private clipboard contents, licence keys and file paths out of public reports.",
+      },
+      { kind: "heading", text: "Compatibility and availability", id: "compatibility" },
+      { kind: "paragraph", text: productAvailability },
+      {
+        kind: "table",
+        caption: "Kopy for Mac: product facts",
+        headings: ["Question", "Answer"],
+        rows: [
+          ["Supported system", site.minimumMacOS],
+          ["Product and maker", "Native Mac clipboard manager and screen-edge file shelf, made by Karthik Nadar."],
+          ["Release status", liveSales ? "Direct download available through the purchase page." : "Prelaunch. No public signed installer or App Store listing yet; checkout is test-only."],
+          ["Direct licence", `${liveSales ? "" : "Planned: "}${site.price} USD once for one active Mac. Applicable taxes appear at checkout. Deactivate the old installation to transfer it.`],
+          ["Account and connection", "No Kopy account or Google sign-in. Direct licence activation and validation contact the licensing service; a successfully validated licence allows up to 30 days offline if the network fails."],
+          ["History and sync", "Encrypted local history. No clipboard cloud sync, iPhone app or public file-sharing links. Pasted or exported copies follow the destination’s storage rules."],
+          ["Direct build paste", "Manual Command-V, with optional automatic paste after macOS Accessibility approval."],
+          ["Store build paste", "Manual Command-V; automatic capture starts paused. This describes the sandboxed build variant, not a currently published App Store release."],
+          ["File compatibility", "Original-file references must remain available and authorised. The receiving app controls accepted formats, attachment display and upload limits."],
+          ["Delete recovery", "Last 20 manual delete or clear actions, retained across relaunch. Automatic cleanup is not a manual recovery action."],
+        ],
+      },
+      { kind: "heading", text: "First-use setup", id: "first-use" },
+      {
+        kind: "paragraph",
+        text: "For the public signed release, follow these steps once the installer is available. Today you can explore the homepage’s browser demo; it does not install Kopy or read your Mac’s clipboard.",
+      },
+      {
+        kind: "steps",
+        items: [
+          "Get the official signed installer from kopy.live when released, install Kopy and open it. Do not treat the website demo or a test-mode purchase as a public app download.",
+          "For the direct paid build, enter the licence from your Dodo purchase email and choose Activate Kopy while connected. You do not need to create a Kopy account.",
+          "Open the shelf from its screen edge, the menu bar or the configured shortcut. Choose the edge and display you want in Settings.",
+          "Decide whether to enable clipboard history. When capture is paused, you can still import the current clipboard deliberately. Enable capture before copying anything you expect to find later.",
+          "Copy harmless sample text, search for it in the shelf, preview it and choose Copy. Return to TextEdit or another destination and press Command-V.",
+          "For a file handoff, try a disposable file first. All shows both file and image cards; a PNG may appear under Images while a PDF appears under Files. Check the destination’s attachment preview before sending anything.",
+          "Review Privacy and capture controls. Optional automatic paste in the direct build requires Accessibility; manual copy/paste does not. Pause capture before copying material you do not want saved.",
+        ],
       },
       { kind: "heading", text: "Open the shelf" },
       {
@@ -274,6 +311,7 @@ export const documents: PublicDocument[] = [
             href: "/guides/move-files-between-mac-apps",
             description: "Move files with fewer window switches.",
           },
+          { label: "Saved replies guide", href: "/guides/save-reusable-replies-on-mac", description: "Create and edit a reply without making a duplicate." },
           {
             label: "Report an issue",
             href: "https://github.com/karthiknadar1204/kopy/issues",
@@ -337,9 +375,11 @@ export const documents: PublicDocument[] = [
     title: "Kopy changelog",
     description:
       "Release status and preparation notes for Kopy, the native Mac clipboard and file shelf.",
-    updated,
+    updated: "2026-12-09",
     category: "help",
     blocks: [
+      { kind: "heading", text: "December 9, 2026 · Native guide walkthroughs" },
+      { kind: "paragraph", text: "The clipboard and file guides now include real native-app screenshots with disposable sample content: recovery after relaunch and a two-folder handoff into an unsent Mail draft. Support now brings compatibility and first-use setup together. This is a website documentation update, not a signed app release." },
       { kind: "heading", text: "November 21, 2026 · Prelaunch preparation" },
       {
         kind: "paragraph",
@@ -359,7 +399,7 @@ export const documents: PublicDocument[] = [
       },
       {
         kind: "paragraph",
-        text: "Release notes will be added here when a distributable version is ready. The screenshots on this site use fixture content from the app’s Store screenshot renderer.",
+        text: "Release notes will be added here when a distributable version is ready. Homepage interface images use the app’s native Store screenshot renderer. Guide walkthrough images are actual native-app captures using harmless test content. Neither is proof of a publicly available signed installer.",
       },
     ],
   },
@@ -423,6 +463,31 @@ export const documents: PublicDocument[] = [
       {
         kind: "paragraph",
         text: "On macOS Tahoe 26 and later, press Command-Space to open Spotlight, then Command-4 to open Clipboard. Enable clipboard history if prompted. You can then find an item that Spotlight has saved, copy it and paste it into your app.",
+      },
+      { kind: "heading", text: "Can I recover something I copied earlier?", id: "recover-earlier-copy" },
+      {
+        kind: "paragraph",
+        text: "Only if it is still on the current clipboard or was saved somewhere, such as an enabled clipboard history or the original document. Enabling a history tool now does not reconstruct previous copies. If Kopy saved the item, search its history; if you manually deleted it in Kopy, check Undo.",
+      },
+      {
+        kind: "paragraph",
+        text: "Use Undo in the recovery bar or history controls. The last 20 manual delete or clear actions survive quitting and reopening Kopy. This is a bounded recovery history, not a backup of everything you ever copied. An item removed by automatic cleanup is not the same as a manual delete action.",
+      },
+      { kind: "heading", text: "A real recovery: find a reply after copying something else", id: "tested-recovery" },
+      {
+        kind: "paragraph",
+        text: "We checked this in the native Kopy app on December 9, 2026, using disposable sample text. With capture enabled, we copied “Your files are ready. I will review them tomorrow.” from TextEdit, then copied different meeting notes. Searching for tomorrow still found the earlier reply.",
+      },
+      { kind: "image", src: "/images/guides/clipboard-find.jpg", width: 724, height: 826, alt: "Native Kopy search for tomorrow finds the earlier reply after different meeting notes were copied.", caption: "Search retrieves a retained copy even after the current clipboard has changed. This sample was captured before we needed to recover it." },
+      {
+        kind: "paragraph",
+        text: "Next, we deleted that reply, quit Kopy and reopened it. Undo was still available. It restored the same saved item, rather than making a duplicate. We then used its Copy action and Command-V in a new TextEdit document; the saved document contained the original reply exactly.",
+      },
+      { kind: "image", src: "/images/guides/clipboard-undo.jpg", width: 724, height: 826, alt: "Kopy reopened after a sample reply was deleted, with Item deleted and Undo still visible below the remaining meeting notes.", caption: "The recovery bar survived quitting and reopening. Undo here restores a manual deletion; it cannot reconstruct a copy that was never captured." },
+      { kind: "image", src: "/images/guides/clipboard-restored.jpg", width: 724, height: 826, alt: "Kopy’s native preview shows the restored reply: Your files are ready. I will review them tomorrow.", caption: "Preview the restored words, choose Copy, then paste into the destination with Command-V. This check used manual paste and required no Accessibility permission." },
+      {
+        kind: "paragraph",
+        text: `${productAvailability} These are actual native-app captures with sample content, supplied by Kopy’s maker, Karthik Nadar. The isolated test build does not prove signed installation or a production purchase.`,
       },
       { kind: "heading", text: "Mac clipboard history shortcut: Command-Space → Command-4" },
       {
@@ -517,15 +582,6 @@ export const documents: PublicDocument[] = [
       {
         kind: "paragraph",
         text: "The history controls can show the last hour, six hours or 24 hours. A filter changes what is visible; it does not delete other items. Choose Show all time to remove it. Clear shown history is a separate action with a confirmation.",
-      },
-      { kind: "heading", text: "Can I recover something I copied earlier?", id: "recover-earlier-copy" },
-      {
-        kind: "paragraph",
-        text: "Only if it is still on the current clipboard or was saved somewhere, such as an enabled clipboard history or the original document. Enabling a history tool now does not reconstruct previous copies. If Kopy saved the item, search its history; if you manually deleted it in Kopy, check Undo.",
-      },
-      {
-        kind: "paragraph",
-        text: "Use Undo in the recovery bar or history controls. The last 20 manual delete or clear actions survive quitting and reopening Kopy. This is a bounded recovery history, not a backup of everything you ever copied. An item removed by automatic cleanup is not the same as a manual delete action.",
       },
       { kind: "heading", text: "Why is my clipboard history empty?" },
       {
@@ -691,6 +747,26 @@ export const documents: PublicDocument[] = [
           "Switch to Mail or another app that accepts the files, reopen the shelf and drag the cards out individually, or use the stack grip for the group. Confirm the filenames or attachment previews before sending.",
         ],
       },
+      { kind: "heading", text: "Tested example: collect a PDF and PNG, then paste into Mail", id: "tested-mail-handoff" },
+      {
+        kind: "paragraph",
+        text: "We checked this separate copy/paste route in native Kopy and Apple Mail on December 9, 2026. It is useful when you prefer keyboard copying or a destination does not accept your drag. Automatic capture must be enabled before collecting the files this way.",
+      },
+      {
+        kind: "steps",
+        items: [
+          "In Finder, open the Briefs folder, select Project brief.pdf and press Command-C. Then open a different Images folder, select Moodboard.png and press Command-C.",
+          "Open Kopy and choose All. Both files remain available even though the second copy replaced the current clipboard. Files shows the PDF; Images shows the PNG.",
+          "In Mail, create a disposable draft with no recipient. In Kopy, use the PDF card’s menu → Copy, then click the message body and press Command-V. Repeat with the PNG card.",
+          "Check both attachments before doing anything else. Mail may show the PNG inline. In this test we saved the received attachments to a disposable folder and verified that both matched the originals byte for byte. We did not send the draft.",
+        ],
+      },
+      { kind: "image", src: "/images/guides/files-collected.jpg", width: 724, height: 826, alt: "Native Kopy All view retains Project brief.pdf and Moodboard.png from separate Finder folders, alongside two sample text cards.", caption: "All brings file and image cards together. The PDF and PNG came from separate folders; the sample text cards are unrelated retained copies." },
+      { kind: "image", src: "/images/guides/files-in-mail.jpg", width: 1458, height: 1846, alt: "An unsent Apple Mail sample draft has a blank recipient, a Project brief.pdf attachment and an inline orange Moodboard PNG.", caption: "Mail received both files through Kopy’s Copy action and manual Command-V. We verified the received bytes against the originals and left the message unsent. Mail controls whether an image appears inline." },
+      {
+        kind: "paragraph",
+        text: "These native captures use harmless fixtures and were supplied by Kopy’s maker, Karthik Nadar. The example verifies individual copy/paste attachments, not a physical drag or a stack transfer. The earlier drag instructions describe a different route; test the destination you actually use. Both source files remained unchanged in their original folders.",
+      },
       { kind: "heading", text: "Example: attach a screenshot in chat" },
       {
         kind: "steps",
@@ -796,6 +872,8 @@ export function documentMarkdown(
           return block.items
             .map((item, index) => `${index + 1}. ${item}`)
             .join("\n");
+        case "table":
+          return `${block.caption}\n\n${[block.headings, ["---", "---"], ...block.rows].map((row) => `| ${row.map((cell) => cell.replaceAll("|", "\\|").replaceAll("\n", "<br>")).join(" | ")} |`).join("\n")}`;
         case "image":
           return `![${block.alt}](${new URL(block.src, origin).href})\n\n${block.caption}`;
         case "links":
