@@ -1,5 +1,7 @@
 # Everyday questions: research and delivery
 
+**Latest result, December 9:** the Google retry is complete. All four unchanged everyday questions produced valid independent Google AI Mode temporary-thread answers. **Kopy mentions: 0/4. kopy.live citations: 0/4. Kopy recommendations: 0/4.** Expanded related-source lists also contained no owned URL. The original failed receipts are preserved, not overwritten; the retry fills those missing observations rather than establishing a before/after gain.
+
 ## Decision before editing
 
 This continues the 22-stage launch workflow at research/content, verification and measurement. Reuse the business, capability and release facts in the [page brief](SEO-PAGE-BRIEF-2026-12-08.md), [keyword research](SEO-KEYWORDS-2026-12-09.md) and [AEO record](AEO-RESEARCH-2026-12-09.md). No new articles, service purchases, recurring jobs or external posts are needed.
@@ -40,7 +42,7 @@ Private evidence directory: `/Users/karthiknadar/Documents/Codex/Kopy-SEO/2026-1
 | Surface | Delivered coverage | Genuine Kopy mention / owned citation / recommendation | Interpretation |
 | --- | --- | --- | --- |
 | ChatGPT consumer, Temporary + Unpersonalized | Four complete exact-prompt answers | 0 / 0 / 0 across these four answers | An earlier-copy answer missed Tahoe history. An attachment answer suggested successive copying, then noted that only the last selection remains. Saved replies favored built-ins; local replies named TextEdit, Stickies, Raycast and Espanso. These are sampled answers, not authoritative OS instructions. |
-| Google consumer AI Mode | First access attempt failed; remaining three not attempted after smoke failure | Unmeasured | The homepage lacked the observed prior temporary control. Dedicated AI Mode navigation and a subsequent read timed out before a prompt was sent. Do not count missing answers as Kopy absences. |
+| Google consumer AI Mode | Four valid answers in the subsequent retry; original access failures retained separately | 0 / 0 / 0 across the four retry answers | Opening Google's actual Search AI Mode surface exposed Start temporary thread. Each exact question ran in a new temporary thread, with the full answer and expanded related-source links retained. |
 
 One ChatGPT send picked up the browser's restored public draft. That response is retained and **excluded**; the replacement send was made only after exact composer equality was checked. All four retained raw user messages were subsequently matched against the frozen prompts. ChatGPT personalization was restored and the original unrelated draft was verified unchanged after testing. No chats were saved.
 
@@ -67,14 +69,33 @@ The [reference pack](KOPY-REFERENCE-PACK.md) is ready for an authorized future l
 - Live Chrome confirmed the four homepage destinations at desktop width 1470, and followed the attachment question at mobile width 390. Its H2 settled below the sticky header at 144px with no document overflow. The unchanged desktop tour was started and paused, then hands-on mode restored. All four destinations were also exercised at both widths in the local production build, as recorded above. The browser ended at normal desktop width 1470.
 - Search Console under the existing owner account showed **URL is on Google / Page is indexed** for both home and the file guide. One normal Request indexing operation per materially changed URL returned **Indexing requested** and Google's priority-crawl queue acknowledgement. The two dated receipts are retained privately. No OAuth scope was broadened, API indexing endpoint used, or repeated submission made. This is a request acknowledgement, not a completed recrawl or AI recommendation.
 
-This task is delivered. Google's four fresh AI-answer cells remain explicitly unmeasured; the earlier successful baseline is preserved separately. No paid tool, post, outreach, tracking job, signed download or live checkout was enabled. The local test server is stopped after the final record is saved.
+This task is delivered. Google's four previously unmeasured cells were subsequently completed as recorded below; the earlier successful baseline is preserved separately. No paid tool, post, outreach, tracking job, signed download or live checkout was enabled. The local test server is stopped.
+
+## Completed Google retry
+
+Retry evidence: private `everyday-questions/google-retry-01/`, with planned/collected manifests, four untouched answer/source JSON files, hash-bound manual labels and unchanged-spec controls. The approved v3 prompts and v2 identity bytes were preserved. All four received questions matched their exact approved wording; every saved answer includes its completed-response marker. The last answer's complete comparison table was retained too.
+
+| Everyday question | What Google answered or named | Kopy mentioned? | kopy.live cited? |
+| --- | --- | --- | --- |
+| Can I get the first copied item back? | Spotlight history on Tahoe, the original source or Undo where applicable; Maccy, Paste and ClipBook for future history. | No | No |
+| Attach files from different folders to the same email? | Tags, expanded List View, repeated Attach and individual file copy/paste. No shelf vendor recommended. | No | No |
+| Save, edit and reuse the replies I keep typing? | Text Replacements, text clippings, Raycast, TextExpander and Klipto. | No | No |
+| Keep repeated replies off iCloud without an account? | Text Replacements, local Notes, Stickies and local TextEdit files. | No | No |
+
+The expanded source panels exposed 7, 9, 7 and 2 related results respectively; those UI labels are not unique-host counts or traffic metrics. Exact link occurrences and order are preserved, including repeated video links. No inline link or expanded result used kopy.live, and no namesake was misclassified as the Mac app. Newly observed alternatives such as Klipto are recorded separately from Kopy rather than silently added to its identity rules.
+
+The saved-reply answer cites [Klipto's actual task guide](https://klipto.me/guides/save-frequent-paste/), which was opened and verified as vendor-controlled. It explains built-in substitutions before its own snippet workflow. This is an observed source pattern, not evidence that copying its structure or obtaining a backlink will cause a recommendation. Google also exposed Apple, instructional publishers, videos and community sources. Advice in the generated answers was not adopted as authoritative OS documentation.
+
+Collection used the consumer Search AI Mode page (`https://www.google.com/search?udm=50`), then **Start temporary thread** for each question. Each new thread displayed Welcome, stranger and its history/training notice. Language/interface was English/en-IN in the operator's India context; exact model, source acquisition/cache age and internal personalization controls were not exposed. It is not a controlled US sample or a proof of fully disabled personalization. No account, location or privacy setting was changed, and the research tab was closed.
+
+**Conclusion:** the four Google checks are finished and no longer blocked. Kopy is indexed, but this sample shows no unbranded Google AI discovery. Earlier branded citations remain a different observation. Keep the existing answers and unsent reference pack; review unchanged prompts at the existing December 15 or earlier material crawl/source/release trigger. This retry alone justifies no extra page, immediate repeated query, paid tool, outreach or product change. No website code changed, so app/browser regression testing was not repeated for a records-only update.
 
 ## Three-lane handoff
 
 | Lane / task | Evidence and artifact / actual state | Ready work or actual dependency | Owner, next action and review trigger |
 | --- | --- | --- | --- |
 | SEO · everyday-answers | Sourced four-task map; existing pages improved; desktop/mobile/build/local and live HTTP checks verified; two recrawl requests acknowledged | Delivery verified. Completed recrawls and GSC exposure/CTR triage specifically need Google's refreshed crawl and useful finalized query rows. | Owner/Codex: review unchanged query/page cohorts on December 15 or earlier material crawl change; no extra article without a distinct need. |
-| AEO · everyday-discovery | Four valid consumer answers, four unmeasured Google cells; hash-bound raw evidence; owned question answers and reference pack ready | No generic Kopy recommendation observed. Complete Google collection once browser access permits; do not replace it with an API imitation. Independent review/listing publication needs release readiness and explicit posting permission. | Codex: retry only the missing Google cells when access is restored, or at the existing review. Owner: authorize a specific qualified submission after a usable signed build exists. |
+| AEO · everyday-discovery | Same four questions now have four valid Google answers and four separate ChatGPT answers; hash-bound evidence and source panels retained; reference pack ready | Google retry complete; no generic Kopy mention, owned citation or recommendation observed in either four-answer sample. Independent review/listing publication needs release readiness and explicit posting permission. | Owner/Codex: review unchanged prompts at the existing December 15 or earlier material crawl/source/release trigger. Owner: authorize a specific qualified submission after a usable signed build exists. |
 | ASO · store-release | Reuse native `Store/ASO-PREP-2026-12-08.md`: US Mac competitor/review research, term coverage, metadata drafts and fixture assets already prepared | No native app change is justified by these website questions. Own store analytics, listing verification and submission depend on Apple membership, app ID and eligible signed build. | Owner: finish Apple setup when ready; Codex: validate actual listing/build/assets and then measure the real storefront. Do not claim ASO publication or wait for GSC to research it. |
 
 No user credential or new spend is required for the completed website work. Public download, live Dodo checkout, App Store publication and external references remain separate release/authorization gates.
