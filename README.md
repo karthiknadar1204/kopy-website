@@ -1,6 +1,8 @@
-# Kopy website
+# Kopy for Mac website
 
 Next.js App Router website for Kopy’s account-free Mac clipboard and file shelf. It is a prelaunch preview: no signed public download or live payment is offered.
+
+Canonical product website: [Kopy for Mac](https://kopy.live/), made by Karthik Nadar. It requires macOS 14 or later. Practical instructions cover [recovering a saved copy](https://kopy.live/guides/clipboard-history-on-mac#recover-earlier-copy), [collecting email attachments](https://kopy.live/guides/move-files-between-mac-apps#collect-files-from-folders) and [saving editable replies](https://kopy.live/guides/clipboard-history-on-mac#saved-text-snippets). These are maintained by the maker, not independent reviews.
 
 ## Run and verify
 

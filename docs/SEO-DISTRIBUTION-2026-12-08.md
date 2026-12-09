@@ -2,6 +2,8 @@
 
 Checked December 8, 2026. All entries are **researched drafts**, with no submissions, emails, badge exchanges or social posts sent. Budget: $0. Live sales, public signed installer and independent reviews remain unavailable. A listing, followed link, index entry and qualified visitor are different outcomes.
 
+December 9 update: the later [AEO audit](AEO-RESEARCH-2026-12-09.md) did observe MacSuite as a ChatGPT source. Its “not an observed citation” wording in the December 8 worksheet below describes that earlier panel only; it is now an observed, competitor-controlled source, not an independent review. No contact or permitted inclusion route has been verified. [Everyday-question work](SEO-EVERYDAY-QUESTIONS-2026-12-09.md) adds an independent tutorial lead and a ready reference pack; nothing has been sent.
+
 ## Exact-page worksheet
 
 | Prospect / exact route | Audience, control and current conditions | Useful contribution / state |

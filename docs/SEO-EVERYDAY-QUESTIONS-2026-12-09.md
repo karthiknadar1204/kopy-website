@@ -1,0 +1,73 @@
+# Everyday questions: research and delivery
+
+## Decision before editing
+
+This continues the 22-stage launch workflow at research/content, verification and measurement. Reuse the business, capability and release facts in the [page brief](SEO-PAGE-BRIEF-2026-12-08.md), [keyword research](SEO-KEYWORDS-2026-12-09.md) and [AEO record](AEO-RESEARCH-2026-12-09.md). No new articles, service purchases, recurring jobs or external posts are needed.
+
+1. **Reader:** an English-speaking Mac user describing a task without knowing “clipboard manager”, “file shelf” or “snippet”.
+2. **Market:** public English site; web research is a search connector, not a controlled Google US ranking capture. Consumer answer checks use the operator's India context.
+3. **Tasks:** recover an earlier copy, gather email attachments, save editable replies, keep replies off iCloud.
+4. **Capabilities:** local-history, file-shelf and snippets from the existing registry. No retroactive recovery, automatic abbreviation expansion or cloud sharing.
+5. **Demand evidence:** qualitative discussions/tutorials below; all volumes, AI prompt frequency and market size remain unknown.
+6. **Existing answers:** both current guides already answer these needs. The navigation gap is reaching the right section without knowing its category.
+7. **Selected artifact:** four question links on home and the guides hub, stable section anchors, and a built-in Mail alternative before the shelf instructions.
+8. **Intent:** complete a task first; explain product fit without implying Kopy is required or available for download today.
+9. **Original contribution:** exact tested Kopy steps, file-versus-text limits and explicit copy recovery conditions. Preserve the real desktop demo and fixture screenshots as product proof.
+10. **Structure:** use existing URLs, one shared typed question/link source, ordinary HTML anchors and synchronized Markdown. No keyword-permutation pages.
+11. **Reader action:** reach and follow an answer, then explore the demo if the shelf fits. Payments remain test-only; signed public installer pending.
+12. **Evidence fidelity:** Apple documents Mail attachments, Spotlight and local Notes. A customer discussion proves wording, not OS behavior. A vendor roundup is not an independent review.
+13. **Validation:** content/fragment contracts, production build, delivered HTML/Markdown/link checks and actual desktop/mobile question-to-heading navigation.
+14. **Measurement:** freeze v3 before collecting. Preserve full consumer answers, exact links, settings, raw/prompt/identity/spec hashes and invalid attempts. Missing captures are unmeasured, not negative answers.
+15. **Review:** the existing December 15 review or earlier material crawl/source/release change. Use unchanged question IDs/settings for comparable repeats; no immediate causal citation claim.
+
+## Sourced task map
+
+| Everyday need | Source inspected December 9 | Existing destination and decision |
+| --- | --- | --- |
+| “Can I get the first copy back?” | [r/MacOS original recovery question](https://www.reddit.com/r/MacOS/comments/qopvm7/how_to_view_everything_i_have_copied_and_pasted/), historical user report, not current OS authority | Clipboard guide recovery section; answer conditional recovery first and link to the documented Tahoe shortcut. |
+| Files from different folders into one email | [MacMost tutorial](https://macmost.com/how-to-select-files-from-different-folders-on-your-mac.html), independent instructional publisher; [Apple Mail attachments](https://support.apple.com/guide/mail/send-attachments-mlhlp1050/mac), first-party instructions | File guide; explain repeated Attach selection before optional shelf collection. Apple's content was available in the search result; direct web reader returned an error, so browser verification is still required. |
+| Save/edit/paste repeated replies | [r/macapps saved-text request](https://www.reddit.com/r/macapps/comments/1kfehy8/need_an_app_to_paste_saved_texts_to_text_editors/), actual user request; current implementation/test evidence in the earlier brief | Clipboard guide snippet section; link directly, keep manual selection distinct from expansion. |
+| Keep replies local | [Apple local Notes account](https://support.apple.com/en-ae/guide/notes/not85d6f7b58/mac), official supported alternative; current Kopy privacy facts | Clipboard guide local-replies section; local folder/sync settings matter, and licensing still uses the network. |
+
+The two Reddit posts were opened; their titles/task wording are evidence. Search results also surfaced vendor pages such as Notchy and Snipnook: those are publisher-controlled positioning, not independent user demand. This is no claim of measured search popularity.
+
+## Collection record
+
+Frozen questions: [questions.v3.json](seo/questions.v3.json). v2 is unchanged. Eight cells were declared before collection: four questions each in Google AI Mode temporary threads and ChatGPT Temporary/Unpersonalized. Full raw answers and hashes belong in the private local evidence directory, not this public repository. Consumer surfaces, ordinary web results and previous branded checks remain separate.
+
+Private evidence directory: `/Users/karthiknadar/Documents/Codex/Kopy-SEO/2026-12-09/everyday-questions`. Planned/collected manifests, full raw answers, the excluded attempt, source reading, desktop/mobile captures and manual annotations are retained there. The annotation record binds raw, exact prompt, question registry, identity registry and annotation-spec hashes; the previous unchanged annotation controls are reused.
+
+| Surface | Delivered coverage | Genuine Kopy mention / owned citation / recommendation | Interpretation |
+| --- | --- | --- | --- |
+| ChatGPT consumer, Temporary + Unpersonalized | Four complete exact-prompt answers | 0 / 0 / 0 across these four answers | An earlier-copy answer missed Tahoe history. An attachment answer suggested successive copying, then noted that only the last selection remains. Saved replies favored built-ins; local replies named TextEdit, Stickies, Raycast and Espanso. These are sampled answers, not authoritative OS instructions. |
+| Google consumer AI Mode | First access attempt failed; remaining three not attempted after smoke failure | Unmeasured | The homepage lacked the observed prior temporary control. Dedicated AI Mode navigation and a subsequent read timed out before a prompt was sent. Do not count missing answers as Kopy absences. |
+
+One ChatGPT send picked up the browser's restored public draft. That response is retained and **excluded**; the replacement send was made only after exact composer equality was checked. All four retained raw user messages were subsequently matched against the frozen prompts. ChatGPT personalization was restored and the original unrelated draft was verified unchanged after testing. No chats were saved.
+
+ChatGPT's saved-reply answer included an image/card source linking to [Gadget Hacks](https://apple.gadgethacks.com/how-to/text-replacements-secret-weapon-typing-more-with-less-your-iphone-ipad-mac-0385508/); that is not a verified inline text citation. Its local-replies answer contained vendor website links to Raycast and Espanso. Source roles stay separate. No paid prompt service, provider API, cache-freshness claim, visibility percentage or causal before/after comparison was used.
+
+## Independent references and distribution
+
+[MacMost's actual tutorial](https://macmost.com/how-to-select-files-from-different-folders-on-your-mac.html) and reader discussion directly match the file task. The publisher teaches built-in selection methods; no shelf-vendor affiliation was found in this inspected tutorial. Its public comment form is limited to concise, on-topic comments (500 characters), not a product-submission route. **Reject a promotional backlink comment**: it would not help answer the tutorial's question. No comment, email or review request was sent; no editor relationship or inclusion is claimed.
+
+The [reference pack](KOPY-REFERENCE-PACK.md) is ready for an authorized future listing or genuine evaluation, with exact answer URLs, identity, availability, limits and actual asset provenance. The public repository README now links the same maker-owned canonical identity and task answers. These are owned references, not independent backlinks. Existing qualified directory drafts remain available; a signed review build and final current release assets are the real product-inclusion dependencies. The older MacSuite worksheet now explicitly records the later observed source status without relabeling that competitor-controlled roundup as independent.
+
+## Implemented and tested
+
+- Four everyday questions on home and the guides hub link into the existing answers. Stable heading IDs and sticky-header spacing make those sections addressable. No overlapping article or new public route was added.
+- The file guide now answers the built-in Mail alternative first and explains that successive Command-C does not accumulate selections. Apple's page was verified in the browser with **macOS Tahoe 26 selected**, after the direct web-reader error; the Attach → Attach Files → Choose File wording matched.
+- HTML, public Markdown, root `llms.txt` and `llms-full.txt` retain their shared source, canonical URLs and private exclusions. The full desktop demo and native fixture screenshots are preserved.
+- `pnpm check`: lint, typecheck, all **25 tests** and production build passed. Content validation now checks unique stable IDs and section-link targets. The extended HTTP checker passed all **38 named checks**, including 68 delivered fragment links, local noindex policy, representation parity, transaction exclusions and test checkout.
+- Actual Chrome checks at **1470px desktop** and **390px mobile** followed all four question links. Each settled on its intended H2 at approximately 144px, below the 82px sticky header, with no document overflow. Initial in-flight smooth-scroll readings were replaced by settled condition checks; no product bug was found. The temporary viewport override was reset.
+
+Production deployment and final live receipts follow below.
+
+## Three-lane handoff
+
+| Lane / task | Evidence and artifact / actual state | Ready work or actual dependency | Owner, next action and review trigger |
+| --- | --- | --- | --- |
+| SEO · everyday-answers | Sourced four-task map; existing pages improved; navigation/build/local HTTP checks verified | Production delivery and one normal recrawl request are the remaining verification steps in this pass. GSC exposure/CTR triage specifically needs useful finalized query rows. | Codex: verify this deployment. Owner/Codex: review unchanged query/page cohorts on December 15 or earlier material crawl change; no extra article without a distinct need. |
+| AEO · everyday-discovery | Four valid consumer answers, four unmeasured Google cells; hash-bound raw evidence; owned question answers and reference pack ready | No generic Kopy recommendation observed. Complete Google collection once browser access permits; do not replace it with an API imitation. Independent review/listing publication needs release readiness and explicit posting permission. | Codex: retry only the missing Google cells when access is restored, or at the existing review. Owner: authorize a specific qualified submission after a usable signed build exists. |
+| ASO · store-release | Reuse native `Store/ASO-PREP-2026-12-08.md`: US Mac competitor/review research, term coverage, metadata drafts and fixture assets already prepared | No native app change is justified by these website questions. Own store analytics, listing verification and submission depend on Apple membership, app ID and eligible signed build. | Owner: finish Apple setup when ready; Codex: validate actual listing/build/assets and then measure the real storefront. Do not claim ASO publication or wait for GSC to research it. |
+
+No user credential or new spend is required for the completed website work. Public download, live Dodo checkout, App Store publication and external references remain separate release/authorization gates.

@@ -6,7 +6,7 @@ import { HeroDemo } from "@/components/hero-demo";
 import { ComparisonSection } from "@/components/comparison-section";
 import { FeatureVisual } from "@/components/feature-visual";
 import { documentAt, features } from "@/lib/content";
-import { home } from "@/lib/home";
+import { helpTasks, home } from "@/lib/home";
 import { absolute, site } from "@/lib/site";
 
 const document = documentAt("/");
@@ -168,6 +168,23 @@ export default function Home() {
           <Link className="text-link" href="/privacy">
             Read the privacy policy
           </Link>
+        </div>
+      </section>
+
+      <section className="task-help wrap section-space" aria-labelledby="task-help-title">
+        <div className="task-help-heading">
+          <p className="section-label">Small task. Clear next step.</p>
+          <h2 id="task-help-title">{helpTasks.title}</h2>
+          <p>{helpTasks.introduction}</p>
+        </div>
+        <div className="related-links task-help-links">
+          {helpTasks.items.map((task) => (
+            <Link key={task.href} href={task.href}>
+              <strong>{task.label}</strong>
+              <span>{task.description}</span>
+              <span className="task-help-arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
         </div>
       </section>
 

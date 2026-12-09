@@ -35,6 +35,8 @@ const paths = [
 ];
 const knownPaths = new Set(paths);
 const failures: string[] = [];
+const deliveredHtml = new Map<string, string>();
+const answerLinks: { source: string; path: string; id: string }[] = [];
 for (const path of paths) {
   try {
     const response = await fetch(new URL(path, origin), {
@@ -65,6 +67,7 @@ for (const path of paths) {
         );
       }
       if (htmlPaths.includes(path)) {
+        deliveredHtml.set(path, content);
         assert.ok(
           response.headers.get("content-type")?.includes("text/html"),
           `${path}: must remain HTML`,
@@ -128,7 +131,8 @@ for (const path of paths) {
           );
         }
         for (const match of content.matchAll(/href="(\/[^"?]*)"/g)) {
-          const linkedPath = new URL(match[1], origin).pathname;
+          const linkedUrl = new URL(match[1], origin);
+          const linkedPath = linkedUrl.pathname;
           if (
             linkedPath.startsWith("/_next/") ||
             linkedPath.startsWith("/images/")
@@ -138,6 +142,7 @@ for (const path of paths) {
             knownPaths.has(linkedPath),
             `${path}: unknown internal destination ${linkedPath}`,
           );
+          if (linkedUrl.hash) answerLinks.push({ source: path, path: linkedPath, id: linkedUrl.hash.slice(1) });
         }
       }
       if (path === "/sitemap.xml") {
@@ -163,6 +168,18 @@ for (const path of paths) {
       `${path}: ${error instanceof Error ? error.message : "request failed"}`,
     );
   }
+}
+try {
+  for (const link of answerLinks) {
+    const html = deliveredHtml.get(link.path);
+    assert.ok(html, `${link.source}: answer destination was not delivered: ${link.path}`);
+    const targets = [...html.matchAll(/<[a-z][^>]*\bid="([^"]+)"/g)].map((match) => match[1]);
+    assert.ok(targets.includes(link.id), `${link.source}: missing anchor ${link.path}#${link.id}`);
+  }
+  assert.ok(answerLinks.length > 0, "No answer-section links were delivered");
+  process.stdout.write(`PASS answer-section navigation (${answerLinks.length} links)\n`);
+} catch (error) {
+  failures.push(error instanceof Error ? error.message : "answer-section navigation failed");
 }
 for (const path of ["/admin.md", "/buy.md", "/purchase-complete.md", "/api/markdown?path=/licences"]) {
   try {

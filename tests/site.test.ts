@@ -39,11 +39,23 @@ test("the public document registry has unique routes and only links to existing 
   for (const document of documents) {
     assert.ok(document.blocks.length > 0);
     assert.match(document.updated, /^\d{4}-\d{2}-\d{2}$/);
+    const headingIds = document.blocks.flatMap((block) =>
+      block.kind === "heading" && block.id ? [block.id] : [],
+    );
+    assert.equal(new Set(headingIds).size, headingIds.length, `${document.path}: duplicate answer anchor`);
+    for (const id of headingIds) assert.match(id, /^[a-z][a-z0-9-]*$/);
     for (const block of document.blocks) {
       if (block.kind === "links")
         for (const link of block.links)
-          if (link.href.startsWith("/"))
-            assert.ok(documentAt(link.href), link.href);
+          if (link.href.startsWith("/")) {
+            const url = new URL(link.href, "https://kopy.example");
+            const target = documentAt(url.pathname);
+            assert.ok(target, link.href);
+            if (url.hash) assert.ok(
+              target.blocks.some((entry) => entry.kind === "heading" && entry.id === url.hash.slice(1)),
+              `${link.href}: answer section does not exist`,
+            );
+          }
     }
   }
   for (const privatePath of [

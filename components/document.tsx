@@ -8,7 +8,7 @@ export function Content({ blocks }: { blocks: ContentBlock[] }) {
       case "paragraph":
         return <p key={index}>{block.text}</p>;
       case "heading":
-        return <h2 key={index}>{block.text}</h2>;
+        return <h2 key={index} id={block.id}>{block.text}</h2>;
       case "list":
         return (
           <ul key={index}>

@@ -1,5 +1,32 @@
 import { liveSales, productIdentity, site } from "./site";
 
+export const helpTasks = {
+  title: "What are you trying to do?",
+  introduction: "Start with the question on your mind. We’ll take you straight to the steps, including the options already on your Mac.",
+  items: [
+    {
+      label: "I copied something earlier. Can I get it back?",
+      description: "Check what was saved, and what a history tool can’t recover.",
+      href: "/guides/clipboard-history-on-mac#recover-earlier-copy",
+    },
+    {
+      label: "How do I attach files from different folders?",
+      description: "Gather an email’s attachments without one long drag.",
+      href: "/guides/move-files-between-mac-apps#collect-files-from-folders",
+    },
+    {
+      label: "Can I save the replies I keep typing?",
+      description: "Write a snippet, edit it later and reuse it with copy and paste.",
+      href: "/guides/clipboard-history-on-mac#saved-text-snippets",
+    },
+    {
+      label: "Can I keep saved replies off iCloud?",
+      description: "Choose local storage in Notes or Kopy, with the limits explained.",
+      href: "/guides/clipboard-history-on-mac#local-replies",
+    },
+  ],
+};
+
 export const home = {
   availability: liveSales ? "Made for Mac. Ready when you are." : "Made for Mac. Coming soon.",
   title: ["Keep it close.", "Keep going."],

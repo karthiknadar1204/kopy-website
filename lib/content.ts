@@ -1,11 +1,11 @@
-import { home, features, comparison } from "./home";
+import { home, features, comparison, helpTasks } from "./home";
 import { liveSales, productAvailability, productIdentity } from "./site";
 import { demoDisclosure } from "./demo";
 export { features } from "./home";
 
 export type ContentBlock =
   | { kind: "paragraph"; text: string }
-  | { kind: "heading"; text: string }
+  | { kind: "heading"; text: string; id?: string }
   | { kind: "list"; items: string[] }
   | { kind: "steps"; items: string[] }
   | {
@@ -82,6 +82,9 @@ export const documents: PublicDocument[] = [
       },
       { kind: "heading", text: home.privacyTitle.join(" ") },
       { kind: "paragraph", text: home.privacy },
+      { kind: "heading", text: helpTasks.title },
+      { kind: "paragraph", text: helpTasks.introduction },
+      { kind: "links", links: helpTasks.items },
       { kind: "heading", text: home.faqTitle },
       ...home.faqs.flatMap((faq): ContentBlock[] => [
         { kind: "heading", text: faq.question },
@@ -380,6 +383,9 @@ export const documents: PublicDocument[] = [
           },
         ],
       },
+      { kind: "heading", text: helpTasks.title },
+      { kind: "paragraph", text: helpTasks.introduction },
+      { kind: "links", links: helpTasks.items },
       { kind: "heading", text: "About Kopy for Mac" },
       { kind: "paragraph", text: productIdentity },
       { kind: "paragraph", text: productAvailability },
@@ -444,7 +450,7 @@ export const documents: PublicDocument[] = [
           "For replies you want to search, pin and edit beside your copied items, use Kopy’s saved snippets. You choose a snippet and copy/paste it; Kopy does not expand typed abbreviations.",
         ],
       },
-      { kind: "heading", text: "Save and edit reusable text snippets on Mac" },
+      { kind: "heading", text: "Save and edit reusable text snippets on Mac", id: "saved-text-snippets" },
       {
         kind: "steps",
         items: [
@@ -458,7 +464,7 @@ export const documents: PublicDocument[] = [
         kind: "paragraph",
         text: "These are saved text snippets for manual copy and paste. Kopy does not automatically expand typed abbreviations. Files and images use a different drag-and-drop workflow; the file shelf guide below walks through it.",
       },
-      { kind: "heading", text: "Keep saved replies on this Mac" },
+      { kind: "heading", text: "Keep saved replies on this Mac", id: "local-replies" },
       {
         kind: "paragraph",
         text: "For a built-in local option, open Notes → Settings, enable the On My Mac account, and create your reply note under that account. Apple documents that these notes are stored locally rather than in iCloud. A document saved in an iCloud Drive folder follows that folder’s sync settings. Kopy’s snippets stay in its encrypted local history; copies you paste or export are managed by their destination.",
@@ -496,7 +502,7 @@ export const documents: PublicDocument[] = [
         kind: "paragraph",
         text: "The history controls can show the last hour, six hours or 24 hours. A filter changes what is visible; it does not delete other items. Choose Show all time to remove it. Clear shown history is a separate action with a confirmation.",
       },
-      { kind: "heading", text: "Can I recover something I copied earlier?" },
+      { kind: "heading", text: "Can I recover something I copied earlier?", id: "recover-earlier-copy" },
       {
         kind: "paragraph",
         text: "Only if it is still on the current clipboard or was saved somewhere, such as an enabled clipboard history or the original document. Enabling a history tool now does not reconstruct previous copies. If Kopy saved the item, search its history; if you manually deleted it in Kopy, check Undo.",
@@ -587,7 +593,19 @@ export const documents: PublicDocument[] = [
           "Drag the file card into a destination that accepts that file type, such as a Finder folder or a compatible attachment area.",
         ],
       },
-      { kind: "heading", text: "Collect files from several folders before attaching them" },
+      { kind: "heading", text: "Collect files from several folders before attaching them", id: "collect-files-from-folders" },
+      {
+        kind: "paragraph",
+        text: "For a few attachments, you do not need a shelf: in Apple Mail, click Attach, choose Attach Files and select a file. Repeat for files in other folders; they stay in their original locations. Repeated Command-C in separate folders replaces the current clipboard selection rather than accumulating a list. Use a shelf when you want to collect and review the files together before choosing where to drop them.",
+      },
+      {
+        kind: "links",
+        links: [{
+          label: "Apple: Send attachments in Mail on Mac",
+          href: "https://support.apple.com/guide/mail/send-attachments-mlhlp1050/mac",
+          description: "Use the Attach button or drag files into a message; your mail provider’s attachment limits still apply.",
+        }],
+      },
       {
         kind: "steps",
         items: [

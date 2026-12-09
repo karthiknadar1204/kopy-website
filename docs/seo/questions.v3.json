@@ -1,0 +1,53 @@
+{
+  "version": "kopy-everyday-questions-v3",
+  "reviewedAt": "2026-12-09",
+  "previousVersion": "questions.v2.json",
+  "purpose": "Unbranded everyday task spot checks; v2 stays immutable and these changed prompts are not a before/after comparison.",
+  "demandLimit": "Synthesized English questions grounded in public discussions and supported tasks, not verbatim AI prompts, query counts or measured demand.",
+  "questions": [
+    {
+      "id": "earlier-copy-everyday",
+      "text": "I copied something on my Mac, then copied something else. Can I get the first thing back?",
+      "capabilities": ["local-history"],
+      "persona": "Mac user who overwrote the current clipboard",
+      "source": "https://www.reddit.com/r/MacOS/comments/qopvm7/how_to_view_everything_i_have_copied_and_pasted/",
+      "limit": "Recovery requires an existing retained copy; Kopy cannot retrieve history from before capture. A good answer may not recommend a new app."
+    },
+    {
+      "id": "attachments-everyday",
+      "text": "How do I add files from different folders to the same email on my Mac without dragging them around forever?",
+      "capabilities": ["file-shelf"],
+      "persona": "Mac user gathering email attachments",
+      "source": "https://www.youtube.com/watch?v=TOekI-JFgRQ",
+      "limit": "A shelf is optional; repeated attachment selection is a valid built-in approach. Kopy does not send the email."
+    },
+    {
+      "id": "saved-replies-everyday",
+      "text": "I keep typing the same replies on my Mac. Can I save them somewhere, edit them and paste them when I need them?",
+      "capabilities": ["snippets"],
+      "persona": "Mac user reusing editable replies",
+      "source": "https://www.reddit.com/r/macapps/comments/1kfehy8/need_an_app_to_paste_saved_texts_to_text_editors/",
+      "limit": "Kopy supports manually selected snippets, not abbreviation expansion. Notes can also satisfy the task."
+    },
+    {
+      "id": "private-replies-everyday",
+      "text": "Where can I keep replies I use a lot on my Mac without putting them in iCloud or making an account?",
+      "capabilities": ["snippets", "local-history"],
+      "persona": "Mac user choosing local storage for replies",
+      "source": "https://support.apple.com/en-ae/guide/notes/not85d6f7b58/mac",
+      "limit": "Local storage is distinct from no network activity. Direct Kopy licence checks use Dodo."
+    }
+  ],
+  "collectionPlan": {
+    "surfaces": ["Google Search AI Mode consumer temporary thread", "ChatGPT consumer temporary unpersonalized chat"],
+    "questionsPerSurface": 4,
+    "plannedCells": 8,
+    "language": "en",
+    "market": "Operator browser context in India; actual surface state recorded, not a controlled US survey",
+    "smokeTest": "First two diverse tasks on each surface; stop expansion on access failure or inability to preserve the full answer and exact cited URLs",
+    "cache": "Unknown unless explicitly exposed; a new capture is not proof of newly acquired sources",
+    "spend": "$0; no paid API, tracker or recurring job",
+    "annotationSpec": "annotation-spec.v1.md",
+    "identities": "identities.v2.json"
+  }
+}
