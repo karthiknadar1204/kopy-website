@@ -1,0 +1,60 @@
+# Kopy app-selection and citation investigation — December 9, 2026
+
+Kopy is retrievable by Google, but the sampled open-ended AI answers still choose other sources. Indexing, a source citation and a product recommendation are separate outcomes. This record extends the everyday-question investigation without changing its question wording or counting branded retrieval as discovery.
+
+## What changed in the diagnosis
+
+- Stored Search Console inspections now report **Submitted and indexed** for the homepage, guide hub, clipboard guide, replies guide and file guide. All five have successful fetches, allowed indexing and matching canonicals. The clipboard guide’s earlier exclusion is resolved. The stored crawl dates precede the latest native-proof release; this does not prove that Google has fetched those new screenshots.
+- Final Search Analytics for December 1–6 returned no query rows. The separate incomplete December 1–9 aggregate returned zero impressions and clicks. Neither response establishes a ranking of zero or a broken keyword search: Search Console reports this property’s observed exposure.
+- Ordinary and selected crawler-user-agent HTTP fetches returned public HTML successfully. Robots allows public pages and excludes `/api/`. A simulated user agent is not proof of an actual crawler visit from a verified provider IP. No training permissions or firewall protection were changed.
+- We added a distinct app-selection panel, frozen before collection: two category questions, one combined-workflow job and one Dropover comparison. Before the intervention, Google consumer AI Mode and ChatGPT consumer each returned four complete answers with no Kopy mention, owned citation or recommendation. Unaided questions are **0/3 per surface**; the rival-named comparison is **0/1 per surface**, outside unaided discovery. The earlier four everyday jobs remain a separate series.
+
+## What the cited pages do
+
+We followed the actual answer citations, rather than guessing competitors’ URLs. These examples are source formats observed in this small panel, not evidence of a universal ranking formula:
+
+| Actual cited source | Relevant difference from Kopy’s existing task guides |
+| --- | --- |
+| [NotchDesk’s clipboard comparison](https://notchdesk.com/blog/best-clipboard-managers-for-mac) | Direct selection answer, criteria, named alternatives, checked date, sources and maker disclosure. Its December 7 article was cited, but the sampled answer recommended other products; source citation did not mean endorsement of the publisher’s app. |
+| [MacSuite’s file-shelf comparison](https://www.macsuite.app/best/best-file-shelf-apps-mac) | Explains built-in options first, distinguishes how shelves open and handle files, and states that it makes one of the listed apps. This is vendor-authored, not an independent review. |
+| [Apps.Deals’ Dropover alternatives](https://blog.apps.deals/dropover-alternatives-mac) | Starts with who should choose each alternative and compares the file-transfer workflow. |
+| [Historr’s official alternative page](https://historr.com/dropover-alternative) | Clearly explains the combined history/shelf job and provides a current download. It is the competing maker’s claim, not a hands-on verification by us. |
+
+Kopy already has useful how-to pages and real native proof. The missing intent was **choosing a type of app and comparing available options**. Kopy’s lack of a public signed installer is also a material buyer-fit limit: someone asking what to try today can reasonably receive a released alternative.
+
+## Reference repository review
+
+Reviewed all 16 text files at [self-driving-seo d6e0cb4](https://github.com/karthiknadar1204/self-driving-seo/tree/d6e0cb4580a8b6cca5810a7416a24442ace42813), including its full skill, references, two automation templates, helpers and fixtures. Ran its 11 unit tests successfully after source inspection; did not install or schedule its automations.
+
+The useful method is to connect category/comparison, task, external-source and existing-ranking work to observed results, change one justified page, then watch comparable evidence. The reported eightfold non-brand click increase is the owner’s four-week case claim, not independently supplied production evidence or an instant-citation method.
+
+The helper does not implement the external/AI track in its weekly scoreboard. A missing row-level count can silently become zero, and the watcher accepts a present canonical without checking its destination. These were reproduced locally. We retained Kopy’s stricter existing HTTP/canonical checks and explicit missing-data handling instead of substituting those helpers.
+
+## Research and pitfalls
+
+- [Google’s AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says ordinary search eligibility, useful original content and supporting evidence matter. Eligibility is not a serving guarantee. We retained normal HTML, synchronized Markdown and `llms.txt`; none is presented as a citation switch.
+- [OpenAI’s crawler documentation](https://developers.openai.com/api/docs/bots) separates search discovery from training. The site’s public pages are allowed; actual verified OAI crawler acquisition remains unknown. No paid provider or new credential was needed.
+- [Semrush’s speed experiment](https://www.semrush.com/blog/how-fast-do-ai-search-platforms-cite-new-content/) published 81 articles on an established high-authority blog. Rapid inclusion in that selected experiment is not evidence that a newly indexed product will behave the same way. Its ChatGPT count/percentage wording is inconsistent, so we do not reuse the headline percentage.
+- [AI Visibility Census’s new-domain experiment](https://aivisibilitycensus.com/new-article-ai-citations-first-14-days/) distinguishes questions containing a planted marker from broader questions. Its broad-question checks remained negative. We did not put a marker or Kopy hint into our discovery questions.
+- [Ahrefs’ self-promotional comparison experiment](https://ahrefs.com/blog/self-promotional-content-ai-seo-experiment/) found uneven behavior between engines; a cited comparison could recommend a rival. It supports testing source inclusion separately from product recommendation, not claiming every “best apps” article works.
+- [Ahrefs’ schema experiment](https://ahrefs.com/blog/schema-ai-citations/) provides no basis for treating extra schema as a citation cure. No FAQ/review/rating markup or invented benchmark was added.
+
+## Page brief and delivered change
+
+The pre-edit decision was to add one selection guide and keep the existing recovery, snippets and file-transfer how-tos intact.
+
+- **URL:** `/guides/clipboard-manager-vs-file-shelf-mac`.
+- **Intent:** choose history, snippets, a file shelf or a combined utility; assess real purchase/install fit.
+- **Basis:** actual category and comparison answers cite selection pages; current official Apple, Maccy, Raycast, Dropover, Unclutter and Historr pages checked before drafting.
+- **New value:** a task-first decision table, seven-option comparison, combined-tool explanation, maker disclosure, dated official source links, native snippet/file screenshots and a practical disposable-content evaluation routine.
+- **Limits:** competitors were researched through their documentation, not benchmarked by us. Kopy remains prelaunch, has no sync or text-expansion engine, and distinguishes text paste from file dragging. Checkout stays test-only. Release-sensitive wording follows the existing live-sales gate.
+- **Incoming paths:** homepage task links and the guide hub. The shared registry supplies the sitemap, public Markdown and discovery files without a second content copy. No near-duplicate keyword pages or existing URL changes.
+- **Acceptance:** readable desktop/mobile layouts; correct images and links; canonical/index controls; HTML/Markdown parity; private exclusions; full test suite; production deployment and live HTTP verification. Indexing/citations are subsequent observations, not acceptance proxies.
+
+## Measurement and remaining work
+
+The private evidence archive is `Kopy-SEO/2026-12-09/deep-citation-investigation-01` under the local Codex documents directory. It retains the immutable panel/manifest, actual answers and ordered links, expanded ChatGPT citation URLs, source snapshot, Search Console responses, helper checks and responsive evidence. Collection uses temporary Google AI Mode and ChatGPT Free temporary Unpersonalized sessions in English from India. Actual model versions and cache ages are undisclosed; links alone do not prove ChatGPT invoked search.
+
+One matched post-release round is planned, not repeated negative answers until one turns positive. Any new branded retrieval diagnostic will stay outside the unaided denominator. A newly published page may not yet be acquired; an immediate follow-up cannot establish the effect of the change.
+
+The next material dependencies are a verified crawl/index result for the new guide, a signed public app release, and credible third-party use or review. Reviewer materials are already prepared; no outreach was sent, paid placement purchased or recurring job enabled in this investigation.

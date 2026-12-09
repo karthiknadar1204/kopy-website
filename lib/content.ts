@@ -1,6 +1,7 @@
 import { home, features, comparison, helpTasks } from "./home";
 import { liveSales, productAvailability, productIdentity, site } from "./site";
 import { demoDisclosure } from "./demo";
+import { clipboardManagerVsFileShelf } from "./guides/clipboard-manager-vs-file-shelf";
 export { features } from "./home";
 
 export type ContentBlock =
@@ -434,6 +435,11 @@ export const documents: PublicDocument[] = [
             description:
               "Release a drag, switch windows, then attach a file or stack. Includes copy-versus-move and drop troubleshooting.",
           },
+          {
+            label: "Clipboard manager or file shelf? Compare Mac options",
+            href: clipboardManagerVsFileShelf.path,
+            description: "Choose by task, compare downloadable alternatives and see where prelaunch Kopy fits. Sources and real app screenshots included.",
+          },
         ],
       },
       { kind: "heading", text: helpTasks.title },
@@ -844,6 +850,7 @@ export const documents: PublicDocument[] = [
       },
     ],
   },
+  clipboardManagerVsFileShelf,
 ];
 
 export function documentAt(path: string): PublicDocument | undefined {

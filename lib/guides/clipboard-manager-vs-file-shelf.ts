@@ -1,0 +1,68 @@
+import type { PublicDocument } from "../content";
+import { liveSales, productAvailability } from "../site";
+
+export const clipboardManagerVsFileShelf: PublicDocument = {
+  path: "/guides/clipboard-manager-vs-file-shelf-mac",
+  title: "Clipboard manager or file shelf for Mac? How to choose",
+  description: "Compare Spotlight, Maccy, Raycast, Dropover, Unclutter, Historr and Kopy by the job you need done: find copied text, reuse replies or gather files between apps.",
+  updated: "2026-12-09",
+  category: "guide",
+  blocks: [
+    { kind: "paragraph", text: `Choose a clipboard manager when you keep losing copied text or reusing replies. Choose a file shelf when you keep juggling files between windows. If you do both, Unclutter and Historr combine these jobs; Kopy is another combined option${liveSales ? "" : " in prelaunch"}. For occasional copying, try Spotlight’s built-in history on macOS Tahoe 26 before installing anything.` },
+    { kind: "paragraph", text: "By Karthik Nadar, Kopy’s developer. This is a maker-written comparison, not an independent ranking. Competitor descriptions come from the official pages linked below, checked on December 9, 2026. We tested the pictured Kopy workflows; we have not run a hands-on benchmark of all these apps." },
+    { kind: "heading", text: "Start with the interruption you want to remove", id: "choose-by-task" },
+    { kind: "table", caption: "Three different jobs, three different starting points", headings: ["What keeps interrupting you?", "Start here"], rows: [
+      ["I copied something, then copied over it", "Clipboard history. Search for an earlier retained copy. It cannot recover something that was never captured."],
+      ["I keep typing the same reply", "Saved snippets or text expansion. Snippets keep editable replies ready to copy; text expansion inserts them as you type an abbreviation. Check which behavior you need."],
+      ["I need files from several folders in another app", "A file shelf. Drop one batch, release the mouse, collect another batch and switch to the destination."],
+      ["I need earlier copies and a place for attachments", "A combined tool. Compare how quickly you can find text and how reliably you can transfer files; one feature does not establish the other."],
+    ] },
+    { kind: "heading", text: "Mac clipboard and shelf options at a glance", id: "compare-apps" },
+    { kind: "paragraph", text: "These are starting points by task, not a best-to-worst order. Check the current system requirements, privacy settings and purchase terms on each developer’s site before installing. Features and offers can change." },
+    { kind: "table", caption: liveSales ? "Choose by workflow and check each app’s current offer" : "Choose by workflow; Kopy’s release status is different from the downloadable alternatives", headings: ["Option", "Useful fit and tradeoff"], rows: [
+      ["Spotlight Clipboard", "Start here for recent copies on macOS Tahoe 26. Open Spotlight with Command-Space, then Command-4. Try the built-in workflow before paying for a separate history app."],
+      ["Maccy", "A focused, keyboard-first clipboard history with local storage. Free and MIT-licensed; the official site requires macOS 14+. A good starting point when you want history without a larger workspace."],
+      ["Raycast", "Search copied text, images and files inside a launcher; turn a copy into a saved snippet. The manual lists retention beyond three months as Pro options. Consider whether you want the wider launcher too."],
+      ["Dropover", "Collect dragged items in temporary shelves and use file actions, sharing or cloud uploads. Its official page also documents clipboard support. Prioritize it when file handling and actions are the main job."],
+      ["Unclutter", "A combined files, notes and clipboard-history panel opened from the top of the screen. The developer offers a trial and a one-payment licence. Try its three-panel layout if you want these jobs together."],
+      ["Historr", "The developer offers a free Mac clipboard manager plus a shake-to-open drag shelf, with local storage and no account. A downloadable combined alternative to try now; this summary reflects the developer’s documentation."],
+      [liveSales ? "Kopy" : "Kopy — prelaunch", `An edge shelf with searchable local history, editable snippets, file stacks and Undo for manual deletions across relaunches. ${liveSales ? "$2.99 once for one active Mac; download from the purchase page." : "Planned $2.99 once for one active Mac. No public signed installer yet; use the browser demo to assess the interface, not as an installation test."}`],
+    ] },
+    { kind: "links", links: [
+      { label: "Apple: Clipboard history in Spotlight", href: "https://support.apple.com/guide/mac-help/search-your-clipboard-history-mchl40d5b86b/mac", description: "Built-in search, copying an earlier item and clearing history." },
+      { label: "Maccy: official site", href: "https://maccy.app/", description: "Local history, keyboard use, licence and current macOS requirement. The maker warns about impersonating sites." },
+      { label: "Raycast: Clipboard History manual", href: "https://manual.raycast.com/clipboard-history", description: "Supported content, Save as Snippet and retention settings." },
+      { label: "Dropover: official feature list", href: "https://dropoverapp.com/", description: "Shelves, file actions, clipboard support and optional cloud destinations." },
+      { label: "Unclutter: official site", href: "https://unclutterapp.com/", description: "The files, notes and clipboard panel, trial and purchase model." },
+      { label: "Historr: official site", href: "https://historr.com/", description: "Clipboard history, drag shelf, availability and the developer’s privacy claims." },
+    ] },
+    { kind: "heading", text: "Which Dropover alternatives also keep clipboard history?", id: "combined-options" },
+    { kind: "paragraph", text: `Unclutter combines a file dropzone with notes and clipboard history. Historr combines a drag shelf with a clipboard manager. Kopy brings history, editable snippets and file stacks into an edge shelf${liveSales ? ". Compare the layouts and transfer behavior with your own routine." : ", but remains prelaunch. If you need a downloadable app today, evaluate the available alternatives first."}` },
+    { kind: "paragraph", text: "Copying an item into a shelf is different from automatically recording clipboard changes. In any combined app, check whether automatic capture is enabled, how long entries remain, and whether searching finds the item you need. Do not assume that a shelf’s clipboard support means every earlier copy was recorded." },
+    { kind: "heading", text: "Where Kopy fits, with real examples", id: "kopy-fit" },
+    { kind: "paragraph", text: "Kopy fits a workflow that mixes reusable replies with files collected for the next app. Text snippets can be written and edited inside the Text section. Files and images can be dragged out to compatible destinations; saved text uses copy and paste. This is an important distinction when the destination expects an attachment." },
+    { kind: "image", src: "/images/guides/edit-reply.jpg", width: 724, height: 822, alt: "Kopy’s native Edit snippet editor changes a saved reply to say review them tomorrow, with Save changes available.", caption: "This native-app check updated the existing snippet rather than creating a second reply. Snippets are saved text, not keyboard-abbreviation expansion." },
+    { kind: "image", src: "/images/guides/files-collected.jpg", width: 724, height: 826, alt: "Kopy’s All section contains Project brief.pdf and Moodboard.png collected from two separate Finder folders.", caption: "A separate native-app check collected a PDF and PNG, then copied each into an unsent Mail draft. The file guide includes the received attachments and explains original-file references." },
+    { kind: "paragraph", text: "History stays encrypted on this Mac. Kopy has no cloud sync or customer account. Direct-download licence validation and image downloads that you request still use the network; local history does not mean the whole app never connects. Automatic capture must be enabled before it can retain an earlier copy." },
+    { kind: "paragraph", text: `Choose another option if you need cross-device sync, automatic abbreviation expansion${liveSales ? " or cloud file sharing" : ", cloud file sharing or an installer you can use immediately"}. Kopy’s current strengths are a shared edge workspace, editable saved text and recoverable manual deletion, rather than replacing every specialized utility.` },
+    { kind: "paragraph", text: productAvailability },
+    { kind: "links", links: [
+      { label: "Try Kopy’s desktop demo", href: "/", description: "Explore the simulated interface; no access to your real clipboard or files is needed." },
+      { label: "Write, edit and reuse a reply", href: "/guides/save-reusable-replies-on-mac", description: "Follow the complete native-app snippet check and local-storage limits." },
+      { label: "Collect files and attach them in another app", href: "/guides/move-files-between-mac-apps#collect-files-from-folders", description: "See the PDF and PNG handoff, compatible destinations and file-reference limits." },
+      { label: "Read Kopy’s privacy policy", href: "/privacy", description: "Capture, retention, Undo, licence requests and temporary transfers." },
+    ] },
+    { kind: "heading", text: "Test a candidate with your own routine", id: "try-a-workflow" },
+    { kind: "steps", items: [
+      "Use harmless sample content. Enable capture, copy two different sentences and check whether the first is searchable after the second replaces the clipboard.",
+      "If you reuse replies, save one, edit its wording and paste it into a disposable document. Check whether it is an editable snippet or a text-expansion rule.",
+      "If you move files, collect a PDF and an image from separate folders. Release the drag, switch apps and transfer them. Verify the destination accepts both formats and the originals remain where expected.",
+      "Delete a disposable item. If recovery matters to you, test Undo, quit the app and reopen it. Retention and recovery are separate features; check the actual behavior rather than assuming it persists.",
+      "Review capture exclusions, local versus cloud storage, cleanup and permissions. Pick the smallest tool that completes your routine comfortably.",
+    ] },
+    { kind: "links", links: [
+      { label: "Only need an earlier copied item?", href: "/guides/clipboard-history-on-mac#recover-earlier-copy", description: "Start with retained history and your Mac’s built-in option." },
+      { label: "Kopy compatibility and release status", href: "/support", description: "Check supported macOS versions, paste behavior and current availability." },
+    ] },
+  ],
+};

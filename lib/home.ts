@@ -24,6 +24,11 @@ export const helpTasks = {
       description: "Choose local storage in Notes or Kopy, with the limits explained.",
       href: "/guides/save-reusable-replies-on-mac#keep-replies-local",
     },
+    {
+      label: "Which Mac clipboard or shelf app fits my work?",
+      description: "Compare the options by task, including tools you can download today.",
+      href: "/guides/clipboard-manager-vs-file-shelf-mac",
+    },
   ],
 };
 
