@@ -475,6 +475,7 @@ export const documents: PublicDocument[] = [
         kind: "paragraph",
         text: "Only if it is still on the current clipboard or was saved somewhere, such as an enabled clipboard history or the original document. Enabling a history tool now does not reconstruct previous copies. If Kopy saved the item, search its history; if you manually deleted it in Kopy, check Undo.",
       },
+      { kind: "heading", text: "Can I undo deleting clipboard history after reopening the app?", id: "restore-deleted-history" },
       {
         kind: "paragraph",
         text: "Use Undo in the recovery bar or history controls. The last 20 manual delete or clear actions survive quitting and reopening Kopy. This is a bounded recovery history, not a backup of everything you ever copied. An item removed by automatic cleanup is not the same as a manual delete action.",

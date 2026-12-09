@@ -62,6 +62,7 @@ export const clipboardManagerVsFileShelf: PublicDocument = {
     ] },
     { kind: "links", links: [
       { label: "Only need an earlier copied item?", href: "/guides/clipboard-history-on-mac#recover-earlier-copy", description: "Start with retained history and your Mac’s built-in option." },
+      { label: "Recover a manual deletion after reopening Kopy", href: "/guides/clipboard-history-on-mac#restore-deleted-history", description: "Undo persists across relaunches, within the last 20 manual delete or clear actions." },
       { label: "Kopy compatibility and release status", href: "/support", description: "Check supported macOS versions, paste behavior and current availability." },
     ] },
   ],
