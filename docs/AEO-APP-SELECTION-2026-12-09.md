@@ -58,3 +58,11 @@ The private evidence archive is `Kopy-SEO/2026-12-09/deep-citation-investigation
 One matched post-release round is planned, not repeated negative answers until one turns positive. Any new branded retrieval diagnostic will stay outside the unaided denominator. A newly published page may not yet be acquired; an immediate follow-up cannot establish the effect of the change.
 
 The next material dependencies are a verified crawl/index result for the new guide, a signed public app release, and credible third-party use or review. Reviewer materials are already prepared; no outreach was sent, paid placement purchased or recurring job enabled in this investigation.
+
+## Delivery and discovery receipts
+
+The comparison guide was released in `fe6091a`. The 27 tests, TypeScript, lint, production build and GitHub CI passed. All 52 production HTTP checks passed, including ten public documents and their Markdown representations, sitemap inventory, eight screenshot assets, internal answer links, canonical/index policy and test-only checkout. Desktop 1470px and phone 390px showed no horizontal overflow; the native proof images loaded and remained readable.
+
+Google’s stored inspection initially reported the new URL as unknown, as expected for a just-published page. One normal Search Console request completed its live eligibility check and returned **Indexing requested / added to a priority crawl queue**. This is not an indexed result or a citation. No unchanged guide was repeatedly resubmitted.
+
+Selected the workflow’s optional [IndexNow recipe](https://www.indexnow.org/documentation) after checking [Bing’s current free protocol](https://www.bing.com/indexnow). This Next.js site has no existing CMS/CDN notification integration. A root UTF-8 ownership file is deployed through Git, and one batch will notify the actual changed homepage, guide hub and new comparison guide after the file is verified publicly. This host-bound proof is not a Bing account password. Keep it served while submissions use it. No recurring notifier, new paid provider or Google Indexing API is configured; participating engines choose whether to crawl/index. The planned request and actual response are retained privately, with received versus key-validation-pending states distinguished.
