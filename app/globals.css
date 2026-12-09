@@ -728,6 +728,29 @@ kbd {
   color: var(--coral);
   font-weight: 600;
 }
+.guide-figure {
+  margin: 30px 0;
+}
+.guide-figure-portrait {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.guide-figure a {
+  display: block;
+  border-radius: 14px;
+}
+.guide-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.guide-figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
 .related-links {
   display: grid;
   gap: 12px;

@@ -33,6 +33,7 @@ const paths = [
   "/ai.txt",
   "/opengraph-image",
 ];
+const screenshots = new Set(documents.flatMap((document) => document.blocks.flatMap((block) => block.kind === "image" ? [block.src] : [])));
 const knownPaths = new Set(paths);
 const failures: string[] = [];
 const deliveredHtml = new Map<string, string>();
@@ -169,6 +170,19 @@ for (const path of paths) {
     );
   }
 }
+for (const path of screenshots) {
+  try {
+    const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000), redirect: "error" });
+    assert.equal(response.status, 200, `${path}: screenshot not delivered`);
+    assert.ok(response.headers.get("content-type")?.startsWith("image/jpeg"), `${path}: expected JPEG`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    assert.ok(bytes.byteLength > 1000, `${path}: screenshot is empty or incomplete`);
+    assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff], `${path}: invalid JPEG`);
+    process.stdout.write(`PASS screenshot ${path}\n`);
+  } catch (error) {
+    failures.push(`${path}: ${error instanceof Error ? error.message : "screenshot check failed"}`);
+  }
+}
 try {
   for (const link of answerLinks) {
     const html = deliveredHtml.get(link.path);
@@ -206,6 +220,13 @@ for (const document of documents) {
       if (block.kind === "paragraph" || block.kind === "heading") assert.ok(body.includes(block.text), `${document.path}: stale Markdown block`);
       if (block.kind === "list" || block.kind === "steps")
         for (const item of block.items) assert.ok(body.includes(item), `${document.path}: stale Markdown item`);
+      if (block.kind === "image") {
+        assert.ok(body.includes(`![${block.alt}](${new URL(block.src, canonicalOrigin).href})`), `${document.path}: missing Markdown screenshot`);
+        assert.ok(body.includes(block.caption), `${document.path}: missing Markdown caption`);
+        const html = deliveredHtml.get(document.path) ?? "";
+        assert.ok(html.includes(`href="${block.src}"`), `${document.path}: full-size screenshot unavailable`);
+        assert.ok(html.includes(`alt="${block.alt}"`), `${document.path}: missing screenshot description`);
+      }
     }
     process.stdout.write(`PASS representation parity ${document.path}\n`);
   } catch (error) {

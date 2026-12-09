@@ -17,12 +17,12 @@ export const helpTasks = {
     {
       label: "Can I save the replies I keep typing?",
       description: "Write a snippet, edit it later and reuse it with copy and paste.",
-      href: "/guides/clipboard-history-on-mac#saved-text-snippets",
+      href: "/guides/save-reusable-replies-on-mac#create-a-reply",
     },
     {
       label: "Can I keep saved replies off iCloud?",
       description: "Choose local storage in Notes or Kopy, with the limits explained.",
-      href: "/guides/clipboard-history-on-mac#local-replies",
+      href: "/guides/save-reusable-replies-on-mac#keep-replies-local",
     },
   ],
 };
@@ -114,6 +114,10 @@ export const features = [
     title: "Keep the words you reuse.",
     text: "Write and edit text snippets, add a note, and find them again without hunting through documents.",
     symbol: "text",
+    guide: {
+      label: "Save and edit reusable replies",
+      href: "/guides/save-reusable-replies-on-mac",
+    },
   },
   {
     title: "An undo you can come back to.",

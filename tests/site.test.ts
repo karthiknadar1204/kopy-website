@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { siteOrigin } from "../lib/site";
 import {
@@ -86,6 +87,23 @@ test("markdown is generated from every public document and keeps canonical HTML 
       if (block.kind === "links")
         for (const link of block.links)
           assert.ok(markdown.includes(new URL(link.href, origin).href));
+      if (block.kind === "image") {
+        assert.ok(markdown.includes(`![${block.alt}](${new URL(block.src, origin).href})`));
+        assert.ok(markdown.includes(block.caption));
+      }
+    }
+  }
+});
+
+test("guide screenshots have readable descriptions and are real public JPEG assets", async () => {
+  for (const document of documents) {
+    for (const block of document.blocks) {
+      if (block.kind !== "image") continue;
+      assert.ok(block.alt.trim().length > 0, `${block.src}: missing alternative text`);
+      assert.ok(block.caption.trim().length > 0, `${block.src}: missing caption`);
+      assert.ok(block.width > 0 && block.height > 0, `${block.src}: missing intrinsic size`);
+      const bytes = await readFile(new URL(`../public${block.src}`, import.meta.url));
+      assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff], `${block.src}: not a JPEG`);
     }
   }
 });

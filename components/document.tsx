@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ContentBlock, PublicDocument } from "@/lib/content";
 import { markdownPath } from "@/lib/content";
 
@@ -9,6 +10,15 @@ export function Content({ blocks }: { blocks: ContentBlock[] }) {
         return <p key={index}>{block.text}</p>;
       case "heading":
         return <h2 key={index} id={block.id}>{block.text}</h2>;
+      case "image":
+        return (
+          <figure key={block.src} className={`guide-figure${block.height > block.width ? " guide-figure-portrait" : ""}`}>
+            <a href={block.src} target="_blank" rel="noopener" aria-label={`Open full-size screenshot: ${block.alt}`}>
+              <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes={block.height > block.width ? "(max-width: 480px) 92vw, 440px" : "(max-width: 800px) 92vw, 720px"} />
+            </a>
+            <figcaption>{block.caption} Select the image to open it at full size.</figcaption>
+          </figure>
+        );
       case "list":
         return (
           <ul key={index}>

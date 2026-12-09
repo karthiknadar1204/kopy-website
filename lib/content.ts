@@ -9,6 +9,14 @@ export type ContentBlock =
   | { kind: "list"; items: string[] }
   | { kind: "steps"; items: string[] }
   | {
+      kind: "image";
+      src: `/images/${string}`;
+      alt: string;
+      caption: string;
+      width: number;
+      height: number;
+    }
+  | {
       kind: "links";
       links: { label: string; href: string; description: string }[];
     };
@@ -50,7 +58,7 @@ export const documents: PublicDocument[] = [
         { kind: "paragraph", text: feature.text },
         ...(feature.guide ? [{
           kind: "links" as const,
-          links: [{ ...feature.guide, description: "Use Spotlight or find saved copies in Kopy." }],
+          links: [{ ...feature.guide, description: "Follow the workflow and check its limits." }],
         }] : []),
       ]),
       { kind: "heading", text: home.workflowTitle.join(" ") },
@@ -365,7 +373,7 @@ export const documents: PublicDocument[] = [
     blocks: [
       {
         kind: "paragraph",
-        text: "Looking for something you copied? Start with the clipboard guide and your Mac’s built-in option. Moving files between apps? Use the file shelf guide for a Finder-to-chat example. Both explain where Kopy helps and which tasks macOS already handles.",
+        text: "Looking for something you copied? Start with the clipboard guide and your Mac’s built-in option. Writing the same replies? Follow the saved-replies guide to create and edit snippets. Moving files between apps? The file shelf guide covers the handoff. Each explains where Kopy helps and which tasks macOS already handles.",
       },
       {
         kind: "links",
@@ -373,7 +381,12 @@ export const documents: PublicDocument[] = [
           {
             label: "How to see clipboard history on Mac",
             href: "/guides/clipboard-history-on-mac",
-            description: "Find the Spotlight shortcut, understand older-copy limits, and save or edit text snippets in Kopy.",
+            description: "Find the Spotlight shortcut, understand older-copy limits and recover items Kopy actually saved.",
+          },
+          {
+            label: "Save and edit reusable replies on Mac",
+            href: "/guides/save-reusable-replies-on-mac",
+            description: "Create a reply, edit the existing snippet and copy the updated words into another app. Includes real native screenshots.",
           },
           {
             label: "File shelf for Mac: move files between apps",
@@ -452,22 +465,25 @@ export const documents: PublicDocument[] = [
       },
       { kind: "heading", text: "Save and edit reusable text snippets on Mac", id: "saved-text-snippets" },
       {
-        kind: "steps",
-        items: [
-          "Open Kopy, choose Text, then New snippet.",
-          "Write something you reuse, such as ‘I’ve received your files and will review them today.’ Choose Save snippet.",
-          "To change it later, open the card’s menu, choose Edit snippet, update the words and choose Save changes. This updates the existing snippet instead of creating a duplicate.",
-          "Pin the snippet if you want to keep it close. Select its card to copy it, return to your message or document and press Command-V.",
-        ],
+        kind: "paragraph",
+        text: "To keep a reply deliberately, open Text → New snippet, write it and choose Save snippet. Later, choose Edit snippet from its menu and Save changes to update the same item. A snippet is different from clipboard history: you can write it directly instead of waiting to copy it from another app.",
       },
       {
         kind: "paragraph",
-        text: "These are saved text snippets for manual copy and paste. Kopy does not automatically expand typed abbreviations. Files and images use a different drag-and-drop workflow; the file shelf guide below walks through it.",
+        text: "The dedicated guide below shows the actual create, edit and preview screens, then walks through manual copy and paste into another app. Kopy does not automatically expand typed abbreviations.",
+      },
+      {
+        kind: "links",
+        links: [{ label: "Save and edit reusable replies on Mac", href: "/guides/save-reusable-replies-on-mac", description: "Follow a tested reply from its first draft to an edit of the same saved item, then paste the updated words." }],
       },
       { kind: "heading", text: "Keep saved replies on this Mac", id: "local-replies" },
       {
         kind: "paragraph",
         text: "For a built-in local option, open Notes → Settings, enable the On My Mac account, and create your reply note under that account. Apple documents that these notes are stored locally rather than in iCloud. A document saved in an iCloud Drive folder follows that folder’s sync settings. Kopy’s snippets stay in its encrypted local history; copies you paste or export are managed by their destination.",
+      },
+      {
+        kind: "links",
+        links: [{ label: "Choose local storage for saved replies", href: "/guides/save-reusable-replies-on-mac#keep-replies-local", description: "Compare a local Notes account with Kopy’s snippets and understand network and destination limits." }],
       },
       {
         kind: "links",
@@ -552,6 +568,66 @@ export const documents: PublicDocument[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    path: "/guides/save-reusable-replies-on-mac",
+    title: "How to save and edit reusable replies on Mac",
+    description: "Save replies you type repeatedly, edit the same snippet without duplicating it, and copy it into another app. Compare Notes, Text Replacements and Kopy.",
+    updated: "2026-12-09",
+    category: "guide",
+    blocks: [
+      { kind: "paragraph", text: "You can keep a few editable replies in Notes or TextEdit and copy them when needed. For short phrases you want to insert by typing an abbreviation, use macOS Text Replacements in supported apps. Kopy is another option when you want to write, search, pin and edit replies beside your copied items, then choose one to copy and paste." },
+      { kind: "paragraph", text: productAvailability },
+      { kind: "paragraph", text: "A product guide from Karthik Nadar, Kopy’s maker. The screenshots below show the actual native Mac app with harmless sample text. Creating, editing, searching and manual paste into TextEdit were checked on December 9, 2026; the edited reply kept the same saved item." },
+      { kind: "heading", text: "Choose how you want to reuse a reply" },
+      { kind: "list", items: [
+        "Notes or TextEdit: useful for a small collection you open and edit as a document. Copy the words you need into your destination.",
+        "Text Replacements: useful when you prefer a short trigger that expands into a longer phrase. Configure it in System Settings → Keyboard → Text Replacements. Support depends on the app you type in.",
+        "Kopy snippets: useful when you want a searchable list of replies at the screen edge. You select a saved item; Kopy does not expand typed abbreviations or sync snippets to another device.",
+      ] },
+      { kind: "heading", text: "Create a reply in Kopy", id: "create-a-reply" },
+      { kind: "steps", items: [
+        "Open Kopy and choose Text. Select New snippet, the writing icon beside the filters or the action in an empty Text section.",
+        "Write a reply. Our example is: Thanks, I have received your files. I will review them today.",
+        "Choose Save snippet. The new snippet appears as a pinned item, ready to find again.",
+      ] },
+      { kind: "image", src: "/images/guides/new-reply.jpg", width: 724, height: 822, alt: "Kopy’s native New snippet editor containing the sample reply ending with review them today, with Save snippet available.", caption: "Write a reply directly in the Text section. Save snippet keeps it as a pinned item; copying from another app first is not required." },
+      { kind: "heading", text: "Edit the saved reply without a duplicate", id: "edit-a-reply" },
+      { kind: "steps", items: [
+        "Open the saved card’s item menu and choose Edit snippet. You can also use Edit snippet from its preview.",
+        "Change the example’s last word from today to tomorrow.",
+        "Choose Save changes. Return to history and confirm the updated words are on the original card, with one item rather than a second copy.",
+      ] },
+      { kind: "image", src: "/images/guides/edit-reply.jpg", width: 724, height: 822, alt: "Kopy’s native Edit snippet editor showing the changed reply ending with review them tomorrow and the Save changes button.", caption: "Edit snippet updates an existing item. In this check, Save changes preserved the item’s identity and pin, and history still contained one reply." },
+      { kind: "heading", text: "Find, check and paste the updated reply", id: "find-and-paste" },
+      { kind: "steps", items: [
+        "Return to Text and search for a distinctive phrase. We searched for review them and found the edited card.",
+        "Open Preview to check the complete reply, then choose Copy.",
+        "Switch to your message or document, click its text field and press Command-V. Read the words before sending anything.",
+      ] },
+      { kind: "image", src: "/images/guides/saved-reply.jpg", width: 724, height: 822, alt: "Kopy’s native text preview displays the full edited reply ending with review them tomorrow, above its Copy button.", caption: "Preview the complete text before copying. Manual Command-V into our disposable TextEdit document pasted the edited reply ending in tomorrow." },
+      { kind: "paragraph", text: "Manual copy and paste does not require Kopy’s optional Accessibility permission. The direct build also offers automatic paste when that permission is granted; the Store build uses manual Command-V. Saved text is not a draggable file attachment. To attach a document or image, use a file card instead." },
+      { kind: "heading", text: "Keep saved replies on this Mac", id: "keep-replies-local" },
+      { kind: "paragraph", text: "For a built-in local library, enable the On My Mac account in Notes → Settings, then create your reply note inside that account. If you use TextEdit, choose a local folder; Desktop or Documents may sync when configured with iCloud Drive. Check the account or folder you actually save into." },
+      { kind: "paragraph", text: "Kopy stores saved snippets in its encrypted local history and has no customer account or cloud sync. Direct-download licence activation and validation still contact Dodo Payments. When you paste a reply into email, chat or a cloud document, that destination handles the resulting text under its own storage and sharing settings." },
+      { kind: "links", links: [
+        { label: "Apple: Store notes in the On My Mac account", href: "https://support.apple.com/en-ae/guide/notes/not85d6f7b58/mac", description: "Choose the local Notes account rather than an iCloud note." },
+        { label: "Apple: Create and use text replacements", href: "https://support.apple.com/guide/mac-help/replace-text-punctuation-documents-mac-mh35735/mac", description: "Use automatic substitutions where your Mac app supports them." },
+        { label: "Kopy privacy policy", href: "/privacy", description: "Local history, licence requests, exports and deletion." },
+      ] },
+      { kind: "heading", text: "If your reply is missing" },
+      { kind: "list", items: [
+        "Clear the search field, choose Text and use Show all time to remove a time filter. A hidden result is different from a deleted one.",
+        "Check Pinned. New snippets stay pinned; pins protect them from automatic cleanup and bulk clearing.",
+        "If you manually deleted the snippet, use Kopy’s Undo controls. Recovery covers the last 20 manual delete or clear actions, including after reopening; it is not a permanent backup.",
+      ] },
+      { kind: "links", links: [
+        { label: "Find an earlier copied item", href: "/guides/clipboard-history-on-mac#recover-earlier-copy", description: "Clipboard history can recover only content it retained; creating a new snippet is a separate task." },
+        { label: "Move files between Mac apps", href: "/guides/move-files-between-mac-apps", description: "Use file and image cards when the destination expects an attachment." },
+        { label: "Explore Kopy’s desktop demo", href: "/", description: "Try the sample interface while a signed public installer is being prepared." },
+        { label: "Get help with Kopy", href: "/support", description: "Setup, filters, permissions and reproducible issues." },
+      ] },
     ],
   },
   {
@@ -720,6 +796,8 @@ export function documentMarkdown(
           return block.items
             .map((item, index) => `${index + 1}. ${item}`)
             .join("\n");
+        case "image":
+          return `![${block.alt}](${new URL(block.src, origin).href})\n\n${block.caption}`;
         case "links":
           return block.links
             .map(
