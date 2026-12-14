@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { liveSales } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Check your Dodo receipt | Kopy",
   description:
@@ -13,7 +12,7 @@ export default function PurchaseComplete() {
       <div className="article-heading">
         <p className="availability">
           <span />
-          {liveSales ? "Checkout return" : "Test checkout return"}
+          Checkout return
         </p>
         <h1>
           Check your receipt.
@@ -26,10 +25,11 @@ export default function PurchaseComplete() {
         </p>
       </div>
       <div className="prose">
-        <h2>If your {liveSales ? "" : "test "}payment completed</h2>
+        <h2>If your payment completed</h2>
         <p>
           Look for the receipt and licence email from Dodo Payments, including
-          your spam folder. Use the key only with the matching Kopy {liveSales ? "release" : "test build"}.
+          your spam folder. Activate the matching Kopy build with that key. Test
+          keys work only in test builds; live keys work in production builds.
         </p>
         <h2>If you cancelled, or the payment failed</h2>
         <p>
