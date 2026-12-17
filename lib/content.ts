@@ -135,7 +135,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy privacy policy",
     description:
       "How Kopy handles clipboard history, local storage, licences, website visits, permissions and deletion.",
-    updated: "2026-12-08",
+    updated: "2026-12-15",
     category: "legal",
     blocks: [
       {
@@ -145,11 +145,11 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "Clipboard history and local storage" },
       {
         kind: "paragraph",
-        text: "When you enable automatic capture, Kopy saves supported copied text, links, images and file references on this Mac, along with the notes, pins and preferences you choose. The Store build starts with capture paused. Manual imports and file drops are explicit actions and remain available while capture is paused.",
+        text: "When you enable automatic capture, Kopy saves supported copied text, links, images and file references on this Mac, along with the notes, pins and preferences you choose. Automatic capture starts paused in both the direct-download and Store builds until you enable it. You can pause it again in Settings. Manual imports and file drops are explicit actions and remain available while capture is paused.",
       },
       {
         kind: "paragraph",
-        text: "History is stored in an encrypted local SQLite database. Its key is stored in the Mac’s Keychain. Preferences, recent emoji and file-transfer metadata are local. Original files remain in their original locations. Kopy may retain encrypted contents for supported files supplied by another app through a file promise.",
+        text: "History contents and Undo recovery records are encrypted within a local SQLite database. Its key is stored in the Mac’s Keychain. Preferences, recent emoji and file-transfer metadata are local. Original files remain in their original locations. Kopy may retain encrypted contents for supported files supplied by another app through a file promise.",
       },
       {
         kind: "paragraph",
@@ -172,6 +172,10 @@ export const documents: PublicDocument[] = [
       {
         kind: "paragraph",
         text: "You can choose a history limit and automatic cleanup interval. Pinned items and items with notes are protected from automatic cleanup and bulk clearing; delete them individually when you want them removed. Kopy keeps the last 20 manual delete or clear actions for Undo across app launches and Mac restarts. Recovery records are encrypted in the same local database; restoring an action removes its recovery record, and newer actions replace the oldest after the limit.",
+      },
+      {
+        kind: "paragraph",
+        text: "If the database contains damaged encrypted records, Kopy may retain them locally for recovery instead of discarding them. These records are separate from the last 20 manual Undo actions.",
       },
       {
         kind: "paragraph",
@@ -251,12 +255,12 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "First-use setup", id: "first-use" },
       {
         kind: "paragraph",
-        text: "For the public signed release, follow these steps once the installer is available. Today you can explore the homepage’s browser demo; it does not install Kopy or read your Mac’s clipboard.",
+        text: liveSales ? "Download the official Kopy app from the purchase page, then follow these steps on your Mac. The homepage’s browser demo is a separate preview and does not install Kopy or read your clipboard." : "For the public signed release, follow these steps once the installer is available. Today you can explore the homepage’s browser demo; it does not install Kopy or read your Mac’s clipboard.",
       },
       {
         kind: "steps",
         items: [
-          "Get the official signed installer from kopy.live when released, install Kopy and open it. Do not treat the website demo or a test-mode purchase as a public app download.",
+          liveSales ? "Download the official app from kopy.live/buy, extract the ZIP, move Kopy.app to Applications and open it." : "Get the official signed installer from kopy.live when released, install Kopy and open it. Do not treat the website demo or a test-mode purchase as a public app download.",
           "For the direct paid build, enter the licence from your Dodo purchase email and choose Activate Kopy while connected. You do not need to create a Kopy account.",
           "Open the shelf from its screen edge, the menu bar or the configured shortcut. Choose the edge and display you want in Settings.",
           "Decide whether to enable clipboard history. When capture is paused, you can still import the current clipboard deliberately. Enable capture before copying anything you expect to find later.",
@@ -343,7 +347,7 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "Delivery and activation" },
       {
         kind: "paragraph",
-        text: "Dodo Payments will process the direct purchase and deliver its receipt and licence by email. Downloading the installer does not itself grant a licence. Activation requires a connection; the proposed offline allowance is up to 30 days following successful validation. Do not share or resell your personal key. The Mac App Store version uses Apple’s purchase mechanism and does not require a Dodo key.",
+        text: `Dodo Payments processes the direct purchase and delivers its receipt and licence by email. Downloading the installer does not itself grant a licence. Activation requires a connection; ${liveSales ? "the" : "the proposed"} offline allowance is up to 30 days following successful validation. Do not share or resell your personal key. The Mac App Store build uses Apple’s purchase mechanism and does not require a Dodo key.`,
       },
       { kind: "heading", text: "Refunds and support" },
       {
@@ -464,12 +468,27 @@ export const documents: PublicDocument[] = [
     title: "How to see clipboard history on Mac",
     description:
       "Press Command-Space, then Command-4 for Spotlight clipboard history on macOS Tahoe 26+. Learn older-Mac options, recovery limits and Kopy’s saved snippets.",
-    updated: "2026-12-09",
+    updated: "2026-12-15",
     category: "guide",
     blocks: [
       {
         kind: "paragraph",
         text: "On macOS Tahoe 26 and later, press Command-Space to open Spotlight, then Command-4 to open Clipboard. Enable clipboard history if prompted. You can then find an item that Spotlight has saved, copy it and paste it into your app.",
+      },
+      { kind: "heading", text: "Mac clipboard history shortcut: Command-Space → Command-4" },
+      {
+        kind: "steps",
+        items: [
+          "Press Command-Space to open Spotlight, then Command-4 to select Clipboard.",
+          "If this is your first use, choose Enable. Copy a harmless piece of text in another app, then return to Spotlight’s Clipboard view.",
+          "Search or browse for the saved item and select it. Use its Copy button or press Command-C.",
+          "Return to the destination app and press Command-V to paste. To clear Spotlight’s saved clipboard history, use More → Clear History in that view.",
+        ],
+      },
+      { kind: "heading", text: "What about macOS Sequoia 15 or Sonoma 14?" },
+      {
+        kind: "paragraph",
+        text: "Those releases do not include Tahoe’s Spotlight clipboard-history view. Command-V pastes the current clipboard item; viewing earlier copies needs a clipboard manager that was already recording them. Kopy supports macOS 14 and later and keeps a searchable local history after you enable capture. It cannot recover content copied before it was running and authorised to save it.",
       },
       { kind: "heading", text: "Can I recover something I copied earlier?", id: "recover-earlier-copy" },
       {
@@ -497,24 +516,9 @@ export const documents: PublicDocument[] = [
         kind: "paragraph",
         text: `${productAvailability} These are actual native-app captures with sample content, supplied by Kopy’s maker, Karthik Nadar. The isolated test build does not prove signed installation or a production purchase.`,
       },
-      { kind: "heading", text: "Mac clipboard history shortcut: Command-Space → Command-4" },
-      {
-        kind: "steps",
-        items: [
-          "Press Command-Space to open Spotlight, then Command-4 to select Clipboard.",
-          "If this is your first use, choose Enable. Copy a harmless piece of text in another app, then return to Spotlight’s Clipboard view.",
-          "Search or browse for the saved item and select it. Use its Copy button or press Command-C.",
-          "Return to the destination app and press Command-V to paste. To clear Spotlight’s saved clipboard history, use More → Clear History in that view.",
-        ],
-      },
-      { kind: "heading", text: "What about macOS Sequoia 15 or Sonoma 14?" },
       {
         kind: "paragraph",
-        text: "Those releases do not include Tahoe’s Spotlight clipboard-history view. Command-V pastes the current clipboard item; viewing earlier copies needs a clipboard manager that was already recording them. Kopy supports macOS 14 and later and keeps a searchable local history after you enable capture. It cannot recover content copied before it was running and authorised to save it.",
-      },
-      {
-        kind: "paragraph",
-        text: `${productAvailability} The instructions below describe the tested app workflow. You can try the interactive desktop demo on the homepage. If Spotlight already covers your needs, you may not need another utility.`,
+        text: `The instructions below describe the tested app workflow. You can try the interactive desktop demo on the homepage. If Spotlight already covers your needs, you may not need another utility.`,
       },
       { kind: "heading", text: "Find and paste an earlier copy in Kopy" },
       {
