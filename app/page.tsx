@@ -7,7 +7,7 @@ import { ComparisonSection } from "@/components/comparison-section";
 import { FeatureVisual } from "@/components/feature-visual";
 import { documentAt, features } from "@/lib/content";
 import { helpTasks, home } from "@/lib/home";
-import { absolute, site } from "@/lib/site";
+import { absolute, checkout, liveSales, site } from "@/lib/site";
 
 const document = documentAt("/");
 export const metadata: Metadata = {
@@ -54,12 +54,17 @@ export default function Home() {
             <p className="hero-description">{home.description}</p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/buy">
-                Explore Kopy <span>{site.price}</span>
+                {liveSales ? "Buy Kopy" : "Explore Kopy"} <span>{site.price}</span>
               </Link>
               <a className="button button-secondary" href="#see-kopy">
                 See the real app
               </a>
             </div>
+            {checkout.kind === "live" && (
+              <a className="text-link" href={checkout.download.href}>
+                Download for Mac
+              </a>
+            )}
             <p className="hero-note">{home.note}</p>
             <div className="hero-shortcut">
               <div
@@ -212,10 +217,10 @@ export default function Home() {
         <h2>{home.closingTitle}</h2>
         <p>{home.closing}</p>
         <Link className="button button-primary" href="/buy">
-          Explore Kopy <span>{site.price}</span>
+          {liveSales ? "Buy Kopy" : "Explore Kopy"} <span>{site.price}</span>
         </Link>
         <span className="closing-note">
-          Planned one-time purchase. Coming soon.
+          {liveSales ? "Pay once. One active Mac. No subscription." : "Planned one-time purchase. Coming soon."}
         </span>
       </section>
     </main>

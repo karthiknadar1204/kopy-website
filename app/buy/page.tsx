@@ -28,7 +28,7 @@ export default function Buy() {
           <span>USD, once</span>
         </p>
         <p>
-          The {liveSales ? "" : "planned "}personal licence covers one active Mac. Move it by
+          Your {liveSales ? "" : "planned "}personal licence covers one active Mac. Move it by
           deactivating the old installation. No customer account or
           subscription.
         </p>
@@ -60,8 +60,8 @@ export default function Buy() {
           </p>
         )}
         <p className="purchase-fine">
-          Your licence is issued after payment is confirmed. A checkout return
-          page alone does not unlock the app. Review the{" "}
+          Your licence arrives by email after payment. Applicable taxes are
+          shown at checkout. Review the{" "}
           <Link href="/terms">purchase terms</Link> and{" "}
           <Link href="/privacy">privacy policy</Link>.
         </p>
@@ -72,8 +72,9 @@ export default function Buy() {
       <aside className="purchase-aside">
         <h2>{liveSales ? "Your shelf is ready." : "Download comes next."}</h2>
         {checkout.kind === "live" ? <>
-          <p>Download Kopy, open it on your Mac and paste the licence from your purchase email to activate it. Downloading alone does not unlock the app.</p>
+          <p>Download the ZIP, move Kopy to Applications and open it. Enter the licence from your purchase email to activate it.</p>
           <a className="button button-secondary" href={checkout.download.href} rel="noreferrer">Download Kopy for Mac</a>
+          <p className="purchase-fine">For Apple silicon and Intel Macs running macOS 14 or later. A paid licence is required to use the app.</p>
         </> : <p>
           Public release is on hold while the final launch checks are completed.
           The official installer will appear here when downloads open.
@@ -81,7 +82,7 @@ export default function Buy() {
         <h3>{liveSales ? "Already purchased?" : "Already testing a build?"}</h3>
         <p>
           Paste the {liveSales ? "" : "test "}licence from your purchase email into the activation
-          screen. Test keys do not unlock a production release.
+          screen.{!liveSales && " Test keys do not unlock a production release."}
         </p>
         <Link className="text-link" href="/support">
           Activation help

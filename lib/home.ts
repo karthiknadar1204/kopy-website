@@ -87,7 +87,7 @@ export const home = {
     {
       question: "Do I need an account?",
       answer:
-        "No. A direct purchase delivers a licence by email. Paste the key into the app to activate it. The Mac App Store version uses Apple’s purchase mechanism.",
+        "No. Your purchase delivers a licence by email. Paste the key into the app to activate it. A Mac App Store version is not available yet.",
     },
     {
       question: "Can I drag saved text into another app?",

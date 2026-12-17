@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { documents, markdownPath } from "../lib/content";
-import { siteOrigin } from "../lib/site";
+import { checkout as configuredCheckout, siteOrigin } from "../lib/site";
 assert.notEqual(
   process.env.CHECK_ALERT_TEST,
   "true",
@@ -35,6 +37,9 @@ const paths = [
 ];
 const screenshots = new Set(documents.flatMap((document) => document.blocks.flatMap((block) => block.kind === "image" ? [block.src] : [])));
 const knownPaths = new Set(paths);
+if (configuredCheckout.kind === "live" && configuredCheckout.download.origin === canonicalOrigin.origin) {
+  knownPaths.add(configuredCheckout.download.pathname);
+}
 const failures: string[] = [];
 const deliveredHtml = new Map<string, string>();
 const answerLinks: { source: string; path: string; id: string }[] = [];
@@ -118,6 +123,14 @@ for (const path of paths) {
             new URL("/purchase-complete", canonicalOrigin).href,
             "Dodo must return to the deployed canonical website",
           );
+          if (checkoutMode === "live") {
+            assert.equal(configuredCheckout.kind, "live", "Checker release configuration must match production");
+            assert.ok(!content.includes("This is a test checkout"));
+            assert.ok(!content.includes("Open test checkout"));
+            if (configuredCheckout.kind === "live") {
+              assert.ok(content.includes(`href="${configuredCheckout.download.href}"`), "Official download is missing");
+            }
+          }
         }
         if (path !== "/purchase-complete") {
           const canonical = content.match(
@@ -168,6 +181,24 @@ for (const path of paths) {
     failures.push(
       `${path}: ${error instanceof Error ? error.message : "request failed"}`,
     );
+  }
+}
+if (checkoutMode === "live") {
+  try {
+    assert.equal(configuredCheckout.kind, "live");
+    if (configuredCheckout.kind !== "live") throw new Error("Live download is not configured");
+    const download = configuredCheckout.download;
+    assert.equal(download.origin, canonicalOrigin.origin, "Verify external release assets separately before changing the monitor");
+    const localAsset = await readFile(new URL(`../public${download.pathname}`, import.meta.url));
+    const response = await fetch(new URL(download.pathname, origin), { signal: AbortSignal.timeout(30000), redirect: "error" });
+    assert.equal(response.status, 200);
+    assert.ok(/application\/(zip|octet-stream|x-zip-compressed)/.test(response.headers.get("content-type") ?? ""));
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    assert.equal(bytes.byteLength, localAsset.byteLength, "Public installer size differs from the approved artifact");
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), createHash("sha256").update(localAsset).digest("hex"), "Public installer checksum differs from the approved artifact");
+    process.stdout.write("PASS official installer delivery and SHA-256\n");
+  } catch (error) {
+    failures.push(`official installer: ${error instanceof Error ? error.message : "download failed"}`);
   }
 }
 for (const path of screenshots) {

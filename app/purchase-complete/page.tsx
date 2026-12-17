@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { checkout, liveSales } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "Check your Dodo receipt | Kopy",
+  title: "Your receipt and licence",
   description:
-    "Return from Kopy’s Dodo checkout. Check the payment receipt and licence email for the actual result.",
+    "Find your Kopy purchase receipt and licence email, download the Mac app and get activation help.",
   robots: { index: false, follow: false },
 };
 export default function PurchaseComplete() {
@@ -12,7 +13,7 @@ export default function PurchaseComplete() {
       <div className="article-heading">
         <p className="availability">
           <span />
-          Checkout return
+          Your Kopy purchase
         </p>
         <h1>
           Check your receipt.
@@ -20,21 +21,24 @@ export default function PurchaseComplete() {
           Your key comes by email.
         </h1>
         <p className="article-description">
-          This page does not confirm a payment or unlock Kopy. Dodo’s payment
-          record and licence delivery determine the result.
+          If your payment completed, your receipt and licence key will arrive
+          by email. Download Kopy and enter your key to get started.
         </p>
       </div>
       <div className="prose">
         <h2>If your payment completed</h2>
         <p>
-          Look for the receipt and licence email from Dodo Payments, including
-          your spam folder. Activate the matching Kopy build with that key. Test
-          keys work only in test builds; live keys work in production builds.
+          Check the email address used at checkout, including your spam folder.
+          Open Kopy, paste your licence key and choose Activate Kopy.
+          {!liveSales && " Test keys work only in test builds."}
         </p>
+        {checkout.kind === "live" && (
+          <a className="button button-primary" href={checkout.download.href} rel="noreferrer">Download Kopy for Mac</a>
+        )}
         <h2>If you cancelled, or the payment failed</h2>
         <p>
-          No licence is granted by returning here. Check the status shown by
-          Dodo before attempting another payment.
+          Check your receipt and the status shown at checkout before paying
+          again. This page does not confirm a payment or unlock Kopy.
         </p>
         <h2>Need help?</h2>
         <p>

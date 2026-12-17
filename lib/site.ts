@@ -26,7 +26,7 @@ export const site = {
   maker: "Karthik Nadar",
   minimumMacOS: "macOS 14 or later",
   price: "$2.99",
-  updated: "2026-11-21",
+  updated: "2026-12-17",
 };
 
 export const checkout = checkoutConfiguration({

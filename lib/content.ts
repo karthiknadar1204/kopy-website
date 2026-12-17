@@ -32,7 +32,6 @@ export type PublicDocument = {
   blocks: ContentBlock[];
 };
 
-const updated = "2026-11-21";
 export const documents: PublicDocument[] = [
   {
     path: "/",
@@ -261,7 +260,7 @@ export const documents: PublicDocument[] = [
         kind: "steps",
         items: [
           liveSales ? "Download the official app from kopy.live/buy, extract the ZIP, move Kopy.app to Applications and open it." : "Get the official signed installer from kopy.live when released, install Kopy and open it. Do not treat the website demo or a test-mode purchase as a public app download.",
-          "For the direct paid build, enter the licence from your Dodo purchase email and choose Activate Kopy while connected. You do not need to create a Kopy account.",
+          "Enter the licence from your purchase email and choose Activate Kopy while connected. You do not need to create a Kopy account.",
           "Open the shelf from its screen edge, the menu bar or the configured shortcut. Choose the edge and display you want in Settings.",
           "Decide whether to enable clipboard history. When capture is paused, you can still import the current clipboard deliberately. Enable capture before copying anything you expect to find later.",
           "Copy harmless sample text, search for it in the shelf, preview it and choose Copy. Return to TextEdit or another destination and press Command-V.",
@@ -287,7 +286,7 @@ export const documents: PublicDocument[] = [
       { kind: "heading", text: "Activate the direct download" },
       {
         kind: "paragraph",
-        text: "Use the licence from your Dodo purchase email. Paste it into Kopy’s activation screen and choose Activate Kopy. The personal licence allows one active Mac. To move it, open Settings → System → Manage licence → Deactivate this Mac on the old installation, then activate the new one. Initial activation needs a connection. Following successful validation, a connection failure allows up to 30 days of offline use. Test-mode keys are only for the test build and do not represent a live purchase.",
+        text: "Use the licence from your purchase email. Paste it into Kopy’s activation screen and choose Activate Kopy. The personal licence allows one active Mac. To move it, open Settings → System → Manage licence → Deactivate this Mac on the old installation, then activate the new one. Initial activation needs a connection. Following successful validation, a connection failure allows up to 30 days of offline use.",
       },
       {
         kind: "paragraph",
@@ -332,7 +331,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy purchase and licence terms",
     description:
       liveSales ? "Purchase information and personal licence terms for Kopy’s direct Mac download." : "Prelaunch purchase information and proposed personal licence terms for Kopy’s direct Mac download.",
-    updated,
+    updated: "2026-12-17",
     category: "legal",
     blocks: [
       {
@@ -384,8 +383,12 @@ export const documents: PublicDocument[] = [
     updated: "2026-12-17",
     category: "help",
     blocks: [
+      ...(liveSales ? [
+        { kind: "heading" as const, text: "December 17, 2026 · Kopy 0.1.0" },
+        { kind: "paragraph" as const, text: "Kopy is available as a signed and notarised direct download for Apple silicon and Intel Macs running macOS 14 or later. A personal licence costs $2.99 USD once for one active Mac, with applicable taxes shown at checkout. Download the app and activate it with the key delivered by email. The Mac App Store release is still in preparation." },
+      ] : []),
       { kind: "heading", text: "December 17, 2026 · Private release verification" },
-      { kind: "paragraph", text: "The direct Mac app passed private Developer ID signing, Apple notarisation, installation and paid-licence activation checks. Public downloads and live checkout remain on hold; this is not an App Store approval or a public release. The guides now distinguish the current clipboard from saved history and explain built-in setup for reusable replies." },
+      { kind: "paragraph", text: "The direct Mac app passed private Developer ID signing, Apple notarisation, installation and paid-licence activation checks. At this earlier verification stage, public downloads and live checkout were still on hold. Notarisation is separate from App Store review. The guides also added instructions for the current clipboard and built-in setup for reusable replies." },
       { kind: "heading", text: "December 9, 2026 · Native guide walkthroughs" },
       { kind: "paragraph", text: "The clipboard and file guides now include real native-app screenshots with disposable sample content: recovery after relaunch and a two-folder handoff into an unsent Mail draft. Support now brings compatibility and first-use setup together. This is a website documentation update, not a signed app release." },
       { kind: "heading", text: "November 21, 2026 · Prelaunch preparation" },
@@ -407,7 +410,7 @@ export const documents: PublicDocument[] = [
       },
       {
         kind: "paragraph",
-        text: "Release notes will be added here when a distributable version is ready. Homepage interface images use the app’s native Store screenshot renderer. Guide walkthrough images are actual native-app captures using harmless test content. Neither is proof of a publicly available signed installer.",
+        text: `${liveSales ? "Future release notes will be added here." : "Release notes will be added here when a distributable version is ready."} Homepage interface images use the app’s native Store screenshot renderer. Guide walkthrough images are actual native-app captures using harmless test content.`,
       },
     ],
   },
@@ -445,7 +448,7 @@ export const documents: PublicDocument[] = [
           {
             label: "Clipboard manager or file shelf? Compare Mac options",
             href: clipboardManagerVsFileShelf.path,
-            description: "Choose by task, compare downloadable alternatives and see where prelaunch Kopy fits. Sources and real app screenshots included.",
+            description: `Choose by task, compare downloadable alternatives and see where ${liveSales ? "" : "prelaunch "}Kopy fits. Sources and real app screenshots included.`,
           },
         ],
       },
@@ -460,7 +463,7 @@ export const documents: PublicDocument[] = [
         links: [{
           label: "Explore Kopy and its desktop demo",
           href: "/",
-          description: "See the actual interface, planned offer and release status.",
+          description: `See the actual interface, ${liveSales ? "price" : "planned offer"} and release status.`,
         }],
       },
     ],
@@ -730,7 +733,7 @@ export const documents: PublicDocument[] = [
       { kind: "links", links: [
         { label: "Find an earlier copied item", href: "/guides/clipboard-history-on-mac#recover-earlier-copy", description: "Clipboard history can recover only content it retained; creating a new snippet is a separate task." },
         { label: "Move files between Mac apps", href: "/guides/move-files-between-mac-apps", description: "Use file and image cards when the destination expects an attachment." },
-        { label: "Explore Kopy’s desktop demo", href: "/", description: "Try the sample interface while the public release remains on hold." },
+        { label: "Explore Kopy’s desktop demo", href: "/", description: liveSales ? "Try the sample interface before downloading Kopy for your Mac." : "Try the sample interface while the public release remains on hold." },
         { label: "Get help with Kopy", href: "/support", description: "Setup, filters, permissions and reproducible issues." },
       ] },
     ],
