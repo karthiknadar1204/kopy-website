@@ -64,10 +64,14 @@ test("live download links accept owned release assets and refuse arbitrary desti
     "https://kopy.live:444/downloads/Kopy.dmg", "https://kopy.live/buy",
     "https://kopy.live/downloads/Kopy.dmg?license_key=private",
     "https://github.com/another-owner/kopy/releases/download/v1/Kopy.zip",
+    "https://github.com/karthiknadar1204/kopy-releases-evil/releases/download/v1/Kopy.zip",
+    "https://github.com/karthiknadar1204/kopy-releases/releases/download/v1/Kopy.zip?token=private",
   ]) assert.equal(checkoutConfiguration({ ...live, downloadURL }).kind, "unavailable", downloadURL);
-  assert.equal(checkoutConfiguration({ ...live,
-    downloadURL: "https://github.com/karthiknadar1204/kopy/releases/download/v1/Kopy.zip",
-  }).kind, "live");
+  for (const repository of ["kopy", "kopy-releases"]) {
+    assert.equal(checkoutConfiguration({ ...live,
+      downloadURL: `https://github.com/karthiknadar1204/${repository}/releases/download/v1/Kopy.zip`,
+    }).kind, "live");
+  }
 });
 
 test("release facts and public representations agree in isolated test, live and unapproved processes", () => {

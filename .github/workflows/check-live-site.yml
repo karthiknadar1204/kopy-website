@@ -50,4 +50,4 @@ jobs:
           DODO_LIVE_APPROVED: ${{ vars.KOPY_DODO_LIVE_APPROVED || 'true' }}
           KOPY_RELEASE_READY: ${{ vars.KOPY_RELEASE_READY || 'true' }}
           DODO_LIVE_PRODUCT_ID: ${{ vars.KOPY_DODO_LIVE_PRODUCT_ID || 'pdt_0Nu4TbjbwP3QkBFBWGzLh' }}
-          KOPY_DOWNLOAD_URL: ${{ vars.KOPY_DOWNLOAD_URL || 'https://kopy.live/downloads/Kopy-0.1.0.zip' }}
+          KOPY_DOWNLOAD_URL: ${{ vars.KOPY_DOWNLOAD_URL || 'https://github.com/karthiknadar1204/kopy-releases/releases/download/v0.1.0/Kopy-0.1.0.zip' }}

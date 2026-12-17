@@ -19,7 +19,7 @@ function releaseDownload(value: string | undefined, origin: URL): URL | undefine
     const url = new URL(value);
     const ownedDownload = url.origin === origin.origin && url.pathname.startsWith("/downloads/");
     const githubRelease = url.hostname === "github.com" &&
-      url.pathname.startsWith("/karthiknadar1204/kopy/releases/download/");
+      /^\/karthiknadar1204\/kopy(?:-releases)?\/releases\/download\//.test(url.pathname);
     if (url.protocol === "https:" && !url.port && !url.username && !url.password &&
         !url.search && !url.hash && /\.(dmg|zip)$/.test(url.pathname) &&
         (ownedDownload || githubRelease)) return url;

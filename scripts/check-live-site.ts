@@ -188,9 +188,23 @@ if (checkoutMode === "live") {
     assert.equal(configuredCheckout.kind, "live");
     if (configuredCheckout.kind !== "live") throw new Error("Live download is not configured");
     const download = configuredCheckout.download;
-    assert.equal(download.origin, canonicalOrigin.origin, "Verify external release assets separately before changing the monitor");
-    const localAsset = await readFile(new URL(`../public${download.pathname}`, import.meta.url));
-    const response = await fetch(new URL(download.pathname, origin), { signal: AbortSignal.timeout(30000), redirect: "error" });
+    const filename = download.pathname.split("/").at(-1);
+    assert.ok(filename && /^[A-Za-z0-9._-]+\.(zip|dmg)$/.test(filename), "Installer filename must identify an approved local artifact");
+    const localAsset = await readFile(new URL(`../public/downloads/${filename}`, import.meta.url));
+    let destination = download.origin === canonicalOrigin.origin ? new URL(download.pathname, origin) : download;
+    const allowedOrigins = new Set([origin.origin, "https://github.com", "https://release-assets.githubusercontent.com"]);
+    let response: Response | undefined;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      assert.ok(allowedOrigins.has(destination.origin), "Installer redirected outside the approved release hosts");
+      assert.ok(!destination.username && !destination.password && !destination.hash, "Installer redirect contains unsupported URL components");
+      response = await fetch(destination, { signal: AbortSignal.timeout(30000), redirect: "manual" });
+      if (![301, 302, 303, 307, 308].includes(response.status)) break;
+      const location = response.headers.get("location");
+      await response.body?.cancel();
+      assert.ok(location, "Installer redirect is missing its destination");
+      destination = new URL(location, destination);
+    }
+    assert.ok(response, "Installer response is missing");
     assert.equal(response.status, 200);
     assert.ok(/application\/(zip|octet-stream|x-zip-compressed)/.test(response.headers.get("content-type") ?? ""));
     const bytes = new Uint8Array(await response.arrayBuffer());
