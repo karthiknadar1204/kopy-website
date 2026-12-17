@@ -1,0 +1,178 @@
+[
+  {
+    "stage": 1,
+    "name": "Product/current state",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified",
+    "evidence": "project-context.json",
+    "nextAction": "Resume this brief; macOS 14+, direct and planned Mac App Store; no iOS app."
+  },
+  {
+    "stage": 2,
+    "name": "Capabilities",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified with gaps",
+    "evidence": "tooling-setup.json",
+    "nextAction": "Use Gum existing read-only grant, public/native Apple research and current consumer surfaces. No new paid provider."
+  },
+  {
+    "stage": 3,
+    "name": "Product facts/proof",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified; stale public signing copy repaired locally",
+    "evidence": "page-decisions.json",
+    "nextAction": "Retain private notarization/activation evidence separately from public release state."
+  },
+  {
+    "stage": 4,
+    "name": "Market and storefront research",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified for bounded current sample",
+    "evidence": "keyword-map.json; aso/; browser/",
+    "nextAction": "Repeat exact storefront/market after real Store record exists; do not treat API list order as native rank."
+  },
+  {
+    "stage": 5,
+    "name": "Query investigation",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified",
+    "evidence": "baseline/gsc-web.json; baseline/questions-api.json",
+    "nextAction": "Question matches now exist; extend existing clipboard answer. Record the same finalized scope."
+  },
+  {
+    "stage": 6,
+    "name": "AI question registry",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified",
+    "evidence": "ai/questions.v3.json; ai/category-questions.v1.json",
+    "nextAction": "Freeze current questions, controls, identities and method; do not tune prompts to force mentions."
+  },
+  {
+    "stage": 7,
+    "name": "Opportunity briefs",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified before edits",
+    "evidence": "page-decisions.json",
+    "nextAction": "Three 15-question briefs retained; no new overlapping page justified."
+  },
+  {
+    "stage": 8,
+    "name": "Content and evidence",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "implemented locally",
+    "evidence": "website-check-final.log",
+    "nextAction": "Clipboard viewer steps, local reply setup, Yoink comparison and release facts updated; real screenshots preserved."
+  },
+  {
+    "stage": 9,
+    "name": "Technical SEO/ScrollLaunch",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "local verified; live baseline checked",
+    "evidence": "local-http-check-final.log; sources/final-source-receipts.json",
+    "nextAction": "Both prompts assessed in order. Ten HTML/MD public documents and private exclusions; no honest original dataset yet."
+  },
+  {
+    "stage": 10,
+    "name": "Native/ASO preparation",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "research/drafts verified; release dependency",
+    "evidence": "aso/; native Store/ASO-CYCLE-2026-12-17.md",
+    "nextAction": "Nine steps recorded; signed Store archive, final captures and actual owner metrics pending."
+  },
+  {
+    "stage": 11,
+    "name": "Deployment/live experience",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "pending release authorization; baseline verified",
+    "evidence": "baseline/public/responses.json; production-http-check.log",
+    "nextAction": "Do not deploy. Current live is older than the local compliance/content source; coordinate release and strict monitor."
+  },
+  {
+    "stage": 12,
+    "name": "Identity/action/measurement/alerts",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "existing connections verified; funnel attribution partial",
+    "evidence": "browser/vercel-analytics.json; native signed evidence",
+    "nextAction": "No customer OAuth. Public checkout test-only. Existing alerts preserved; actual previous email proof reused."
+  },
+  {
+    "stage": 13,
+    "name": "Ownership/discovery",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified selected URLs",
+    "evidence": "baseline/inspection-saved-replies.json; browser/gsc-settings-final.json; browser/bing-sitemaps-loaded.json; browser/brave-submit-form.json",
+    "nextAction": "Verified GSC/Bing, four selected URLs indexed; sitemap has ten URLs. No repeated resubmission. Brave actual URL/re-fetch form checked read-only; optional submission held."
+  },
+  {
+    "stage": 14,
+    "name": "GumCLI baseline",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified",
+    "evidence": "baseline/gsc-web.json; baseline/*-request.json",
+    "nextAction": "2.3.3, magnify-seo profile reads sc-domain:kopy.live; finalized Web 104 impressions / 0 clicks."
+  },
+  {
+    "stage": 15,
+    "name": "AI baseline/diagnosis",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified answers; four citation gaps explicit",
+    "evidence": "ai/manifest.json; ai/annotations.json",
+    "nextAction": "18 actual answers, neutral mention 0/14, owned citation 0/10 complete captures; four partial unknown."
+  },
+  {
+    "stage": 16,
+    "name": "Selected improvements",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "implemented and tested locally",
+    "evidence": "local-http-check-final.log; screens/",
+    "nextAction": "Retain all existing URLs/demo/screenshots. Publish only in approved release batch, then verify actual delivered text."
+  },
+  {
+    "stage": 17,
+    "name": "References/distribution",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "qualified drafts; no sends/submissions",
+    "evidence": "directories/receipts.json; website docs/SEO-DISTRIBUTION-2026-12-17.md",
+    "nextAction": "Prioritize real Mac discovery, verify duplicates and free conditions; independent editorial pitch prepared."
+  },
+  {
+    "stage": 18,
+    "name": "Monitoring to work",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified manual cycle; release follow-up pending",
+    "evidence": "baseline/query-filter-results.json; website docs/seo/*backlog*",
+    "nextAction": "P1 clipboard mismatch repaired locally; keep distinct SEO/AEO/ASO backlogs and equivalent cohorts."
+  },
+  {
+    "stage": 19,
+    "name": "Loss/claims diagnosis",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "verified; no loss diagnosis justified",
+    "evidence": "baseline/gsc-web.json; ai/summary.json",
+    "nextAction": "Previous window predates domain. Do not diagnose a penalty, rank loss or SEO-caused AI uplift."
+  },
+  {
+    "stage": 20,
+    "name": "Recurrence",
+    "applicability": "existing schedule applicable; new schedule not applicable without request",
+    "status": "existing monitor verified; new schedules not requested",
+    "evidence": "website .github/workflows/check-live-site.yml",
+    "nextAction": "Keep existing 03:17 UTC daily job; no new jobs or alert test. Strict source parity needs coordinated deployment."
+  },
+  {
+    "stage": 21,
+    "name": "Specialist branches",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "Mac direct and Mac App Store applicable",
+    "evidence": "project-context.json; native Store/ASO-CYCLE-2026-12-17.md",
+    "nextAction": "iOS, Play, SaaS auth, local business, ecommerce catalog, migrations and mass programmatic pages N/A. English launch; localization gated on review."
+  },
+  {
+    "stage": 22,
+    "name": "Resumable record",
+    "applicability": "applicable; branch-specific exclusions recorded",
+    "status": "current cycle complete; release and measurement dependencies retained",
+    "evidence": "website docs/SEO-CYCLE-2026-12-17.md; native Store/ASO-CYCLE-2026-12-17.md",
+    "nextAction": "Next action: owner review of local release/content candidate; no publication performed."
+  }
+]

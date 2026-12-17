@@ -4,12 +4,12 @@ import { liveSales, productAvailability } from "../site";
 export const clipboardManagerVsFileShelf: PublicDocument = {
   path: "/guides/clipboard-manager-vs-file-shelf-mac",
   title: "Clipboard manager or file shelf for Mac? How to choose",
-  description: "Compare Spotlight, Maccy, Raycast, Dropover, Unclutter, Historr and Kopy by the job you need done: find copied text, reuse replies or gather files between apps.",
-  updated: "2026-12-09",
+  description: "Compare Spotlight, Maccy, Raycast, Yoink, Dropover, Unclutter, Historr and Kopy by task: find copied text, reuse replies or gather files between apps.",
+  updated: "2026-12-17",
   category: "guide",
   blocks: [
     { kind: "paragraph", text: `Choose a clipboard manager when you keep losing copied text or reusing replies. Choose a file shelf when you keep juggling files between windows. If you do both, Unclutter and Historr combine these jobs; Kopy is another combined option${liveSales ? "" : " in prelaunch"}. For occasional copying, try Spotlight’s built-in history on macOS Tahoe 26 before installing anything.` },
-    { kind: "paragraph", text: "By Karthik Nadar, Kopy’s developer. This is a maker-written comparison, not an independent ranking. Competitor descriptions come from the official pages linked below, checked on December 9, 2026. We tested the pictured Kopy workflows; we have not run a hands-on benchmark of all these apps." },
+    { kind: "paragraph", text: "By Karthik Nadar, Kopy’s developer. This is a maker-written comparison, not an independent ranking. Competitor descriptions come from the official pages linked below. Maccy, Dropover and Yoink were checked on December 17, 2026; the other descriptions were checked on December 9. We tested the pictured Kopy workflows; we have not run a hands-on benchmark of all these apps." },
     { kind: "heading", text: "Start with the interruption you want to remove", id: "choose-by-task" },
     { kind: "table", caption: "Three different jobs, three different starting points", headings: ["What keeps interrupting you?", "Start here"], rows: [
       ["I copied something, then copied over it", "Clipboard history. Search for an earlier retained copy. It cannot recover something that was never captured."],
@@ -24,6 +24,7 @@ export const clipboardManagerVsFileShelf: PublicDocument = {
       ["Maccy", "A focused, keyboard-first clipboard history with local storage. Free and MIT-licensed; the official site requires macOS 14+. A good starting point when you want history without a larger workspace."],
       ["Raycast", "Search copied text, images and files inside a launcher; turn a copy into a saved snippet. The manual lists retention beyond three months as Pro options. Consider whether you want the wider launcher too."],
       ["Dropover", "Collect dragged items in temporary shelves and use file actions, sharing or cloud uploads. Its official page also documents clipboard support. Prioritize it when file handling and actions are the main job."],
+      ["Yoink", "An edge shelf that holds files and dragged app content while you navigate to the destination. The developer offers a trial and a one-time purchase for macOS 12+. Evaluate it when the main need is letting go of a drag before switching windows."],
       ["Unclutter", "A combined files, notes and clipboard-history panel opened from the top of the screen. The developer offers a trial and a one-payment licence. Try its three-panel layout if you want these jobs together."],
       ["Historr", "The developer offers a free Mac clipboard manager plus a shake-to-open drag shelf, with local storage and no account. A downloadable combined alternative to try now; this summary reflects the developer’s documentation."],
       [liveSales ? "Kopy" : "Kopy — prelaunch", `An edge shelf with searchable local history, editable snippets, file stacks and Undo for manual deletions across relaunches. ${liveSales ? "$2.99 once for one active Mac; download from the purchase page." : "Planned $2.99 once for one active Mac. No public signed installer yet; use the browser demo to assess the interface, not as an installation test."}`],
@@ -33,6 +34,7 @@ export const clipboardManagerVsFileShelf: PublicDocument = {
       { label: "Maccy: official site", href: "https://maccy.app/", description: "Local history, keyboard use, licence and current macOS requirement. The maker warns about impersonating sites." },
       { label: "Raycast: Clipboard History manual", href: "https://manual.raycast.com/clipboard-history", description: "Supported content, Save as Snippet and retention settings." },
       { label: "Dropover: official feature list", href: "https://dropoverapp.com/", description: "Shelves, file actions, clipboard support and optional cloud destinations." },
+      { label: "Yoink for Mac: official site", href: "https://eternalstorms.at/yoink/mac/", description: "The edge-shelf workflow, trial, one-time purchase and system requirement." },
       { label: "Unclutter: official site", href: "https://unclutterapp.com/", description: "The files, notes and clipboard panel, trial and purchase model." },
       { label: "Historr: official site", href: "https://historr.com/", description: "Clipboard history, drag shelf, availability and the developer’s privacy claims." },
     ] },

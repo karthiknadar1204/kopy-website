@@ -1,0 +1,101 @@
+[
+  {
+    "id": "SEO-01",
+    "priority": "P1",
+    "url": "/guides/clipboard-history-on-mac",
+    "status": "implemented locally",
+    "action": "Serve current-copy intent separately from historical-copy intent; add Finder Show Clipboard steps",
+    "verification": "Local parity and desktop/mobile pass; publish when approved, then compare same page/query cohorts",
+    "dependencyOrTrigger": "release approval",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-02",
+    "priority": "P1",
+    "url": "/guides/save-reusable-replies-on-mac",
+    "status": "implemented locally",
+    "action": "Add actionable built-in Text Replacements/local Notes setup before Kopy workflow",
+    "verification": "Check actual steps/limitations, HTML/MD parity and conversion journey",
+    "dependencyOrTrigger": "release approval",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-03",
+    "priority": "P1",
+    "url": "/",
+    "status": "implemented locally",
+    "action": "Replace stale signing-pending availability; preserve explicit public hold and test checkout",
+    "verification": "Verify public facts and planned price against actual release state",
+    "dependencyOrTrigger": "release approval",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-04",
+    "priority": "P1",
+    "url": "/guides/move-files-between-mac-apps",
+    "status": "ready for release distribution",
+    "action": "Keep existing collect-files/email walkthrough and original captures; distribute to qualified Mac directories",
+    "verification": "Actual public signed download and first useful task on fresh install",
+    "dependencyOrTrigger": "public release",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-05",
+    "priority": "P1",
+    "url": "/guides/clipboard-manager-vs-file-shelf-mac",
+    "status": "implemented locally",
+    "action": "Add sourced Yoink option; retain built-ins and supported capability limits",
+    "verification": "Review primary competitor page again before publication if price/version changes",
+    "dependencyOrTrigger": "release approval",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-06",
+    "priority": "P1",
+    "url": "/",
+    "status": "pending dependency",
+    "action": "Publish approved content with deployment, download and checkout gates coordinated; strict live checker expects checked-out source",
+    "verification": "Exact deployment revision and all live HTTP checks pass",
+    "dependencyOrTrigger": "owner release approval",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-07",
+    "priority": "P2",
+    "url": "/",
+    "status": "ready for manual review",
+    "action": "Review finalized GSC queries weekly, inspect actual ranking URLs, choose one supported mismatch",
+    "verification": "Same dates/filter/page/query and source before-after; no arbitrary exposure threshold",
+    "dependencyOrTrigger": "2026-12-24 or useful new data",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-08",
+    "priority": "P2",
+    "url": "/",
+    "status": "pending data",
+    "action": "Assess Core Web Vitals once Google has field data; obtain a bounded reproducible lab run if a performance issue emerges",
+    "verification": "Field report with sufficient sample or actual lab device/version/metrics",
+    "dependencyOrTrigger": "public release / field data",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "SEO-09",
+    "priority": "P2",
+    "url": "/",
+    "status": "prepared",
+    "action": "Separate web visits, downloads, first task, payments, retention and refunds; retain unknown attribution",
+    "verification": "Provider-confirmed events; no paid analytics or clipboard-content telemetry",
+    "dependencyOrTrigger": "approved release and privacy decision",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  }
+]

@@ -34,10 +34,10 @@ export default function Buy() {
         </p>
         <ul className="purchase-inclusions">
           <li>A non-expiring personal licence</li>
-          <li>Receipt and key delivered by Dodo Payments</li>
+          <li>Receipt and licence key delivered by email</li>
           <li>Clipboard history kept on your Mac</li>
         </ul>
-        {!liveSales && <div className="test-notice">
+        {checkout.kind === "test" && <div className="test-notice">
           <strong>This is a test checkout.</strong>
           <p>
             Live purchasing and the signed public download are not available
@@ -51,7 +51,7 @@ export default function Buy() {
             href={checkout.url.href}
             rel="noreferrer"
           >
-            {checkout.kind === "live" ? "Buy Kopy — $2.99" : "Open Dodo test checkout"}
+            {checkout.kind === "live" ? "Buy Kopy — $2.99" : "Open test checkout"}
           </a>
         ) : (
           <p className="unavailable">
@@ -60,8 +60,8 @@ export default function Buy() {
           </p>
         )}
         <p className="purchase-fine">
-          A checkout return page is not proof of purchase. Dodo confirms payment
-          and delivers licences. Review the{" "}
+          Your licence is issued after payment is confirmed. A checkout return
+          page alone does not unlock the app. Review the{" "}
           <Link href="/terms">purchase terms</Link> and{" "}
           <Link href="/privacy">privacy policy</Link>.
         </p>
@@ -72,15 +72,15 @@ export default function Buy() {
       <aside className="purchase-aside">
         <h2>{liveSales ? "Your shelf is ready." : "Download comes next."}</h2>
         {checkout.kind === "live" ? <>
-          <p>Download Kopy, open it on your Mac and paste the licence from your Dodo purchase email to activate it. Downloading alone does not unlock the app.</p>
+          <p>Download Kopy, open it on your Mac and paste the licence from your purchase email to activate it. Downloading alone does not unlock the app.</p>
           <a className="button button-secondary" href={checkout.download.href} rel="noreferrer">Download Kopy for Mac</a>
         </> : <p>
-          We’re finishing licence testing, signing and release checks. A public
-          installer will appear here when it is ready.
+          Public release is on hold while the final launch checks are completed.
+          The official installer will appear here when downloads open.
         </p>}
         <h3>{liveSales ? "Already purchased?" : "Already testing a build?"}</h3>
         <p>
-          Paste the {liveSales ? "" : "test "}licence from your Dodo email into the activation
+          Paste the {liveSales ? "" : "test "}licence from your purchase email into the activation
           screen. Test keys do not unlock a production release.
         </p>
         <Link className="text-link" href="/support">

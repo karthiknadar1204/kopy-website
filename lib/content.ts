@@ -39,7 +39,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy — Clipboard Manager & File Shelf for Mac",
     description:
       `A clipboard manager for Mac with local history, editable text snippets and a file shelf for switching apps. ${liveSales ? "$2.99 one-time purchase." : "Prelaunch; planned $2.99 one-time purchase."}`,
-    updated: "2026-12-09",
+    updated: "2026-12-17",
     category: "product",
     blocks: [
       { kind: "paragraph", text: home.availability },
@@ -226,7 +226,7 @@ export const documents: PublicDocument[] = [
     title: "Kopy support",
     description:
       "Kopy for Mac compatibility, first-use setup, licence activation, permissions, clipboard capture, file handoffs and persistent Undo.",
-    updated: "2026-12-09",
+    updated: "2026-12-17",
     category: "help",
     blocks: [
       {
@@ -381,9 +381,11 @@ export const documents: PublicDocument[] = [
     title: "Kopy changelog",
     description:
       "Release status and preparation notes for Kopy, the native Mac clipboard and file shelf.",
-    updated: "2026-12-09",
+    updated: "2026-12-17",
     category: "help",
     blocks: [
+      { kind: "heading", text: "December 17, 2026 · Private release verification" },
+      { kind: "paragraph", text: "The direct Mac app passed private Developer ID signing, Apple notarisation, installation and paid-licence activation checks. Public downloads and live checkout remain on hold; this is not an App Store approval or a public release. The guides now distinguish the current clipboard from saved history and explain built-in setup for reusable replies." },
       { kind: "heading", text: "December 9, 2026 · Native guide walkthroughs" },
       { kind: "paragraph", text: "The clipboard and file guides now include real native-app screenshots with disposable sample content: recovery after relaunch and a two-folder handoff into an unsent Mail draft. Support now brings compatibility and first-use setup together. This is a website documentation update, not a signed app release." },
       { kind: "heading", text: "November 21, 2026 · Prelaunch preparation" },
@@ -414,7 +416,7 @@ export const documents: PublicDocument[] = [
     title: "Mac clipboard history and file shelf guides",
     description:
       "Find clipboard history with the Spotlight shortcut, save reusable text snippets, or use a temporary file shelf to carry files between Mac apps.",
-    updated: "2026-12-09",
+    updated: "2026-12-17",
     category: "guide",
     blocks: [
       {
@@ -468,13 +470,31 @@ export const documents: PublicDocument[] = [
     title: "How to see clipboard history on Mac",
     description:
       "Press Command-Space, then Command-4 for Spotlight clipboard history on macOS Tahoe 26+. Learn older-Mac options, recovery limits and Kopy’s saved snippets.",
-    updated: "2026-12-15",
+    updated: "2026-12-17",
     category: "guide",
     blocks: [
       {
         kind: "paragraph",
         text: "On macOS Tahoe 26 and later, press Command-Space to open Spotlight, then Command-4 to open Clipboard. Enable clipboard history if prompted. You can then find an item that Spotlight has saved, copy it and paste it into your app.",
       },
+      { kind: "heading", text: "Where is the clipboard on Mac?", id: "view-current-clipboard" },
+      {
+        kind: "paragraph",
+        text: "To see what is on your clipboard now, make Finder the active app and choose Edit → Show Clipboard. This displays the current copy. To look for an earlier retained copy on macOS Tahoe 26 or later, use Spotlight’s Clipboard view instead.",
+      },
+      { kind: "steps", items: [
+        "Click the desktop or a Finder window. Check that Finder appears beside the Apple menu.",
+        "Choose Edit → Show Clipboard in the menu bar. The clipboard window displays the current contents it can show.",
+        "If you copied something else afterward, check an already-enabled history or return to the original source. Show Clipboard does not list previous copies.",
+      ] },
+      { kind: "table", caption: "Current clipboard, saved history and reusable snippets", headings: ["What do you need?", "Where to look"], rows: [
+        ["See the item copied most recently", "Finder → Edit → Show Clipboard. Command-V pastes that current item into a compatible app."],
+        ["Find an earlier copy", "Spotlight → Clipboard on macOS Tahoe 26+, or a clipboard manager that was already retaining it. Capture must have been enabled."],
+        ["Write a reply to keep and edit", "A local note, TextEdit document or saved snippet. Creating a snippet does not require copying the words first."],
+      ] },
+      { kind: "links", links: [
+        { label: "Sindre Sorhus: See what is on the Mac clipboard", href: "https://sindresorhus.com/guides/see-clipboard-mac", description: "Finder’s current-clipboard viewer and its limits; a separate developer’s guide." },
+      ] },
       { kind: "heading", text: "Mac clipboard history shortcut: Command-Space → Command-4" },
       {
         kind: "steps",
@@ -642,7 +662,7 @@ export const documents: PublicDocument[] = [
     path: "/guides/save-reusable-replies-on-mac",
     title: "How to save and edit reusable replies on Mac",
     description: "Save replies you type repeatedly, edit the same snippet without duplicating it, and copy it into another app. Compare Notes, Text Replacements and Kopy.",
-    updated: "2026-12-09",
+    updated: "2026-12-17",
     category: "guide",
     blocks: [
       { kind: "paragraph", text: "You can keep a few editable replies in Notes or TextEdit and copy them when needed. For short phrases you want to insert by typing an abbreviation, use macOS Text Replacements in supported apps. Kopy is another option when you want to write, search, pin and edit replies beside your copied items, then choose one to copy and paste." },
@@ -653,6 +673,23 @@ export const documents: PublicDocument[] = [
         "Notes or TextEdit: useful for a small collection you open and edit as a document. Copy the words you need into your destination.",
         "Text Replacements: useful when you prefer a short trigger that expands into a longer phrase. Configure it in System Settings → Keyboard → Text Replacements. Support depends on the app you type in.",
         "Kopy snippets: useful when you want a searchable list of replies at the screen edge. You select a saved item; Kopy does not expand typed abbreviations or sync snippets to another device.",
+      ] },
+      { kind: "heading", text: "Set up a short reply with Text Replacements", id: "set-up-text-replacements" },
+      { kind: "steps", items: [
+        "Open System Settings → Keyboard → Text Replacements. The control is in the Text Input section on supported macOS versions.",
+        "Add a replacement. Put a distinctive abbreviation such as ;received in Replace and Thanks, I have received your files. in With, then save it.",
+        "Try the abbreviation in a supported app such as TextEdit. If it does not expand, check Edit → Substitutions → Text Replacement in that app. Some apps use their own substitution settings.",
+        "Edit the saved entry in the same Text Replacements settings when the reply changes. Check your Apple Account and sync settings if you want the text to stay on one device.",
+      ] },
+      { kind: "heading", text: "Keep an editable reply in a local note", id: "set-up-a-local-note" },
+      { kind: "steps", items: [
+        "Open Notes → Settings and enable the On My Mac account. Create the note inside that account rather than inside iCloud.",
+        "Give the note a useful title, write a harmless sample reply and edit its wording when needed.",
+        "Select the reply, copy it, switch to your message and press Command-V. A local note stores the original locally; the destination controls the text you paste into it.",
+      ] },
+      { kind: "links", links: [
+        { label: "Apple: Configure and use text replacements", href: "https://support.apple.com/guide/mac-help/replace-text-punctuation-documents-mac-mh35735/mac", description: "System Settings, app-specific substitutions and supported text replacement." },
+        { label: "Apple: Use the On My Mac account in Notes", href: "https://support.apple.com/en-ae/guide/notes/not85d6f7b58/mac", description: "Create the note in the local account when you do not want an iCloud note." },
       ] },
       { kind: "heading", text: "Create a reply in Kopy", id: "create-a-reply" },
       { kind: "steps", items: [
@@ -693,7 +730,7 @@ export const documents: PublicDocument[] = [
       { kind: "links", links: [
         { label: "Find an earlier copied item", href: "/guides/clipboard-history-on-mac#recover-earlier-copy", description: "Clipboard history can recover only content it retained; creating a new snippet is a separate task." },
         { label: "Move files between Mac apps", href: "/guides/move-files-between-mac-apps", description: "Use file and image cards when the destination expects an attachment." },
-        { label: "Explore Kopy’s desktop demo", href: "/", description: "Try the sample interface while a signed public installer is being prepared." },
+        { label: "Explore Kopy’s desktop demo", href: "/", description: "Try the sample interface while the public release remains on hold." },
         { label: "Get help with Kopy", href: "/support", description: "Setup, filters, permissions and reproducible issues." },
       ] },
     ],
@@ -703,7 +740,7 @@ export const documents: PublicDocument[] = [
     title: "File shelf for Mac: move files between apps",
     description:
       "Use a temporary file shelf on your Mac: drop files, release the drag, switch apps and attach them. Includes stacks, Finder copy vs move and drop fixes.",
-    updated: "2026-12-09",
+    updated: "2026-12-17",
     category: "guide",
     blocks: [
       {

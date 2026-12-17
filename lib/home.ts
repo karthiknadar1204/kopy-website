@@ -77,7 +77,7 @@ export const home = {
     {
       question: "Can I download Kopy today?",
       answer:
-        liveSales ? "Yes. Download Kopy from the purchase page and activate it with the licence key delivered by Dodo Payments after purchase. Requires macOS 14 or later." : "Not yet. This is a prelaunch preview. Signing and final release checks are still pending. The test checkout is for integration testing, not a live purchase.",
+        liveSales ? "Yes. Download Kopy from the purchase page and activate it with the licence key delivered by email after purchase. Requires macOS 14 or later." : "Not yet. Public release is on hold while the final launch checks are completed. The test checkout is for integration testing, not a live purchase.",
     },
     {
       question: "Is it a subscription?",

@@ -44,8 +44,8 @@ export const liveSales = checkout.kind === "live";
 export const productIdentity = `Kopy is a native clipboard manager and file shelf for ${site.minimumMacOS}, developed by ${site.maker}. It brings searchable copies, editable text snippets and file handoffs together at the edge of your screen.`;
 
 export const productAvailability = liveSales
-  ? `Kopy for Mac costs ${site.price} USD, paid once for one active Mac, with applicable taxes shown at checkout. Download it from the purchase page and activate it with the licence delivered by Dodo Payments.`
-  : `Kopy for Mac is in prelaunch. The planned direct-download price is ${site.price} USD, paid once for one active Mac, with applicable taxes shown at checkout. A public signed installer is still being prepared; checkout remains test-only.`;
+  ? `Kopy for Mac costs ${site.price} USD, paid once for one active Mac, with applicable taxes shown at checkout. Download it from the purchase page and activate it with the licence delivered by email.`
+  : `Kopy for Mac is in prelaunch. The planned direct-download price is ${site.price} USD, paid once for one active Mac, with applicable taxes shown at checkout. Public downloads are not open yet; checkout remains test-only.`;
 
 export function absolute(path: string): string {
   return new URL(path, site.origin).href;

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "AEO-01",
+    "priority": "P1",
+    "url": "/",
+    "status": "implemented locally",
+    "action": "Align product/maker/domain/prelaunch facts across homepage, guides, support, buy and changelog",
+    "verification": "Both URL controls cite owned site already; after deployment recheck accuracy without mixing with neutral discovery",
+    "dependencyOrTrigger": "release approval",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "AEO-02",
+    "priority": "P1",
+    "url": "/guides",
+    "status": "prepared",
+    "action": "Review independent editorial and native-directory drafts; keep maker attribution and no paid-link claims",
+    "verification": "Accepted relevant listing / exact editorial citation verified on actual page",
+    "dependencyOrTrigger": "public download and explicit send authorization",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "AEO-03",
+    "priority": "P1",
+    "url": "/guides/save-reusable-replies-on-mac",
+    "status": "implemented locally",
+    "action": "Provide complete local Notes/Text Replacements/Kopy choices; explain manual paste and no abbreviation expansion",
+    "verification": "Actual cited alternatives answered these jobs; compare same frozen question cohorts",
+    "dependencyOrTrigger": "deployment + 14 days",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "AEO-04",
+    "priority": "P2",
+    "url": "/",
+    "status": "pending capture",
+    "action": "Four ChatGPT answers have unexpanded source/image cards; preserve unknown citation labels",
+    "verification": "Fresh new round with complete original answer and all visible citations, never overwrite old raw",
+    "dependencyOrTrigger": "next panel",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "AEO-05",
+    "priority": "P2",
+    "url": "/",
+    "status": "prepared",
+    "action": "Extend identity registry for new namesakes and surfaced tools before next panel",
+    "verification": "New registry version, source/controller proof, regression controls, raw-bound manual labels",
+    "dependencyOrTrigger": "next panel",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "AEO-06",
+    "priority": "P2",
+    "url": "/",
+    "status": "pending data",
+    "action": "Recheck native Google AI/Bing AI reports; compare supported API scope only when populated and contract verified",
+    "verification": "Keep report date ranges/surfaces separate from consumer answers and Web data",
+    "dependencyOrTrigger": "2026-12-24",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  },
+  {
+    "id": "AEO-07",
+    "priority": "P3",
+    "url": "/",
+    "status": "not justified",
+    "action": "No original aggregate research dataset: do not fabricate stats, reviews or citation-data pages",
+    "verification": "Consent, useful unique dataset, methods and truthful source only if one exists",
+    "dependencyOrTrigger": "genuine new dataset",
+    "owner": "Karthik / Codex authorized local execution",
+    "reviewDate": "2026-12-24"
+  }
+]
