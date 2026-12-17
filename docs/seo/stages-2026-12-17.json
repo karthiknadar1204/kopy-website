@@ -83,9 +83,9 @@
     "stage": 11,
     "name": "Deployment/live experience",
     "applicability": "applicable; branch-specific exclusions recorded",
-    "status": "pending release authorization; baseline verified",
-    "evidence": "baseline/public/responses.json; production-http-check.log",
-    "nextAction": "Do not deploy. Current live is older than the local compliance/content source; coordinate release and strict monitor."
+    "status": "live-verified website; app release remains held",
+    "evidence": "docs/DEPLOYMENT-2026-12-17.md; 52 production checks; actual desktop/mobile Chrome",
+    "nextAction": "Review equivalent finalized cohorts December 24 and unchanged AI panel December 31; keep checkout test-only."
   },
   {
     "stage": 12,
@@ -123,9 +123,9 @@
     "stage": 16,
     "name": "Selected improvements",
     "applicability": "applicable; branch-specific exclusions recorded",
-    "status": "implemented and tested locally",
-    "evidence": "local-http-check-final.log; screens/",
-    "nextAction": "Retain all existing URLs/demo/screenshots. Publish only in approved release batch, then verify actual delivered text."
+    "status": "live-verified website; app release remains held",
+    "evidence": "docs/DEPLOYMENT-2026-12-17.md; 52 production checks; actual desktop/mobile Chrome",
+    "nextAction": "Review equivalent finalized cohorts December 24 and unchanged AI panel December 31; keep checkout test-only."
   },
   {
     "stage": 17,
@@ -171,8 +171,8 @@
     "stage": 22,
     "name": "Resumable record",
     "applicability": "applicable; branch-specific exclusions recorded",
-    "status": "current cycle complete; release and measurement dependencies retained",
+    "status": "research and website deployment recorded; remaining app/Store gates preserved",
     "evidence": "website docs/SEO-CYCLE-2026-12-17.md; native Store/ASO-CYCLE-2026-12-17.md",
-    "nextAction": "Next action: owner review of local release/content candidate; no publication performed."
+    "nextAction": "Resume remaining Apple Business/Store setup with owner participation; review website cohorts December 24 and unchanged neutral AI panel December 31."
   }
 ]

@@ -1,5 +1,7 @@
 # Kopy next actions — exact manual handoff
 
+Update: the owner authorized website deployment, completed and [live-verified](DEPLOYMENT-2026-12-17.md). Keep the remaining app/public-sales/Store/outreach holds. Deployment instructions below describe the earlier handoff and future release gates.
+
 Research/local work is complete for this cycle. All public release, external messaging, Store submission and new recurring execution remain held. Commands below are review/verification instructions, not authorization to release.
 
 ## Public website and direct release

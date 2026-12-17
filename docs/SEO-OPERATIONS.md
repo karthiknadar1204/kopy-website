@@ -1,5 +1,7 @@
 # Kopy search operations
 
+Website deployment follow-up: [17 December production verification](DEPLOYMENT-2026-12-17.md). The reviewed website content is now live; public checkout stays test-only and app release remains held.
+
 Current cycle: [17 December review](SEO-CYCLE-2026-12-17.md), [exact handoff](SEO-HANDOFF-2026-12-17.md), and separate [SEO](seo/seo-backlog-2026-12-17.json)/[AEO](seo/aeo-backlog-2026-12-17.json) backlogs. The dated December 8 baseline below remains historical; current Google Web queries are populated, Bing sitemap has succeeded, and private direct signing/activation has completed. Public release remains held.
 
 Updated December 8, 2026. Canonical origin: https://kopy.live. Public indexing is authorized; the app, installer and payments remain prelaunch/test-only. Use [the 22-stage run record](SEO-WORKFLOW-2026-12-08.md) as the current state, [research](SEO-RESEARCH.md) for sources, and [the selected-page brief](SEO-PAGE-BRIEF-2026-12-08.md) for the decision.
